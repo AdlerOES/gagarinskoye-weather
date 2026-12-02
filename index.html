@@ -11,7 +11,7 @@ h1{font-size:22px;margin:4px 0}.sub{color:var(--mut);font-size:14px}
 .now{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:14px 0}
 .now h2{margin:0 0 8px;font-size:15px;font-weight:600}.now h2 span{color:var(--mut);font-weight:400;font-size:13px}
 .tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-.tl div{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;text-align:center}.tl div div{border:0;padding:0}.tl .l{color:var(--mut);font-size:12px}.tl b{font-size:19px;display:block;margin-top:2px}.tl .aqt .l{color:inherit;opacity:.8}.tl b.sm{font-size:16px;line-height:1.5}.tl small{color:var(--mut);font-weight:400;font-size:12px}
+.tl div{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;text-align:center}.tl div div{border:0;padding:0}.tl .l{color:var(--mut);font-size:12px}.tl b{font-size:19px;display:block;margin-top:2px}.tl .aqt .l,.tl .cl .l,.tl .cl small{color:inherit!important;opacity:1;font-weight:600}.tl .aqt small{color:inherit!important}.tl b.sm{font-size:16px;line-height:1.5}.tl small{color:var(--mut);font-weight:400;font-size:12px}
 .sw{position:relative}.ar{position:absolute;top:42%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:24px;line-height:1;padding:0 0 3px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);display:none}.ar.l{left:-6px}.ar.r{right:-6px}.ar.on{display:block}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
 .dc{flex:0 0 108px;scroll-snap-align:start;background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;font:inherit;color:inherit;min-width:0}
@@ -197,7 +197,7 @@ function renderNow(){
  const x=tt(),n=D.now;
  if(!n){$('now').innerHTML='<h2>Davis <span>'+D.dav_t+'</span></h2><div class="tl"><div><div class="l">'+x.tl[6]+'</div><b>'+D.dav_g+' <small>'+x.u_ms+'</small></b></div></div>';return}
  const v=n.v;
- const tile=(i,val,u,c)=>'<div'+(c?' style="background:'+c[0]+';color:'+c[1]+';border-color:transparent"':'')+'><div class="l">'+x.tl[i]+'</div><b>'+val+(u?' <small>'+u+'</small>':'')+'</b></div>';
+ const tile=(i,val,u,c)=>'<div'+(c?' class="cl" style="background:'+c[0]+';color:'+c[1]+';border-color:transparent"':'')+'><div class="l">'+x.tl[i]+'</div><b>'+val+(u?' <small>'+u+'</small>':'')+'</b></div>';
  const dir=v.wind_dir_scalar_avg_last_10_min,d16=dir==null?'—':x.dirs[Math.round(dir/45)%8];
  const mm=y=>y==null?null:y*0.750062;
  let age='';try{const mins=Math.round((Date.now()-new Date(n.t.replace(' ','T')+'+05:00').getTime())/60000);
