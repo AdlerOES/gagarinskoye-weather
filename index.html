@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Прогноз погоды — Гагаринское</title>
+<title>Прогноз погоды — месторождение Гагаринское</title>
 <style>
-:root{--bg:#eef3f8;--card:#fff;--tx:#14202e;--mut:#5d6b7a;--bd:#d7e0ea;--g:#1f9d55;--y:#e0a100;--r:#d33a3a;--u:#8a96a3;--acc:#1e64c8}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#18232f;--tx:#e8eef5;--mut:#9aa8b7;--bd:#2a3846;--g:#3ecf7a;--y:#f2c230;--r:#ff6b6b;--u:#7d8a97;--acc:#6aa8ff}}
+:root{--bg:#eef3f8;--card:#fff;--tx:#14202e;--mut:#5d6b7a;--bd:#d7e0ea;--g:#1f9d55;--y:#e0a100;--r:#d33a3a;--u:#8a96a3;--acc:#1e64c8;--day:#b8860b;--night:#14307a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#18232f;--tx:#e8eef5;--mut:#9aa8b7;--bd:#2a3846;--g:#3ecf7a;--y:#f2c230;--r:#ff6b6b;--u:#7d8a97;--acc:#6aa8ff;--day:#d9a406;--night:#4a6fd8}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .w{max-width:960px;margin:0 auto;padding:16px}
 h1{font-size:22px;margin:4px 0}.sub{color:var(--mut);font-size:14px}
-.now{display:flex;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:14px 0}
-.now b{font-size:26px}.now .l{color:var(--mut);font-size:13px}
+.now{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:14px 0}
+.now h2{margin:0 0 8px;font-size:15px;font-weight:600}.now h2 span{color:var(--mut);font-weight:400;font-size:13px}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px}
+.tl div{border:1px solid var(--bd);border-radius:10px;padding:8px 10px}.tl .l{color:var(--mut);font-size:12px}.tl b{font-size:19px;display:block;margin-top:2px}.tl small{color:var(--mut);font-weight:400;font-size:12px}
 .strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
 .dc{flex:0 0 108px;scroll-snap-align:start;background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer;font:inherit;color:inherit;min-width:0}
 .dc.sel{border-color:var(--acc)}.dc .wd{font-weight:600}.dc .dt{color:var(--mut);font-size:12px}
@@ -24,20 +26,28 @@ h1{font-size:22px;margin:4px 0}.sub{color:var(--mut);font-size:14px}
 .r2 span:first-child{color:var(--mut)}.badge{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-weight:600}
 .ch{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin-top:14px}.ch h2{margin:0 0 8px;font-size:17px}
 svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
+.by{text-align:center;color:var(--mut);font-size:11px;opacity:.7;margin:18px 0 6px}
 .leg{font-size:13px;color:var(--mut);margin-top:14px}.leg p{margin:6px 0}
+.lg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.lg button{font:inherit;font-size:13px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:3px 9px;cursor:pointer}.lg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 </style></head><body><div class="w">
-<h1>Прогноз погоды — Гагаринское</h1>
+<div class="lg" id="lg"></div>
+<h1 id="h1"></h1>
 <div class="sub" id="made"></div>
 <div class="now" id="now"></div>
 <div class="strip" id="strip"></div>
 <div class="det" id="det"></div>
-<div class="ch"><h2>Порывы ветра по дням, м/с</h2><div id="chart"></div></div>
-<div class="leg"><p><b>Ветер:</b> 🟢 разгрузку с применением ГПМ можно планировать · 🟡 предусмотреть резервное окно · 🔴 не планировать. Окончательное решение принимается на объекте по фактическим метеоусловиям и требованиям эксплуатационной документации ГПМ.</p>
-<p>* Ночные порывы — по моделям с ночной поправкой +0,7 м/с (данных для точной настройки пока мало).</p>
-<p>Прогноз ориентировочный: чем дальше срок, тем ниже точность. Дни «ориентировочно» — предварительная оценка.</p></div>
+<div class="ch"><h2 id="cht"></h2><div id="chart"></div></div>
+<div class="leg" id="leg"></div>
+<div class="by">Made by Adler</div>
 </div>
 <script>
 let D=null;
+function parseNow(t){const m={};let tm='';
+ for(const l of t.replace(/^\uFEFF/,'').split(/\r?\n/)){const p=l.split(';');if(p.length<4)continue;m[p[0]]=parseFloat(p[1].replace(',','.'));if(p[3]>tm)tm=p[3]}
+ return Object.keys(m).length?{v:m,t:tm}:null}
+function parseNow(t){const m={};let tm='';
+ for(const l of t.replace(/^\uFEFF/,'').split(/\r?\n/)){const p=l.split(';');if(p.length<4)continue;m[p[0]]=parseFloat(p[1].replace(',','.'));if(p[3]>tm)tm=p[3]}
+ return Object.keys(m).length?{v:m,t:tm}:null}
 function parse(t,dv){
  const days=[];let cur=null,sh=null;const num=s=>parseInt(s.replace('+',''),10);
  for(let l of t.replace(/^\uFEFF/,'').split(/\r?\n/)){
@@ -58,7 +68,75 @@ function parse(t,dv){
  if(days.length<3||!days.every(d=>d.shifts.day&&d.shifts.night))throw new Error('формат отчёта');
  return{made:mk?mk[1]+' '+mk[2]:'',dav_t:(dt||'').trim(),dav_g:dg||'—',days}}
 
+
+const L=['ru','kk','en','tr','af'],LN={ru:'RU',kk:'ҚАЗ',en:'EN',tr:'TR',af:'AF'};
+const T={
+ru:{title:'Прогноз погоды — месторождение Гагаринское',made:(d)=>'Составлен '+d+' · дневная смена 07:00–19:00, ночная 19:00–07:00',today:'Сегодня',approx:'(ориентировочно)',
+ wd:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],wdl:['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],
+ sr:'Восход',ss:'Закат',day:'день',hm:(h,m)=>h+' ч '+m+' мин',dshift:'Дневная смена',nshift:'Ночная смена',
+ temp:'Температура',feels:'Ощущается',about:'около',pr:'Осадки',wind:'Ветер',hum:'Влажность',press:'Давление',
+ u_ms:'м/с',u_mm:'мм',u_cm:'см',u_hg:'мм рт. ст.',u_mmh:'мм/ч',gusts:'порывы',nowind:'нет надёжной оценки',
+ nowh:'Davis — факт на площадке',tl:['Температура','Ощущается','Влажность','Точка росы','Давление','Ветер (ср. 10 мин)','Порыв (10 мин)','Ветер сейчас','Направление','Осадки сейчас','Осадки за сутки','Осадки за 24 ч','Осадки за месяц'],
+ dirs:['С','ССВ','СВ','ВСВ','В','ВЮВ','ЮВ','ЮЮВ','Ю','ЮЮЗ','ЮЗ','ЗЮЗ','З','ЗСЗ','СЗ','ССЗ'],
+ cht:'Порывы ветра по дням, м/с',chn:'Жёлтые столбцы — дневная смена, синие — ночная. Жёлтая линия 10,5 м/с, красная 15 м/с. Дни без столбцов — нет надёжной оценки.',dn:'день',nn:'ночь',
+ leg:['<b>Ветер:</b> 🟢 разгрузку с применением ГПМ можно планировать · 🟡 предусмотреть резервное окно · 🔴 не планировать. Окончательное решение принимается на объекте по фактическим метеоусловиям и требованиям эксплуатационной документации ГПМ.','* Ночные порывы — по моделям с ночной поправкой +0,7 м/с (данных для точной настройки пока мало).','Прогноз ориентировочный: чем дальше срок, тем ниже точность. Дни «ориентировочно» — предварительная оценка.'],
+ err:['Прогноз временно недоступен','Не удалось загрузить данные. Обновите страницу позже.']},
+kk:{title:'Ауа райы болжамы — Гагаринское кен орны',made:(d)=>'Құрастырылды '+d+' · күндізгі ауысым 07:00–19:00, түнгі ауысым 19:00–07:00',today:'Бүгін',approx:'(шамамен)',
+ wd:['Жс','Дс','Сс','Ср','Бс','Жм','Сб'],wdl:['Жексенбі','Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі'],
+ sr:'Күн шығуы',ss:'Күн батуы',day:'күн ұзақтығы',hm:(h,m)=>h+' сағ '+m+' мин',dshift:'Күндізгі ауысым',nshift:'Түнгі ауысым',
+ temp:'Температура',feels:'Сезіледі',about:'шамамен',pr:'Жауын-шашын',wind:'Жел',hum:'Ылғалдылық',press:'Қысым',
+ u_ms:'м/с',u_mm:'мм',u_cm:'см',u_hg:'мм сын. бағ.',u_mmh:'мм/сағ',gusts:'леп',nowind:'сенімді бағалау жоқ',
+ nowh:'Davis — алаңдағы нақты деректер',tl:['Температура','Сезіледі','Ылғалдылық','Шық нүктесі','Қысым','Жел (10 мин орт.)','Леп (10 мин)','Қазіргі жел','Бағыты','Қазір жауын-шашын','Тәулікте жауын-шашын','24 сағатта жауын-шашын','Айда жауын-шашын'],
+ dirs:['С','ССШ','СШ','ШСШ','Ш','ШОШ','ОШ','ООШ','О','ООБ','ОБ','БОБ','Б','БСБ','СБ','ССБ'],
+ cht:'Күн сайынғы жел лептері, м/с',chn:'Сары бағандар — күндізгі ауысым, көк — түнгі. Сары сызық 10,5 м/с, қызыл 15 м/с. Бағандары жоқ күндер — сенімді бағалау жоқ.',dn:'күндіз',nn:'түнде',
+ leg:['<b>Жел:</b> 🟢 жүк көтергіш механизмдермен түсіру жұмыстарын жоспарлауға болады · 🟡 резервтік уақытты қарастыру керек · 🔴 жоспарламау. Түпкілікті шешімді нысанда нақты метеожағдайлар мен жүк көтергіш механизмдерді пайдалану құжаттамасының талаптары бойынша қабылдайды.','* Түнгі лептер: түнгі +0,7 м/с түзетуі бар модельдер бойынша (дәл баптауға деректер әзірге аз).','Болжам шамамен: мерзім алыс болған сайын дәлдік төмендейді. «шамамен» деп белгіленген күндер — алдын ала бағалау.'],
+ err:['Болжам уақытша қолжетімсіз','Деректер жүктелмеді. Кейінірек бетті жаңартыңыз.']},
+en:{title:'Weather forecast — Gagarinskoye deposit',made:(d)=>'Issued '+d+' · day shift 07:00–19:00, night shift 19:00–07:00',today:'Today',approx:'(approx.)',
+ wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],wdl:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+ sr:'Sunrise',ss:'Sunset',day:'day length',hm:(h,m)=>h+' h '+m+' min',dshift:'Day shift',nshift:'Night shift',
+ temp:'Temperature',feels:'Feels like',about:'about',pr:'Precipitation',wind:'Wind',hum:'Humidity',press:'Pressure',
+ u_ms:'m/s',u_mm:'mm',u_cm:'cm',u_hg:'mmHg',u_mmh:'mm/h',gusts:'gusts',nowind:'no reliable estimate',
+ nowh:'Davis — on-site observation',tl:['Temperature','Feels like','Humidity','Dew point','Pressure','Wind (10-min avg)','Gust (10 min)','Wind now','Direction','Rain now','Rain today','Rain 24 h','Rain this month'],
+ dirs:['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'],
+ cht:'Wind gusts by day, m/s',chn:'Yellow bars — day shift, blue — night shift. Yellow line 10.5 m/s, red line 15 m/s. Days without bars — no reliable estimate.',dn:'day',nn:'night',
+ leg:['<b>Wind:</b> 🟢 unloading with load-lifting machinery can be planned · 🟡 allow a backup window · 🔴 do not plan. The final decision is made on site based on actual weather conditions and the operating documentation of the load-lifting machinery.','* Night gusts: from models with a +0.7 m/s night correction (not enough data for exact tuning yet).','The forecast is approximate: the further ahead, the lower the accuracy. Days marked "approx." are preliminary.'],
+ err:['Forecast temporarily unavailable','Could not load the data. Please refresh later.']},
+tr:{title:'Hava Durumu Tahmini — Gagarinskoye Yatağı',made:(d)=>'Hazırlanma: '+d+' · gündüz vardiyası 07:00–19:00, gece vardiyası 19:00–07:00',today:'Bugün',approx:'(yaklaşık)',
+ wd:['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'],wdl:['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],
+ sr:'Gün doğumu',ss:'Gün batımı',day:'gün uzunluğu',hm:(h,m)=>h+' sa '+m+' dk',dshift:'Gündüz vardiyası',nshift:'Gece vardiyası',
+ temp:'Sıcaklık',feels:'Hissedilen',about:'yaklaşık',pr:'Yağış',wind:'Rüzgâr',hum:'Nem',press:'Basınç',
+ u_ms:'m/s',u_mm:'mm',u_cm:'cm',u_hg:'mmHg',u_mmh:'mm/sa',gusts:'hamle',nowind:'güvenilir tahmin yok',
+ nowh:'Davis — sahadaki ölçüm',tl:['Sıcaklık','Hissedilen','Nem','Çiy noktası','Basınç','Rüzgâr (10 dk ort.)','Hamle (10 dk)','Anlık rüzgâr','Yön','Anlık yağış','Bugünkü yağış','Son 24 saat yağış','Aylık yağış'],
+ dirs:['K','KKD','KD','DKD','D','DGD','GD','GGD','G','GGB','GB','BGB','B','BKB','KB','KKB'],
+ cht:'Günlük rüzgâr hamleleri, m/s',chn:'Sarı sütunlar — gündüz vardiyası, mavi — gece. Sarı çizgi 10,5 m/s, kırmızı 15 m/s. Sütunsuz günler — güvenilir tahmin yok.',dn:'gündüz',nn:'gece',
+ leg:['<b>Rüzgâr:</b> 🟢 yük kaldırma makineleri ile boşaltma planlanabilir · 🟡 yedek zaman aralığı öngörün · 🔴 planlamayın. Nihai karar sahada, gerçek hava koşullarına ve yük kaldırma makinelerinin işletme dokümanlarına göre verilir.','* Gece hamleleri: +0,7 m/s gece düzeltmeli modellere göre (hassas ayar için henüz yeterli veri yok).','Tahmin yaklaşıktır: süre uzadıkça doğruluk azalır. «yaklaşık» işaretli günler ön değerlendirmedir.'],
+ err:['Tahmin geçici olarak kullanılamıyor','Veriler yüklenemedi. Lütfen daha sonra sayfayı yenileyin.']},
+af:{title:'Weervoorspelling — Gagarinskoye-ertsafsetting',made:(d)=>'Opgestel '+d+' · dagskof 07:00–19:00, nagskof 19:00–07:00',today:'Vandag',approx:'(ongeveer)',
+ wd:['So','Ma','Di','Wo','Do','Vr','Sa'],wdl:['Sondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrydag','Saterdag'],
+ sr:'Sonsopkoms',ss:'Sonsondergang',day:'daglengte',hm:(h,m)=>h+' u '+m+' min',dshift:'Dagskof',nshift:'Nagskof',
+ temp:'Temperatuur',feels:'Voel soos',about:'omtrent',pr:'Neerslag',wind:'Wind',hum:'Humiditeit',press:'Druk',
+ u_ms:'m/s',u_mm:'mm',u_cm:'cm',u_hg:'mmHg',u_mmh:'mm/h',gusts:'windstote',nowind:'geen betroubare skatting',
+ nowh:'Davis — waarneming op die terrein',tl:['Temperatuur','Voel soos','Humiditeit','Doupunt','Druk','Wind (10 min gem.)','Windstoot (10 min)','Wind nou','Rigting','Reën nou','Reën vandag','Reën 24 uur','Reën hierdie maand'],
+ dirs:['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW'],
+ cht:'Windstote per dag, m/s',chn:'Geel balke — dagskof, blou — nagskof. Geel lyn 10,5 m/s, rooi lyn 15 m/s. Dae sonder balke — geen betroubare skatting.',dn:'dag',nn:'nag',
+ leg:['<b>Wind:</b> 🟢 aflaai met hyseisetoerusting kan beplan word · 🟡 voorsien \'n rugsteunvenster · 🔴 moenie beplan nie. Die finale besluit word op die terrein geneem volgens werklike weerstoestande en die bedryfsdokumentasie van die hyseisetoerusting.','* Nagwindstote: volgens modelle met \'n nagkorreksie van +0,7 m/s (nog te min data vir akkurate instelling).','Die voorspelling is \'n skatting: hoe verder vooruit, hoe laer die akkuraatheid. Dae gemerk «ongeveer» is voorlopig.'],
+ err:['Voorspelling tydelik nie beskikbaar nie','Kon nie die data laai nie. Herlaai asseblief later.']}};
+const PR=[
+ [/^Без осадков$/,{ru:'Без осадков',kk:'Жауын-шашынсыз',en:'No precipitation',tr:'Yağışsız',af:'Geen neerslag'}],
+ [/^Снег, около (\d+) см$/,{ru:'Снег, около $1 см',kk:'Қар, шамамен $1 см',en:'Snow, about $1 cm',tr:'Kar, yaklaşık $1 cm',af:'Sneeu, omtrent $1 cm'}],
+ [/^Небольшой снег \(меньше 1 см\)$/,{ru:'Небольшой снег (меньше 1 см)',kk:'Аздаған қар (1 см-ден аз)',en:'Light snow (under 1 cm)',tr:'Hafif kar (1 cm altı)',af:'Ligte sneeu (minder as 1 cm)'}],
+ [/^Осадки \(снег или дождь со снегом\), (\d+) мм$/,{ru:'Осадки (снег или дождь со снегом), $1 мм',kk:'Жауын-шашын (қар немесе жаңбырлы қар), $1 мм',en:'Precipitation (snow or sleet), $1 mm',tr:'Yağış (kar veya karla karışık yağmur), $1 mm',af:'Neerslag (sneeu of ysreën), $1 mm'}],
+ [/^Небольшие осадки \(снег или дождь со снегом\), меньше 1 мм$/,{ru:'Небольшие осадки (снег или дождь со снегом), меньше 1 мм',kk:'Аздаған жауын-шашын (қар немесе жаңбырлы қар), 1 мм-ден аз',en:'Light precipitation (snow or sleet), under 1 mm',tr:'Hafif yağış (kar veya karla karışık yağmur), 1 mm altı',af:'Ligte neerslag (sneeu of ysreën), minder as 1 mm'}],
+ [/^Дождь, (\d+) мм$/,{ru:'Дождь, $1 мм',kk:'Жаңбыр, $1 мм',en:'Rain, $1 mm',tr:'Yağmur, $1 mm',af:'Reën, $1 mm'}],
+ [/^Небольшой дождь, меньше 1 мм$/,{ru:'Небольшой дождь, меньше 1 мм',kk:'Аздаған жаңбыр, 1 мм-ден аз',en:'Light rain, under 1 mm',tr:'Hafif yağmur, 1 mm altı',af:'Ligte reën, minder as 1 mm'}]];
+let lang='ru';try{const s=localStorage.getItem('lang');if(L.includes(s))lang=s}catch(e){}
+const tt=()=>T[lang];
+function prTr(s){s=(s||'').replace(/^\S+\s/,'');for(const [re,m] of PR){if(re.test(s))return s.replace(re,m[lang])}return s}
+const wdOf=d=>{const [a,b,c]=d.date.split('.').map(Number);return new Date(c,b-1,a).getDay()};
+const dlTr=s=>{const m=s.match(/(\d+) ч (\d+) мин/);return m?tt().hm(m[1],m[2]):s};
+
 const $=id=>document.getElementById(id);
+const f1=(x,n=1)=>x==null||isNaN(x)?'—':x.toFixed(n).replace('.',lang=='en'?'.':',');
 const rank={r:3,y:2,g:1,u:0};
 const lab={g:'🟢',y:'🟡',r:'🔴',u:'—'};
 const fmt=n=>n==null?'—':(n>0?'+':'')+n+'°';
@@ -66,39 +144,53 @@ function ico(d){const p=(d.shifts.day.pr||'')+' '+(d.shifts.night.pr||'');
  if(/Дожд/.test(p)&&!/снег/i.test(p))return'🌧';if(/Снег|снег|❄/.test(p))return'🌨';if(/осадк/.test(p)&&!/Без/.test(p))return'🌦';return'☀️'}
 function st(d){const a=[d.shifts.day.st,d.shifts.night.st].sort((x,y)=>rank[y]-rank[x]);return a[0]}
 function gmax(d){return Math.max(d.shifts.day.gust??0,d.shifts.night.gust??0)}
-
+function renderNow(){
+ const x=tt(),n=D.now;
+ if(!n){$('now').innerHTML='<h2>Davis <span>'+D.dav_t+'</span></h2><div class="tl"><div><div class="l">'+x.tl[6]+'</div><b>'+D.dav_g+' <small>'+x.u_ms+'</small></b></div></div>';return}
+ const v=n.v,tile=(i,val,u)=>'<div><div class="l">'+x.tl[i]+'</div><b>'+val+(u?' <small>'+u+'</small>':'')+'</b></div>';
+ const dir=v.wind_dir_scalar_avg_last_10_min,d16=dir==null?'—':x.dirs[Math.round(dir/22.5)%16]+' '+Math.round(dir)+'°';
+ const mm=y=>y==null?null:y*0.750062;
+ $('now').innerHTML='<h2>'+x.nowh+' <span>'+n.t+'</span></h2><div class="tl">'+
+  tile(0,f1(v.temp),'°C')+tile(1,f1(v.thw_index),'°C')+tile(2,f1(v.hum,0),'%')+tile(3,f1(v.dew_point),'°C')+tile(4,f1(mm(v.bar_sea_level),0),x.u_hg)+
+  tile(5,f1(v.wind_speed_avg_last_10_min),x.u_ms)+tile(6,f1(v.wind_speed_hi_last_10_min),x.u_ms)+tile(7,f1(v.wind_speed_last),x.u_ms)+tile(8,d16,'')+
+  tile(9,f1(v.rain_rate_last_mm),x.u_mmh)+tile(10,f1(v.rainfall_day_mm),x.u_mm)+tile(11,f1(v.rainfall_last_24_hr_mm),x.u_mm)+tile(12,f1(v.rainfall_month_mm),x.u_mm)+'</div>'}
 let sel=0;
 function render(){
- $('made').textContent='Составлен '+D.made+' · дневная смена 07:00–19:00, ночная 19:00–07:00';
- $('now').innerHTML='<div><div class="l">Davis — последний порыв</div><b>'+D.dav_g+' м/с</b></div><div><div class="l">Данные станции</div><div>'+D.dav_t+'</div></div>';
+ const x=tt();document.documentElement.lang=lang;document.title=x.title;
+ $('h1').textContent=x.title;$('cht').textContent=x.cht;
+ $('leg').innerHTML='<p>'+x.leg[0]+'</p><p>'+x.leg[1]+'</p><p>'+x.leg[2]+'</p>';
+ $('lg').innerHTML=L.map(l=>'<button data-l="'+l+'" class="'+(l==lang?'on':'')+'">'+LN[l]+'</button>').join('');
+ document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}render();chart()});
+ $('made').textContent=x.made(D.made);
+ renderNow();
  $('strip').innerHTML=D.days.map((d,i)=>{const s=d.shifts,tmax=Math.max(s.day.tmax,s.night.tmax),tmin=Math.min(s.day.tmin,s.night.tmin),g=gmax(d),k=st(d);
-  return '<button class="dc'+(i==sel?' sel':'')+'" data-i="'+i+'"><div class="wd">'+(i==0?'Сегодня':({'Понедельник':'Пн','Вторник':'Вт','Среда':'Ср','Четверг':'Чт','Пятница':'Пт','Суббота':'Сб','Воскресенье':'Вс'}[d.wd]||d.wd))+'</div><div class="dt">'+d.date.slice(0,5)+(d.approx?' ~':'')+'</div><div class="ic">'+ico(d)+'</div><div class="t">'+fmt(tmax)+' <span>'+fmt(tmin)+'</span></div><div class="gs '+k+'">'+(k=='u'&&!g?'ветер ?':'💨 '+g+' м/с')+'</div></button>'}).join('');
+  return '<button class="dc'+(i==sel?' sel':'')+'" data-i="'+i+'"><div class="wd">'+(i==0?x.today:x.wd[wdOf(d)])+'</div><div class="dt">'+d.date.slice(0,5)+(d.approx?' ~':'')+'</div><div class="ic">'+ico(d)+'</div><div class="t">'+fmt(tmax)+' <span>'+fmt(tmin)+'</span></div><div class="gs '+k+'">'+(k=='u'&&!g?'? '+x.u_ms:'💨 '+g+' '+x.u_ms)+'</div></button>'}).join('');
  document.querySelectorAll('.dc').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;render()});
  const d=D.days[sel];
  const blk=(n,s)=>'<div class="s"><h3>'+n+'</h3>'+
-  '<div class="r2"><span>Температура</span><b>'+fmt(s.tmin)+' … '+fmt(s.tmax)+'</b></div>'+
-  '<div class="r2"><span>Ощущается</span><span>около '+fmt(s.feels)+'</span></div>'+
-  '<div class="r2"><span>Осадки</span><span>'+(s.pr||'').replace(/^\S+\s/,'')+'</span></div>'+
-  '<div class="r2"><span>Ветер</span><span>'+(s.gust==null?'нет надёжной оценки':'~'+s.wind+' м/с, порывы '+s.gust+' м/с '+(s.night?'*':''))+' <span class="badge '+s.st+'">'+lab[s.st]+'</span></span></div>'+
-  '<div class="r2"><span>Влажность</span><span>'+s.rh+' %</span></div>'+
-  '<div class="r2"><span>Давление</span><span>'+s.p+' мм рт. ст.</span></div></div>';
- $('det').innerHTML='<h2>'+d.wd+', '+d.date+(d.approx?' (ориентировочно)':'')+'</h2><div class="sun">🌅 Восход '+d.sr+' · 🌇 Закат '+d.ss+' · день '+d.dl+'</div><div class="sh">'+blk('☀ Дневная смена 07:00–19:00',d.shifts.day)+blk('🌙 Ночная смена 19:00–07:00',d.shifts.night)+'</div>';
+  '<div class="r2"><span>'+x.temp+'</span><b>'+fmt(s.tmin)+' … '+fmt(s.tmax)+'</b></div>'+
+  '<div class="r2"><span>'+x.feels+'</span><span>'+x.about+' '+fmt(s.feels)+'</span></div>'+
+  '<div class="r2"><span>'+x.pr+'</span><span>'+prTr(s.pr)+'</span></div>'+
+  '<div class="r2"><span>'+x.wind+'</span><span>'+(s.gust==null?x.nowind:'~'+s.wind+' '+x.u_ms+', '+x.gusts+' '+s.gust+' '+x.u_ms+' '+(s.night?'*':''))+' <span class="badge '+s.st+'">'+lab[s.st]+'</span></span></div>'+
+  '<div class="r2"><span>'+x.hum+'</span><span>'+s.rh+' %</span></div>'+
+  '<div class="r2"><span>'+x.press+'</span><span>'+s.p+' '+x.u_hg+'</span></div></div>';
+ $('det').innerHTML='<h2>'+x.wdl[wdOf(d)]+', '+d.date+(d.approx?' '+x.approx:'')+'</h2><div class="sun">🌅 '+x.sr+' '+d.sr+' · 🌇 '+x.ss+' '+d.ss+' · '+x.day+' '+dlTr(d.dl)+'</div><div class="sh">'+blk('☀ '+x.dshift+' 07:00–19:00',d.shifts.day)+blk('🌙 '+x.nshift+' 19:00–07:00',d.shifts.night)+'</div>';
 }
 function chart(){
- const W=640,H=220,L=30,B=26,n=D.days.length,bw=(W-L)/n,mx=20,y=v=>H-B-(H-B-10)*v/mx;
- let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Порывы по дням">';
- [0,5,10,15,20].forEach(v=>s+='<line x1="'+L+'" x2="'+W+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="currentColor" opacity=".12"/><text x="2" y="'+(y(v)+4)+'">'+v+'</text>');
- s+='<line x1="'+L+'" x2="'+W+'" y1="'+y(10.5)+'" y2="'+y(10.5)+'" stroke="var(--y)" stroke-dasharray="4 3"/><line x1="'+L+'" x2="'+W+'" y1="'+y(15)+'" y2="'+y(15)+'" stroke="var(--r)" stroke-dasharray="4 3"/>';
- D.days.forEach((d,i)=>{const x=L+i*bw+bw*.2,w=bw*.6;
-  [['day',0],['night',1]].forEach(([k,j])=>{const g=d.shifts[k].gust;if(g==null)return;const ww=w/2-1,xx=x+j*(w/2+1);
-   s+='<rect x="'+xx+'" y="'+y(g)+'" width="'+ww+'" height="'+(y(0)-y(g))+'" rx="2" fill="var(--'+(k=='day'?'acc':'u')+')"><title>'+d.date+' '+(k=='day'?'день':'ночь')+': '+g+' м/с</title></rect>'});
-  s+='<text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle">'+d.date.slice(0,2)+'.'+d.date.slice(3,5)+'</text>'});
- s+='</svg><div class="sub">Синие столбцы — дневная смена, серые — ночная. Жёлтая линия 10,5 м/с, красная 15 м/с. Дни без столбцов — нет надёжной оценки.</div>';
+ const x=tt(),W=640,H=220,Lf=30,B=26,n=D.days.length,bw=(W-Lf)/n,mx=20,y=v=>H-B-(H-B-10)*v/mx;
+ let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+x.cht+'">';
+ [0,5,10,15,20].forEach(v=>s+='<line x1="'+Lf+'" x2="'+W+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="currentColor" opacity=".12"/><text x="2" y="'+(y(v)+4)+'">'+v+'</text>');
+ s+='<line x1="'+Lf+'" x2="'+W+'" y1="'+y(10.5)+'" y2="'+y(10.5)+'" stroke="var(--y)" stroke-dasharray="4 3"/><line x1="'+Lf+'" x2="'+W+'" y1="'+y(15)+'" y2="'+y(15)+'" stroke="var(--r)" stroke-dasharray="4 3"/>';
+ D.days.forEach((d,i)=>{const xx0=Lf+i*bw+bw*.2,w=bw*.6;
+  [['day',0],['night',1]].forEach(([k,j])=>{const g=d.shifts[k].gust;if(g==null)return;const ww=w/2-1,xx=xx0+j*(w/2+1);
+   s+='<rect x="'+xx+'" y="'+y(g)+'" width="'+ww+'" height="'+(y(0)-y(g))+'" rx="2" fill="var(--'+(k=='day'?'day':'night')+')"><title>'+d.date+' '+(k=='day'?x.dn:x.nn)+': '+g+' '+x.u_ms+'</title></rect>'});
+  s+='<text x="'+(xx0+w/2)+'" y="'+(H-8)+'" text-anchor="middle">'+d.date.slice(0,2)+'.'+d.date.slice(3,5)+'</text>'});
+ s+='</svg><div class="sub">'+x.chn+'</div>';
  $('chart').innerHTML=s}
 async function load(){
  try{const q='?t='+Date.now();
-  const [a,b]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
-  D=parse(a,b)}catch(e){document.body.innerHTML='<div class="w"><h1>Прогноз временно недоступен</h1><p class="sub">Не удалось загрузить данные. Обновите страницу позже.</p></div>';return}
+  const [a,b,c]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
+  D=parse(a,b);D.now=parseNow(c)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
  render();chart()}
 load();
 </script></body></html>
