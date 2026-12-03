@@ -29,6 +29,7 @@ h1{font-size:22px;margin:4px 0}.sub{color:var(--mut);font-size:14px}
 svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cp{font:inherit;font-size:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:6px 12px;cursor:pointer}
 .sum{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:14px 0}.sum h2{margin:0 0 6px;font-size:15px}.sum p{margin:4px 0;font-size:15px}.alr{border-radius:10px;padding:8px 10px;font-weight:600;margin-bottom:8px}
+.rd{border-top:1px solid var(--bd);padding:8px 0;font-size:14px}.rd .rb{display:inline-block;padding:1px 9px;border-radius:10px;font-weight:600;font-size:12px}.rd div{margin-top:3px}.rd.rok{color:var(--g);font-weight:600}.rh{margin:10px 0 2px;font-size:14px;color:var(--mut)}.rdt{margin-top:8px}.rdt summary{cursor:pointer;font-weight:600;padding:6px 0}.rn{margin-top:10px}#roads h2{margin:0 0 4px;font-size:16px}
 .by{text-align:center;color:var(--mut);font-size:11px;opacity:.7;margin:18px 0 6px}
 .leg{font-size:13px;color:var(--mut);margin-top:14px}.leg p{margin:6px 0}
 .lg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.lg button{font:inherit;font-size:13px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:3px 9px;cursor:pointer}.lg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -38,6 +39,7 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px
 <div class="sub" id="made"></div>
 <div class="sum" id="sum"></div>
 <div class="now" id="now"></div>
+<div class="now" id="roads"></div>
 <div class="sw"><button class="ar l" id="arl" aria-label="←">‹</button><div class="strip" id="strip"></div><button class="ar r" id="arr" aria-label="→">›</button></div>
 <div class="det" id="det"></div>
 <div class="ch"><h2 id="cht"></h2><div id="chart"></div></div>
@@ -195,6 +197,29 @@ function renderH24(){const x=tt(),H=D.hist||[];
   s2='<svg viewBox="0 0 '+W+' '+Ht+'" role="img">'+axis(yt,ticks)+(lo<0&&hi>0?'<line x1="'+Lf+'" x2="'+W+'" y1="'+yt(0)+'" y2="'+yt(0)+'" stroke="var(--acc)" stroke-dasharray="4 3"/>':'')+
   lines(H.filter(p=>!isNaN(p.temp)),p=>X(p.ms).toFixed(1)+','+yt(p.temp).toFixed(1),'var(--acc)',2.2)+hrs()+'</svg>'}
  $('h24').innerHTML='<h2>'+x.h24+'</h2><div class="sub">'+x.hw+'</div>'+s1+(s2?'<div class="sub">'+x.ht+'</div>'+s2:'')}
+function parseRoads(t){const o={upd:null,rows:[]};
+ for(const l of (t||'').replace(/^﻿/,'').split(/\r?\n/)){if(!l)continue;
+  if(l[0]=='#'){const p=l.split(';');if(p[0]=='#updated')o.upd=p[1];continue}
+  const p=l.split(';');if(p.length<8)continue;
+  o.rows.push({lv:+p[0],pri:p[1]=='1',gid:p[2],start:p[3],reg:p[4]?p[4].split(','):[],ru:p[5],kz:p[6],en:p[7]})}
+ return o}
+const RD={
+ru:{t:'Дороги и ограничения движения',src:'Источник: КазАвтоЖол',upd:'обновлено',none:'В Жамбылской, Алматинской и Туркестанской областях ограничений не зафиксировано.',pri:'Ближайшие области',oth:'Другие области',since:'с',stale:'данные устарели',lv:{1:'Все виды транспорта',2:'Грузовые с прицепом или полуприцепом',3:'Дизельный и общественный транспорт',4:'Все легковые автомобили'},reg:{ZH:'Жамбылская обл.',AL:'Алматинская обл.',TU:'Туркестанская обл.'},note:'Данные ситуационного центра КазАвтоЖол (qaj.kz), не официальное оповещение. Карта:',map:'открыть карту'},
+kk:{t:'Жолдар және қозғалыс шектеулері',src:'Дереккөз: ҚазАвтоЖол',upd:'жаңартылды',none:'Жамбыл, Алматы және Түркістан облыстарында шектеулер тіркелмеген.',pri:'Жақын облыстар',oth:'Басқа облыстар',since:'басталуы',stale:'деректер ескірген',lv:{1:'Барлық көлік түрлері',2:'Тіркемесі бар жүк көліктері',3:'Дизельді және қоғамдық көлік',4:'Барлық жеңіл көліктер'},reg:{ZH:'Жамбыл обл.',AL:'Алматы обл.',TU:'Түркістан обл.'},note:'ҚазАвтоЖол (qaj.kz) жағдаяттық орталығының деректері, ресми хабарландыру емес. Карта:',map:'картаны ашу'},
+en:{t:'Roads and traffic restrictions',src:'Source: KazAvtoZhol',upd:'updated',none:'No restrictions recorded in Zhambyl, Almaty and Turkistan regions.',pri:'Nearby regions',oth:'Other regions',since:'since',stale:'data outdated',lv:{1:'All vehicles',2:'Trucks with trailers or semi-trailers',3:'Diesel and public transport',4:'All passenger cars'},reg:{ZH:'Zhambyl region',AL:'Almaty region',TU:'Turkistan region'},note:'Data from the KazAvtoZhol situation centre (qaj.kz); not an official notice. Map:',map:'open map'},
+tr:{t:'Yollar ve trafik kısıtlamaları',src:'Kaynak: KazAvtoZhol',upd:'güncellendi',none:'Jambıl, Almatı ve Türkistan bölgelerinde kayıtlı kısıtlama yok.',pri:'Yakın bölgeler',oth:'Diğer bölgeler',since:'başlangıç',stale:'veri eski',lv:{1:'Tüm araçlar',2:'Römorklu veya yarı römorklu kamyonlar',3:'Dizel ve toplu taşıma araçları',4:'Tüm binek araçlar'},reg:{ZH:'Jambıl bölgesi',AL:'Almatı bölgesi',TU:'Türkistan bölgesi'},note:'Veriler KazAvtoZhol (qaj.kz) durum merkezinden alınmıştır; resmi bildirim değildir. Harita:',map:'haritayı aç'},
+af:{t:'Paaie en verkeersbeperkings',src:'Bron: KazAvtoZhol',upd:'opgedateer',none:'Geen beperkings aangeteken in die Zjambyl-, Almaty- en Turkistan-streke nie.',pri:'Nabygeleë streke',oth:'Ander streke',since:'sedert',stale:'data verouderd',lv:{1:'Alle voertuie',2:'Vragmotors met sleepwa',3:'Diesel- en openbare vervoer',4:'Alle personemotors'},reg:{ZH:'Zjambyl-streek',AL:'Almaty-streek',TU:'Turkistan-streek'},note:"Data van die KazAvtoZhol-situasiesentrum (qaj.kz); nie 'n amptelike kennisgewing nie. Kaart:",map:'maak kaart oop'}};
+function renderRoads(){const el=$('roads'),R=D.roads;if(!R||!R.upd){el.innerHTML='';return}
+ const x=RD[lang],col={1:'#d33a3a',2:'#e8821a',3:'#e0a100',4:'#2f7fd6'};
+ const txt=r=>(lang=='kk'&&r.kz)||((lang=='en'||lang=='tr'||lang=='af')&&r.en)||r.ru;
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const item=r=>'<div class="rd"><span class="rb" style="background:'+col[r.lv]+';color:'+(r.lv==3?'#222':'#fff')+'">'+x.lv[r.lv]+'</span>'+(r.reg.length?' <b>'+r.reg.map(c=>x.reg[c]).join(', ')+'</b>':'')+(r.start?' <span class="sub">'+x.since+' '+r.start+'</span>':'')+'<div>'+esc(txt(r))+'</div></div>';
+ const P=R.rows.filter(r=>r.pri),O=R.rows.filter(r=>!r.pri);
+ let stale='';try{const m=Math.round((Date.now()-Date.parse(R.upd.replace(' ','T')+'+05:00'))/60000);if(m>90)stale=' · <b style="color:var(--r)">'+x.stale+'</b>'}catch(e){}
+ el.innerHTML='<h2>🚧 '+x.t+'</h2><div class="sub">'+x.src+' · '+x.upd+' '+R.upd.slice(5,16).replace('-','.').replace(/^(\d+)\.(\d+)/,'$2.$1')+stale+'</div>'
+  +'<h3 class="rh">'+x.pri+'</h3>'+(P.length?P.map(item).join(''):'<div class="rd rok">✅ '+x.none+'</div>')
+  +(O.length?'<details class="rdt"><summary>'+x.oth+': '+O.length+'</summary>'+O.map(item).join('')+'</details>':'')
+  +'<div class="sub rn">'+x.note+' <a href="https://ru.qaj.kz/s/" target="_blank" rel="noopener">'+x.map+'</a></div>'}
 function renderNow(){
  const x=tt(),n=D.now;
  if(!n){$('now').innerHTML='<h2>Davis <span>'+D.dav_t+'</span></h2><div class="tl"><div><div class="l">'+x.tl[6]+'</div><b>'+D.dav_g+' <small>'+x.u_ms+'</small></b></div></div>';return}
@@ -225,7 +250,7 @@ function render(){
  $('lg').innerHTML=L.map(l=>'<button data-l="'+l+'" class="'+(l==lang?'on':'')+'">'+LN[l]+'</button>').join('');
  document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}render();chart()});
  $('made').textContent=x.made(D.made);
- renderSum();renderNow();
+ renderSum();renderNow();renderRoads();
  const sx=$('strip').scrollLeft||0;
  $('strip').innerHTML=D.days.map((d,i)=>{const s=d.shifts,tmax=Math.max(s.day.tmax,s.night.tmax),tmin=Math.min(s.day.tmin,s.night.tmin),g=gmax(d),k=st(d);
   return '<button class="dc'+(i==sel?' sel':'')+'" data-i="'+i+'"><div class="wd">'+(i==0?x.today:x.wd[wdOf(d)])+'</div><div class="dt">'+d.date.slice(0,5)+(d.approx?' ~':'')+'</div><div class="ic">'+ico(d)+'</div><div class="t">'+fmt(tmax)+' <span>'+fmt(tmin)+'</span></div><div class="gs '+k+'">'+(k=='u'&&!g?'? '+x.u_ms:'💨 '+g+' '+x.u_ms)+'</div></button>'}).join('');
@@ -263,8 +288,8 @@ function chart(){
  $('chart').innerHTML=s;renderH24()}
 async function load(){
  try{const q='?t='+Date.now();
-  const [a,b,c,e,hh]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
-  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
+  const [a,b,c,e,hh,rr]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
+  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh);D.roads=parseRoads(rr)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
  render();chart();
  const s=$('strip');s.addEventListener('scroll',arrows);window.addEventListener('resize',arrows);
  $('arl').onclick=()=>s.scrollBy({left:-s.clientWidth*.7,behavior:'smooth'});$('arr').onclick=()=>s.scrollBy({left:s.clientWidth*.7,behavior:'smooth'});setTimeout(arrows,50)}
