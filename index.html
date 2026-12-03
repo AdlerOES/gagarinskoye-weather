@@ -209,7 +209,7 @@ function parseRoads(t){const o={upd:null,rows:[]};
  for(const l of (t||'').replace(/^﻿/,'').split(/\r?\n/)){if(!l)continue;
   if(l[0]=='#'){const p=l.split(';');if(p[0]=='#updated')o.upd=p[1];continue}
   const p=l.split(';');if(p.length<8)continue;
-  o.rows.push({lv:+p[0],pri:p[1]=='1',gid:p[2],start:p[3],reg:p[4]?p[4].split(','):[],ru:p[5],kz:p[6],en:p[7]})}
+  o.rows.push({lv:+p[0],pri:p[1]=='1',gid:p[2],start:p[3],reg:p[4]?p[4].split(','):[],ru:p[5],kz:p[6],en:p[7],tr:p[8]||'',af:p[9]||'',mt:p[10]=='1'})}
  return o}
 const RD={
 ru:{t:'Дороги и ограничения движения',src:'Источник: КазАвтоЖол',upd:'обновлено',none:'В Жамбылской, Алматинской и Туркестанской областях ограничений не зафиксировано.',pri:'Ближайшие области',oth:'Другие области',since:'с',stale:'данные устарели',lv:{1:'Все виды транспорта',2:'Грузовые с прицепом или полуприцепом',3:'Дизельный и общественный транспорт',4:'Все легковые автомобили'},reg:{ZH:'Жамбылская обл.',AL:'Алматинская обл.',TU:'Туркестанская обл.'},note:'Данные ситуационного центра КазАвтоЖол (qaj.kz), не официальное оповещение. Карта:',map:'открыть карту'},
@@ -229,7 +229,7 @@ function drawMap(){const LF=window.L,el=$('rmap');if(!el)return;if(rmap){try{rma
  const rows=R.rows.filter(r=>G[r.gid]);
  el.innerHTML='';const HQ=[43.41245,74.65181];rmap=LF.map(el,{scrollWheelZoom:true}).setView(rows.length?[43.5,71.5]:HQ,rows.length?6:8);
  LF.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(rmap);
- const txt=r=>(lang=='kk'&&r.kz)||((lang=='en'||lang=='tr'||lang=='af')&&r.en)||r.ru;
+ const txt=r=>(lang=='ru'?r.ru:(r[lang]||r.ru));
  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
  const fit=[];
  rows.slice().sort((a,b)=>a.pri-b.pri).forEach(r=>{G[r.gid].forEach(ln=>{
@@ -246,9 +246,9 @@ function bindMap(){const b=$('mapb'),w=$('rmapw');if(!b)return;
  setLbl();if(rmapOn)open()}
 function renderRoads(){const el=$('roads'),R=D.roads;if(!R||!R.upd){el.innerHTML='';return}
  const x=RD[lang],col={1:'#ff1f1f',2:'#ff7f00',3:'#ffee00',4:'#007fff'};
- const txt=r=>(lang=='kk'&&r.kz)||((lang=='en'||lang=='tr'||lang=='af')&&r.en)||r.ru;
+ const txt=r=>(lang=='ru'?r.ru:(r[lang]||r.ru));
  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
- const item=r=>'<div class="rd"><span class="rb" style="background:'+col[r.lv]+';color:'+(r.lv==2||r.lv==3?'#222':'#fff')+'">'+x.lv[r.lv]+'</span>'+(r.reg.length?' <b>'+r.reg.map(c=>x.reg[c]).join(', ')+'</b>':'')+(r.start?' <span class="sub">'+x.since+' '+r.start+'</span>':'')+'<div>'+esc(txt(r))+'</div></div>';
+ const item=r=>'<div class="rd"><span class="rb" style="background:'+col[r.lv]+';color:'+(r.lv==2||r.lv==3?'#222':'#fff')+'">'+x.lv[r.lv]+'</span>'+(r.reg.length?' <b>'+r.reg.map(c=>x.reg[c]).join(', ')+'</b>':'')+(r.start?' <span class="sub">'+x.since+' '+r.start+'</span>':'')+'<div>'+esc(txt(r))+'</div>'+(lang!='ru'&&lang!='kk'?(r[lang]?(r.mt?'<div class="sub">'+ANM[lang]+'</div>':''):'<div class="sub">'+ANO[lang]+'</div>'):(lang=='kk'&&!r.kz?'<div class="sub">'+ANO.kk+'</div>':''))+'</div>';
  const P=R.rows.filter(r=>r.pri),O=R.rows.filter(r=>!r.pri);
  let stale='';try{const m=Math.round((Date.now()-Date.parse(R.upd.replace(' ','T')+'+05:00'))/60000);if(m>90)stale=' · <b style="color:var(--r)">'+x.stale+'</b>'}catch(e){}
  el.innerHTML='<h2>🚧 '+x.t+'</h2><div class="sub">'+x.src+' · '+x.upd+' '+R.upd.slice(5,16).replace('-','.').replace(/^(\d+)\.(\d+)/,'$2.$1')+stale+'</div>'
