@@ -52,6 +52,7 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px
 <div class="now" id="roads"></div>
 <div class="now" id="haz"></div>
 <div class="eow" id="eow"></div>
+<div class="by" id="vis" style="display:none"></div>
 <div class="by">© 2026 AdlerOES for <a href="https://slgroup.kz/" target="_blank" rel="noopener">Sunlight Engineering</a></div>
 </div>
 <script>
@@ -340,6 +341,14 @@ function renderHaz(){const el=$('haz');if(!D.days){el.innerHTML='';return}
  el.innerHTML='<h2>⚠️ '+hz('t')+'</h2><div class="sub">'+hz('src')+stale+'</div>'+(out.length?out.map(it).join(''):'<div class="hz hg"><span class="hi">✅</span><div>'+hz('none')+'</div></div>')+det+'<div class="sub rn">'+hz('note')+'</div>';
  $('eow').textContent=hz('eow');const rd=out.filter(o=>o.lv=='r'),ht=$('htop');if(rd.length){ht.style.display='block';ht.textContent='⚠️ '+hz('top')+': '+rd.map(o=>o.t).join(' · ')}else{ht.style.display='none';ht.textContent=''}}
 
+
+const VT={ru:['Посещений','сегодня','за 30 дней','всего'],kk:['Кіру саны','бүгін','30 күнде','барлығы'],en:['Visits','today','30 days','total'],tr:['Ziyaret','bugün','30 gün','toplam'],af:['Besoeke','vandag','30 dae','totaal']};
+let VC=null;
+async function loadVis(){try{
+ const d=new Date(Date.now()+5*3600e3).toISOString().slice(0,10),B='https://gagarinskoye.goatcounter.com/counter/TOTAL.json';
+ const g=async q=>{const r=await fetch(B+q);if(!r.ok)throw 0;return (await r.json()).count};
+ const [a,b,c]=await Promise.all([g('?start='+d),g('?start=month'),g('')]);VC=[a,b,c];showVis()}catch(e){}}
+function showVis(){const el=$('vis');if(!VC||!el)return;const t=VT[lang];el.style.display='block';el.textContent=t[0]+': '+t[1]+' '+VC[0]+' · '+t[2]+' '+VC[1]+' · '+t[3]+' '+VC[2]}
 const AN={ru:'Объявление службы БиОТ',kk:'ЕҚ және ҚТ қызметінің хабарландыруы',en:'HSE announcement',tr:'İSG duyurusu',af:'GOV-aankondiging'};
 const ANM={ru:'',kk:'Автоматты аударма (түпнұсқа орысша)',en:'Machine translation (original in Russian)',tr:'Makine çevirisi (orijinal Rusça)',af:'Masjienvertaling (oorspronklik in Russies)'};
 const ANO={ru:'',kk:'Түпнұсқа орыс тілінде',en:'Original in Russian',tr:'Orijinal metin Rusça',af:'Oorspronklik in Russies'};
@@ -389,7 +398,7 @@ function render(){
  $('lg').innerHTML=L.map(l=>'<button data-l="'+l+'" class="'+(l==lang?'on':'')+'">'+LN[l]+'</button>').join('');
  document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}render();chart()});
  $('made').textContent=x.made(D.made);
- renderAnn();renderSum();renderNow();renderHaz();renderRoads();
+ renderAnn();showVis();renderSum();renderNow();renderHaz();renderRoads();
  const sx=$('strip').scrollLeft||0;
  $('strip').innerHTML=D.days.map((d,i)=>{const s=d.shifts,tmax=Math.max(s.day.tmax,s.night.tmax),tmin=Math.min(s.day.tmin,s.night.tmin),g=gmax(d),k=st(d);
   return '<button class="dc'+(i==sel?' sel':'')+'" data-i="'+i+'"><div class="wd">'+(i==0?x.today:x.wd[wdOf(d)])+'</div><div class="dt">'+d.date.slice(0,5)+(d.approx?' ~':'')+'</div><div class="ic">'+ico(d)+'</div><div class="t">'+fmt(tmax)+' <span>'+fmt(tmin)+'</span></div><div class="gs '+k+'">'+(k=='u'&&!g?'? '+x.u_ms:'💨 '+g+' '+x.u_ms)+'</div></button>'}).join('');
@@ -433,5 +442,7 @@ async function load(){
  setInterval(async()=>{try{const r=await fetch('ann.txt?t='+Date.now());D.ann=parseAnn(r.ok?await r.text():'');renderAnn()}catch(e){}},120000);
  const s=$('strip');s.addEventListener('scroll',arrows);window.addEventListener('resize',arrows);
  $('arl').onclick=()=>s.scrollBy({left:-s.clientWidth*.7,behavior:'smooth'});$('arr').onclick=()=>s.scrollBy({left:s.clientWidth*.7,behavior:'smooth'});setTimeout(arrows,50)}
-load();
-</script></body></html>
+load();loadVis();
+</script>
+<script data-goatcounter="https://gagarinskoye.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
