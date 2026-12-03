@@ -1,1 +1,42 @@
-﻿#cleared;2026-12-03 11:29
+﻿#at;2026-12-03 11:30
+#exp;2026-12-03 23:30
+#text
+⚠️ Ветер 3 м/с, порывы до 5 м/с (11:30). Превышены допустимые условия по порывам ветра для работ с ГПМ и на высоте.
+ОСТАНОВИТЬ:
+• работы с применением ГПМ;
+• работы на высоте;
+• монтажные и погрузочно-разгрузочные работы;
+• работы с риском парусности конструкций и материалов.
+Проверить крепление материалов, временных конструкций и ограждений. Возобновление — только по решению ответственных лиц после снижения ветра.
+#text.af
+⚠️ Wind 3 m/s, windstote tot 5 m/s (11:30). Die toelaatbare windstoot-limiete vir werk met hystoerusting (krane) en werk op hoogte is oorskry.
+STOP:
+• werk met hystoerusting;
+• werk op hoogte;
+• montering en laai-/aflaaiwerk;
+• werk met 'n risiko dat strukture en materiaal deur die wind weggewaai word.
+Kontroleer die vasmaak van materiaal, tydelike strukture en afskortings. Hervat eers op besluit van die verantwoordelike persone nadat die wind gedaal het.
+#text.en
+⚠️ Wind 3 m/s, gusts up to 5 m/s (11:30). Permissible gust limits for work with lifting equipment (cranes) and work at height are exceeded.
+STOP:
+• work with lifting equipment;
+• work at height;
+• assembly and loading/unloading work;
+• work with a risk of structures and materials being blown away.
+Check the securing of materials, temporary structures and barriers. Resume only on the decision of the responsible persons after the wind drops.
+#text.kk
+⚠️ Жел 3 м/с, екпіні 5 м/с дейін (11:30). ЖКМ қолданып жұмыс істеу және биіктікте жұмыс істеу үшін желдің рұқсат етілген екпін шектері асып кетті.
+ТОҚТАТУ:
+• ЖКМ қолданылатын жұмыстар;
+• биіктікте жұмыстар;
+• монтаждау және тиеу-түсіру жұмыстары;
+• конструкциялар мен материалдардың желге ұшу қаупі бар жұмыстар.
+Материалдардың, уақытша конструкциялар мен қоршаулардың бекітілуін тексеріңдер. Жұмысты қайта бастау — жел бәсеңдегеннен кейін жауапты тұлғалардың шешімімен ғана.
+#text.tr
+⚠️ Rüzgâr 3 m/s, hamleler 5 m/s'ye kadar (11:30). Kaldırma ekipmanlarıyla çalışma ve yüksekte çalışma için izin verilen rüzgâr hamlesi sınırları aşıldı.
+DURDURUN:
+• kaldırma ekipmanlarıyla yapılan işler;
+• yüksekte çalışma;
+• montaj ve yükleme-boşaltma işleri;
+• yapıların ve malzemelerin rüzgâra kapılma riski olan işler.
+Malzemelerin, geçici yapıların ve korkulukların sabitlenmesini kontrol edin. Yeniden başlama, rüzgâr azaldıktan sonra yalnızca sorumlu kişilerin kararıyla yapılır.
