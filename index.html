@@ -176,6 +176,8 @@ function renderSum(){const x=tt(),n=D.now;let h='';
  const gd=D.days.filter(d=>d.shifts.day.st=='g'&&d.shifts.night.st=='g').slice(0,5).map(d=>x.wd[wdOf(d)]+' '+d.date.slice(0,5));
  h+='<p><b>'+x.best+':</b> '+(gd.length?gd.join(', '):x.nobest)+'</p>';
  $('sum').innerHTML='<h2>'+x.sumh+'</h2>'+h}
+function lines(arr,f,col,w){let o='',cur=[],pv=null;const fl=()=>{if(cur.length>1)o+='<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" points="'+cur.join(' ')+'"/>';cur=[]};
+ for(const p of arr){if(pv!==null&&p.ms-pv>2400000)fl();cur.push(f(p));pv=p.ms}fl();return o}
 function renderH24(){const x=tt(),H=D.hist||[];
  if(H.length<4){$('h24').innerHTML='';return}
  const W=640,Ht=170,Lf=30,B=24,t0=H[0].ms,t1=H[H.length-1].ms,span=Math.max(t1-t0,1),X=ms=>Lf+(W-Lf-4)*(ms-t0)/span;
@@ -186,12 +188,12 @@ function renderH24(){const x=tt(),H=D.hist||[];
  let s1='<svg viewBox="0 0 '+W+' '+Ht+'" role="img">'+axis(yg,[0,5,10,15,20].filter(v=>v<=mxg))+
   '<line x1="'+Lf+'" x2="'+W+'" y1="'+yg(10.5)+'" y2="'+yg(10.5)+'" stroke="var(--y)" stroke-dasharray="4 3"/><line x1="'+Lf+'" x2="'+W+'" y1="'+yg(15)+'" y2="'+yg(15)+'" stroke="var(--r)" stroke-dasharray="4 3"/>';
  H.forEach(p=>{if(isNaN(p.gust))return;const c=p.gust>=15?'var(--r)':p.gust>=10.5?'var(--y)':'var(--g)';s1+='<rect x="'+(X(p.ms)-bw/2)+'" y="'+yg(p.gust)+'" width="'+bw+'" height="'+Math.max(0,yg(0)-yg(p.gust))+'" fill="'+c+'"/>'});
- s1+='<polyline fill="none" stroke="var(--tx)" stroke-width="1.8" points="'+H.filter(p=>!isNaN(p.avg)).map(p=>X(p.ms).toFixed(1)+','+yg(p.avg).toFixed(1)).join(' ')+'"/>'+hrs()+'</svg>';
+ s1+=lines(H.filter(p=>!isNaN(p.avg)),p=>X(p.ms).toFixed(1)+','+yg(p.avg).toFixed(1),'var(--tx)',1.8)+hrs()+'</svg>';
  const tv=H.map(p=>p.temp).filter(v=>!isNaN(v));let s2='';
  if(tv.length>3){const lo=Math.floor(Math.min(...tv)-1),hi=Math.ceil(Math.max(...tv)+1),yt=v=>Ht-B-(Ht-B-8)*(v-lo)/Math.max(hi-lo,1);
   const step=Math.max(1,Math.round((hi-lo)/4)),ticks=[];for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)ticks.push(v);
   s2='<svg viewBox="0 0 '+W+' '+Ht+'" role="img">'+axis(yt,ticks)+(lo<0&&hi>0?'<line x1="'+Lf+'" x2="'+W+'" y1="'+yt(0)+'" y2="'+yt(0)+'" stroke="var(--acc)" stroke-dasharray="4 3"/>':'')+
-  '<polyline fill="none" stroke="var(--acc)" stroke-width="2.2" points="'+H.filter(p=>!isNaN(p.temp)).map(p=>X(p.ms).toFixed(1)+','+yt(p.temp).toFixed(1)).join(' ')+'"/>'+hrs()+'</svg>'}
+  lines(H.filter(p=>!isNaN(p.temp)),p=>X(p.ms).toFixed(1)+','+yt(p.temp).toFixed(1),'var(--acc)',2.2)+hrs()+'</svg>'}
  $('h24').innerHTML='<h2>'+x.h24+'</h2><div class="sub">'+x.hw+'</div>'+s1+(s2?'<div class="sub">'+x.ht+'</div>'+s2:'')}
 function renderNow(){
  const x=tt(),n=D.now;
