@@ -345,8 +345,8 @@ function renderHaz(){const el=$('haz');if(!D.days){el.innerHTML='';return}
 const VT={ru:['Посещений','сегодня','за 30 дней','всего'],kk:['Кіру саны','бүгін','30 күнде','барлығы'],en:['Visits','today','30 days','total'],tr:['Ziyaret','bugün','30 gün','toplam'],af:['Besoeke','vandag','30 dae','totaal']};
 let VC=null;
 async function loadVis(){try{
- const d=new Date(Date.now()+5*3600e3).toISOString().slice(0,10),B='https://gagarinskoye.goatcounter.com/counter/TOTAL.json';
- const g=async q=>{const r=await fetch(B+q);if(!r.ok)throw 0;return (await r.json()).count};
+ const d=new Date(Date.now()+5*3600e3).toISOString().slice(0,10),H='https://gagarinskoye.goatcounter.com/counter/',P=encodeURIComponent(location.pathname.replace(/\/+$/,'')||'/');
+ const g=async q=>{let r=await fetch(H+P+'.json'+q);if(!r.ok)r=await fetch(H+'TOTAL.json'+q);if(!r.ok)throw 0;return (await r.json()).count};
  const [a,b,c]=await Promise.all([g('?start='+d),g('?start=month'),g('')]);VC=[a,b,c];showVis()}catch(e){}}
 function showVis(){const el=$('vis');if(!VC||!el)return;const t=VT[lang];el.style.display='block';el.textContent=t[0]+': '+t[1]+' '+VC[0]+' · '+t[2]+' '+VC[1]+' · '+t[3]+' '+VC[2]}
 const AN={ru:'Объявление службы БиОТ',kk:'ЕҚ және ҚТ қызметінің хабарландыруы',en:'HSE announcement',tr:'İSG duyurusu',af:'GOV-aankondiging'};
