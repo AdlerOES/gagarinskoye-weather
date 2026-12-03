@@ -35,7 +35,7 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px
 .by{text-align:center;color:var(--mut);font-size:11px;opacity:.7;margin:18px 0 6px}
 .leg{font-size:13px;color:var(--mut);margin-top:14px}.leg p{margin:6px 0}
 .lg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.lg button{font:inherit;font-size:13px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:3px 9px;cursor:pointer}.lg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.hz{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;margin:6px 0;border:1px solid var(--bd);background:var(--card);border-left-width:6px}.hz.y{border-left-color:var(--y)}.hz.r{border-left-color:var(--r)}.hz.g{border-left-color:var(--g)}.hz b{color:var(--tx);display:block}.hz .hx{font-size:14px;margin-top:3px}.hz .hi{font-size:22px;line-height:1.2}.htop{display:block;background:var(--r);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:9px 12px;margin:8px 0}.ann{display:none;margin:10px 0}.annb{border:2px solid var(--y);background:var(--card);border-radius:12px;padding:10px 12px;margin:0 0 8px}.annb .at{font-weight:700;margin-bottom:6px}.annb .atx{white-space:pre-line}.eow{text-align:center;font-weight:600;margin:18px 6px 6px;color:var(--acc)}
+.hz{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;margin:6px 0;border:1px solid var(--bd);background:var(--card);border-left-width:6px}.hz.hy{border-left-color:var(--y)}.hz.hr{border-left-color:var(--r)}.hz.hg{border-left-color:var(--g)}.hz b{color:var(--tx);display:block}.hz .hx{font-size:14px;margin-top:3px}.hz .hi{font-size:22px;line-height:1.2}.htop{display:block;background:var(--r);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:9px 12px;margin:8px 0}.ann{display:none;margin:10px 0}.annb{border:2px solid var(--y);background:var(--card);border-radius:12px;padding:10px 12px;margin:0 0 8px}.annb .at{font-weight:700;margin-bottom:6px}.annb .atx{white-space:pre-line}.eow{text-align:center;font-weight:600;margin:18px 6px 6px;color:var(--acc)}
 </style></head><body><div class="w">
 <div class="lg" id="lg"></div>
 <h1 id="h1"></h1>
@@ -223,19 +223,19 @@ const MD={ru:{show:'🗺 Показать карту',hide:'🗺 Скрыть к
 function loadLeaflet(ok,bad){if(window.L){ok();return}
  const c=document.createElement('link');c.rel='stylesheet';c.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(c);
  const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=ok;s.onerror=bad;document.head.appendChild(s)}
-function drawMap(){const el=$('rmap');if(!el)return;if(rmap){try{rmap.remove()}catch(e){}rmap=null}
+function drawMap(){const LF=window.L,el=$('rmap');if(!el)return;if(rmap){try{rmap.remove()}catch(e){}rmap=null}
  const R=D.roads,G=D.geo||{},x=RD[lang],col={1:'#ff1f1f',2:'#ff7f00',3:'#ffee00',4:'#007fff'};
  const rows=R.rows.filter(r=>G[r.gid]);
- el.innerHTML='';const HQ=[43.41245,74.65181];rmap=L.map(el,{scrollWheelZoom:false}).setView(rows.length?[43.5,71.5]:HQ,rows.length?6:8);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(rmap);
+ el.innerHTML='';const HQ=[43.41245,74.65181];rmap=LF.map(el,{scrollWheelZoom:false}).setView(rows.length?[43.5,71.5]:HQ,rows.length?6:8);
+ LF.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(rmap);
  const txt=r=>(lang=='kk'&&r.kz)||((lang=='en'||lang=='tr'||lang=='af')&&r.en)||r.ru;
  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
  const fit=[];
  rows.slice().sort((a,b)=>a.pri-b.pri).forEach(r=>{G[r.gid].forEach(ln=>{
-  const pl=L.polyline(ln,{color:col[r.lv],weight:r.pri?7:5,opacity:r.pri?1:.7}).addTo(rmap);
+  const pl=LF.polyline(ln,{color:col[r.lv],weight:r.pri?7:5,opacity:r.pri?1:.7}).addTo(rmap);
   pl.bindPopup('<b>'+x.lv[r.lv]+'</b>'+(r.reg.length?'<br>'+r.reg.map(c=>x.reg[c]).join(', '):'')+'<br>'+esc(txt(r)));
   if(r.pri)ln.forEach(p=>fit.push(p))})});
- L.circleMarker(HQ,{radius:11,color:'#fff',weight:3,fillColor:'#1e64c8',fillOpacity:1,interactive:false}).addTo(rmap);
+ LF.circleMarker(HQ,{radius:11,color:'#fff',weight:3,fillColor:'#1e64c8',fillOpacity:1,interactive:false}).addTo(rmap);
  if(fit.length){fit.push(HQ);rmap.fitBounds(fit,{padding:[24,24],maxZoom:9})}
  setTimeout(()=>rmap.invalidateSize(),200)}
 function bindMap(){const b=$('mapb'),w=$('rmapw');if(!b)return;
@@ -326,7 +326,7 @@ function renderHaz(){const el=$('haz');if(!D.days){el.innerHTML='';return}
   if(fr)out.push({lv:fr.q/fr.m>=6?'r':'y',ic:HIC.flood,t:hz('flood'),x:hz('floodd'),d:fr.d.slice(8,10)+'.'+fr.d.slice(5,7)+' · '+f1(fr.q)+' '+hz('ums')+' / '+hz('fav')+' '+f1(fr.m)})}
  out.sort((u,w)=>(u.lv=='r'?0:1)-(w.lv=='r'?0:1));
  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
- const it=o=>'<div class="hz '+o.lv+'"><span class="hi">'+o.ic+'</span><div><b>'+esc(o.t)+'</b><div class="sub">'+esc(o.d)+'</div>'+(o.x?'<div class="hx">'+esc(o.x)+'</div>':'')+'</div></div>';
+ const it=o=>'<div class="hz h'+o.lv+'"><span class="hi">'+o.ic+'</span><div><b>'+esc(o.t)+'</b><div class="sub">'+esc(o.d)+'</div>'+(o.x?'<div class="hx">'+esc(o.x)+'</div>':'')+'</div></div>';
  let stale='',det='';
  if(H){try{if((Date.now()-Date.parse(H.upd.replace(' ','T')+'+05:00'))/60000>120)stale=' · <b style="color:var(--r)">'+hz('stale')+'</b>'}catch(e){}
   const bad=k=>H.src[k]=='err'?' <span class="sub">('+hz('err')+')</span>':'';
@@ -337,7 +337,7 @@ function renderHaz(){const el=$('haz');if(!D.days){el.innerHTML='';return}
    +'<h3 class="rh">☄️ '+hz('ah')+bad('A')+'</h3>'+(H.a.length?H.a.map(a=>'<div class="rd">'+a.cd.slice(8,10)+'.'+a.cd.slice(5,7)+' · '+f1(a.ld)+' '+hz('ld')+' · '+esc(a.des)+(a.v?' · '+f1(+a.v)+' '+hz('ukm')+'/'+(lang=='ru'||lang=='kk'?'с':'s'):'')+'</div>').join(''):'<div class="rd">'+hz('an')+'</div>')
    +'<h3 class="rh">🔥 '+hz('bh')+bad('B')+'</h3>'+(H.b?'<div class="rd">'+esc(H.b.d.slice(0,10))+' · '+esc(H.b.e)+' '+hz('kt')+' · '+H.b.lat+'°N '+H.b.lon+'°E</div>':'<div class="rd">'+hz('bn')+'</div>')
    +'</details>'}
- el.innerHTML='<h2>⚠️ '+hz('t')+'</h2><div class="sub">'+hz('src')+stale+'</div>'+(out.length?out.map(it).join(''):'<div class="hz g"><span class="hi">✅</span><div>'+hz('none')+'</div></div>')+det+'<div class="sub rn">'+hz('note')+'</div>';
+ el.innerHTML='<h2>⚠️ '+hz('t')+'</h2><div class="sub">'+hz('src')+stale+'</div>'+(out.length?out.map(it).join(''):'<div class="hz hg"><span class="hi">✅</span><div>'+hz('none')+'</div></div>')+det+'<div class="sub rn">'+hz('note')+'</div>';
  $('eow').textContent=hz('eow');const rd=out.filter(o=>o.lv=='r'),ht=$('htop');if(rd.length){ht.style.display='block';ht.textContent='⚠️ '+hz('top')+': '+rd.map(o=>o.t).join(' · ')}else{ht.style.display='none';ht.textContent=''}}
 
 const AN={ru:'Объявление службы БиОТ',kk:'ЕҚ және ҚТ қызметінің хабарландыруы',en:'HSE announcement',tr:'İSG duyurusu',af:'GOV-aankondiging'};
