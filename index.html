@@ -331,7 +331,7 @@ function renderHaz(){const el=$('haz');if(!D.days){el.innerHTML='';return}
   det='<details class="rdt"><summary>'+hz('more')+'</summary>'
    +'<h3 class="rh">🌐 '+hz('qh')+bad('Q')+'</h3>'+(H.q.length?H.q.slice(0,15).map(q=>'<div class="rd"><b>M'+f1(q.m)+'</b> · '+dm(q.t)+' · '+q.d+' '+hz('ukm')+' · <span class="sub">'+esc(q.pl)+'</span></div>').join(''):'<div class="rd">'+hz('qn')+'</div>')
    +'<h3 class="rh">🧲 '+hz('kh')+bad('K')+'</h3>'+(H.kp?'<div class="rd">'+hz('knw')+': Kp '+f1(H.kp.now)+' · '+hz('kmx')+': Kp '+f1(H.kp.max)+'</div>':'')
-   +'<h3 class="rh">🌊 '+hz('fh')+bad('F')+'</h3>'+(H.f.length?'<div class="rd">'+hz('fnow')+': '+f1(H.f[0].q)+' '+hz('ums')+' · '+hz('fav')+': '+f1(H.f[0].m)+' · '+hz('fmx')+': '+f1(Math.max.apply(null,H.f.map(r=>r.q)))+'</div>':'<div class="rd">'+hz('fn')+'</div>')
+   +'<h3 class="rh">🌊 '+hz('fh')+bad('F')+'</h3>'+(H.f.some(r=>r.q>0||r.m>0)?'<div class="rd">'+hz('fnow')+': '+f1(H.f[0].q)+' '+hz('ums')+' · '+hz('fav')+': '+f1(H.f[0].m)+' · '+hz('fmx')+': '+f1(Math.max.apply(null,H.f.map(r=>r.q)))+'</div>':'<div class="rd">'+hz('fn')+'</div>')
    +'<h3 class="rh">☄️ '+hz('ah')+bad('A')+'</h3>'+(H.a.length?H.a.map(a=>'<div class="rd">'+a.cd.slice(8,10)+'.'+a.cd.slice(5,7)+' · '+f1(a.ld)+' '+hz('ld')+' · '+esc(a.des)+(a.v?' · '+f1(+a.v)+' '+hz('ukm')+'/'+(lang=='ru'||lang=='kk'?'с':'s'):'')+'</div>').join(''):'<div class="rd">'+hz('an')+'</div>')
    +'<h3 class="rh">🔥 '+hz('bh')+bad('B')+'</h3>'+(H.b?'<div class="rd">'+esc(H.b.d.slice(0,10))+' · '+esc(H.b.e)+' '+hz('kt')+' · '+H.b.lat+'°N '+H.b.lon+'°E</div>':'<div class="rd">'+hz('bn')+'</div>')
    +'</details>'}
