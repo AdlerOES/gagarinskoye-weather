@@ -66,12 +66,9 @@ function parseHist(t){const a=[];
  for(const l of (t||'').replace(/^\uFEFF/,'').split(/\r?\n/)){const p=l.split(';');if(p.length<4)continue;const ms=Date.parse(p[0].replace(' ','T')+'+05:00');if(!isFinite(ms))continue;
   a.push({ms,temp:parseFloat(p[1]),gust:parseFloat(p[2]),avg:parseFloat(p[3])})}
  a.sort((u,w)=>u.ms-w.ms);return a}
-function parseNow(t){const m={};let tm='';
- for(const l of t.replace(/^\uFEFF/,'').split(/\r?\n/)){const p=l.split(';');if(p.length<4)continue;m[p[0]]=parseFloat(p[1].replace(',','.'));if(p[3]>tm)tm=p[3]}
- return Object.keys(m).length?{v:m,t:tm}:null}
-function parseNow(t){const m={};let tm='';
- for(const l of t.replace(/^\uFEFF/,'').split(/\r?\n/)){const p=l.split(';');if(p.length<4)continue;m[p[0]]=parseFloat(p[1].replace(',','.'));if(p[3]>tm)tm=p[3]}
- return Object.keys(m).length?{v:m,t:tm}:null}
+function parseNow(t){const m={},ts={};let tm='';
+ for(const l of t.replace(/^\uFEFF/,'').split(/\r?\n/)){const p=l.split(';');if(p.length<4)continue;m[p[0]]=parseFloat(p[1].replace(',','.'));ts[p[0]]=p[3];if(p[3]>tm&&!/^(pm_|aqi)/.test(p[0]))tm=p[3]}
+ return Object.keys(m).length?{v:m,ts:ts,t:tm}:null}
 function parse(t,dv){
  const days=[];let cur=null,sh=null;const num=s=>parseInt(s.replace('+',''),10);
  for(let l of t.replace(/^\uFEFF/,'').split(/\r?\n/)){
@@ -385,8 +382,11 @@ function renderNow(){
   tile(2,f1(v.hum,0),'%')+tile(3,f1(v.dew_point),'°C')+tile(4,f1(mm(v.bar_sea_level),0),x.u_hg)+
   airTiles(v,x)+'</div>'}
 const AQC=['#50f0e6','#50ccaa','#f0e641','#ff5050','#960032','#7d2181'];
+const AIRNA={ru:['Датчик пыли','нет данных с'],kk:['Шаң датчигі','деректер жоқ, соңғысы'],en:['Dust sensor','no data since'],tr:['Toz sensörü','veri yok, son'],af:['Stofsensor','geen data sedert']};
 function airTiles(v,x){
  const a=v.pm_2p5_nowcast,b=v.pm_10_nowcast;if(a==null&&b==null)return '';
+ const pt=(D.now.ts&&(D.now.ts.pm_2p5_nowcast||D.now.ts.pm_10_nowcast))||'',pm=Date.parse(pt.replace(' ','T')+'+05:00');
+ if(isFinite(pm)&&Date.now()-pm>120*60000){const n=AIRNA[lang];return '<div><div class="l">'+n[0]+'</div><b class="sm" style="color:var(--mut)">'+n[1]+' '+pt.slice(8,10)+'.'+pt.slice(5,7)+' '+pt.slice(11,16)+'</b></div>'}
  const tl=(i,val)=>'<div><div class="l">'+x.tl[i]+'</div><b>'+f1(val)+' <small>'+x.u_pm+'</small></b></div>';
  const c=Math.max(a==null?0:[5,15,50,90,140].filter(q=>a>=q).length,b==null?0:[15,45,120,195,270].filter(q=>b>=q).length);
  return tl(13,a)+tl(14,b)+tl(15,v.pm_2p5_24_hour)+tl(16,v.pm_10_24_hour)+'<div class="aqt"'+(c>=2?' style="background:'+AQC[c]+';color:'+(c<3?'#14202e':'#fff')+'"':'')+'><div class="l">'+x.tl[17]+'</div><b class="sm">'+x.aq[c]+'</b></div>'}
