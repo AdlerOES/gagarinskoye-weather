@@ -172,13 +172,14 @@ function colTemp(v){if(v==null||isNaN(v))return null;
  const S=[[-25,'#5b2a86','#fff'],[-15,'#1f3f9a','#fff'],[-5,'#2f7fd6','#fff'],[5,'#7fc8ee','#14202e'],[15,'#58b86b','#14202e'],[25,'#f0d23c','#14202e'],[32,'#f09a2e','#14202e'],[999,'#d33a3a','#fff']];
  for(const s of S){if(v<s[0])return [s[1],s[2]]}return null}
 function badgeSt(k){return '<span class="badge '+k+'">'+lab[k]+'</span>'}
+function sumDir(n){try{const d=n&&n.v?n.v.wind_dir_scalar_avg_last_10_min:null;if(d==null||!isFinite(d))return '';const x=tt();return ' · <span title="'+x.tl[8]+'"><span style="display:inline-block;transform:rotate('+Math.round(d+180)+'deg)">↑</span> '+x.dirs[Math.round(d/45)%8]+'</span>'}catch(e){return ''}}
 function renderSum(){const x=tt(),n=D.now;let h='';
  let g=null;if(n&&n.v.wind_speed_hi_last_10_min!=null){try{const mins=(Date.now()-new Date(n.t.replace(' ','T')+'+05:00').getTime())/60000;if(mins<=90)g=n.v.wind_speed_hi_last_10_min}catch(e){}}
  if(g!=null&&g>=15)h+='<div class="alr" style="background:var(--r);color:#fff">'+x.al15+'</div>';
  else if(g!=null&&g>=10.5)h+='<div class="alr" style="background:var(--y);color:#222">'+x.al10+'</div>';
  const d0=D.days[0],s0=d0.shifts;
  const part=(k,s)=>x[k]+' '+badgeSt(s.st)+(s.gust==null?'':' '+x.gusts+' '+s.gust+' '+x.u_ms);
- if(g!=null){const c=colWind(g);h+='<p>'+x.sumnow+': <span class="badge" style="background:'+c[0]+';color:'+c[1]+'">'+f1(g)+' '+x.u_ms+'</span></p>'}
+ if(g!=null){const c=colWind(g);h+='<p>'+x.sumnow+': <span class="badge" style="background:'+c[0]+';color:'+c[1]+'">'+f1(g)+' '+x.u_ms+'</span>'+sumDir(n)+'</p>'}
  h+='<p><b>'+x.sumtoday+':</b> '+part('sd',s0.day)+' · '+part('sn',s0.night)+'</p>';
  const gd=D.days.filter(d=>d.shifts.day.st=='g'&&d.shifts.night.st=='g').slice(0,5).map(d=>x.wd[wdOf(d)]+' '+d.date.slice(0,5));
  h+='<p><b>'+x.best+':</b> '+(gd.length?gd.join(', '):x.nobest)+'</p>';
