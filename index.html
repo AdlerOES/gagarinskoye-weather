@@ -172,6 +172,9 @@ function colTemp(v){if(v==null||isNaN(v))return null;
  const S=[[-25,'#5b2a86','#fff'],[-15,'#1f3f9a','#fff'],[-5,'#2f7fd6','#fff'],[5,'#7fc8ee','#14202e'],[15,'#58b86b','#14202e'],[25,'#f0d23c','#14202e'],[32,'#f09a2e','#14202e'],[999,'#d33a3a','#fff']];
  for(const s of S){if(v<s[0])return [s[1],s[2]]}return null}
 function badgeSt(k){return '<span class="badge '+k+'">'+lab[k]+'</span>'}
+function parseSpread(t){const o={};try{for(const l of (t||'').replace(/^\uFEFF/,'').split(/\r?\n/)){const p=l.split(';');if(p.length<3)continue;const m=p[0].match(/^(\d{4})-(\d\d)-(\d\d)$/);if(!m)continue;const key=m[3]+'.'+m[2]+'.'+m[1]+'|'+p[1],g={};for(const kv of p[2].split(',')){const q=kv.split('=');const v=parseFloat(q[1]);if(q[0]&&isFinite(v))g[q[0]]=v}if(Object.keys(g).length)o[key]=g}}catch(e){}return o}
+const SPR=['Модели (без поправок)','Модельдер (түзетусіз)','Models (raw, uncorrected)','Modeller (ham, düzeltmesiz)','Modelle (rou, ongekorrigeer)'];
+function sprRow(d,k,x){try{const g=D.spread&&D.spread[d.date+'|'+k];if(!g)return '';const e=Object.entries(g).sort((a,b)=>b[1]-a[1]);if(e.length<2)return '';return '<div class="r2"><span>'+SPR[L.indexOf(lang)]+'</span><span>'+e.map(([n,v])=>n+' '+Math.round(v)).join(' · ')+' '+x.u_ms+'</span></div>'}catch(e){return ''}}
 function sumDir(n){try{const d=n&&n.v?n.v.wind_dir_scalar_avg_last_10_min:null;if(d==null||!isFinite(d))return '';const x=tt();return ' · <span title="'+x.tl[8]+'"><span style="display:inline-block;transform:rotate('+Math.round(d+180)+'deg)">↑</span> '+x.dirs[Math.round(d/45)%8]+'</span>'}catch(e){return ''}}
 function renderSum(){const x=tt(),n=D.now;let h='';
  let g=null;if(n&&n.v.wind_speed_hi_last_10_min!=null){try{const mins=(Date.now()-new Date(n.t.replace(' ','T')+'+05:00').getTime())/60000;if(mins<=90)g=n.v.wind_speed_hi_last_10_min}catch(e){}}
@@ -437,7 +440,7 @@ function render(){
   '<div class="r2"><span>'+x.feels+'</span><span>'+x.about+' '+fmt(s.feels)+'</span></div>'+
   '<div class="r2"><span>'+x.pr+'</span><span>'+prTr(s.pr)+'</span></div>'+
   '<div class="r2"><span>'+x.wind+'</span><span>'+(s.gust==null?x.nowind:'~'+s.wind+' '+x.u_ms+', '+x.gusts+' '+s.gust+' '+x.u_ms+' '+(s.night?'*':''))+' <span class="badge '+s.st+'">'+lab[s.st]+'</span></span></div>'+
-  '<div class="r2"><span>'+x.hum+'</span><span>'+s.rh+' %</span></div>'+
+  sprRow(d,k,x)+'<div class="r2"><span>'+x.hum+'</span><span>'+s.rh+' %</span></div>'+
   '<div class="r2"><span>'+x.press+'</span><span>'+s.p+' '+x.u_hg+'</span></div>'+airRow(d,k,x)+'</div>';
  $('det').innerHTML='<div class="dh"><h2>'+x.wdl[wdOf(d)]+', '+d.date+(d.approx?' '+x.approx:'')+'</h2><button class="cp" id="cpb">📋 '+x.cp+'</button></div><div class="sun">🌅 '+x.sr+' '+d.sr+' · 🌇 '+x.ss+' '+d.ss+' · '+x.day+' '+dlTr(d.dl)+'</div><div class="sh">'+blk('☀ '+x.dshift+' 07:00–19:00',d.shifts.day,'day')+blk('🌙 '+x.nshift+' 19:00–07:00',d.shifts.night,'night')+'</div>';
  $('cpb').onclick=()=>copyDay(d);
@@ -463,8 +466,8 @@ function chart(){
  $('chart').innerHTML=s;renderH24()}
 async function load(){
  try{const q='?t='+Date.now();
-  const [a,b,c,e,hh,rr,gg,zz,aa]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads_geo.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('haz.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('ann.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
-  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh);D.roads=parseRoads(rr);D.geo=parseGeo(gg);D.haz=parseHaz(zz);D.ann=parseAnn(aa)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
+  const [a,b,c,e,hh,rr,gg,zz,aa,sp]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads_geo.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('haz.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('ann.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('spread.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
+  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh);D.roads=parseRoads(rr);D.geo=parseGeo(gg);D.haz=parseHaz(zz);D.ann=parseAnn(aa);D.spread=parseSpread(sp)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
  render();chart();
  setInterval(async()=>{try{const r=await fetch('ann.txt?t='+Date.now());D.ann=parseAnn(r.ok?await r.text():'');renderAnn()}catch(e){}},120000);
  const s=$('strip');s.addEventListener('scroll',arrows);window.addEventListener('resize',arrows);
