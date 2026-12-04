@@ -1,43 +1,30 @@
-﻿#at;2026-12-03 11:35
-#exp;2026-12-03 23:35
+﻿#at;2026-12-04 06:50
+#exp;2026-12-04 18:50
 #mt;1
 #text
-🚨 ВЗРЫВНЫЕ РАБОТЫ. Дата: 04.12.26, время: 13:00, место: Карьер.
-До отбоя:
-• вывести весь персонал на расстояние не менее 600 м от зоны взрыва;
-• убрать технику на расстояние не менее 500 м.
-До особого распоряжения запрещены: доступ в опасную зону, проход к блок-постам, посторонние работы на прилегающих участках.
-Приступать к работе — только после снятия блок-постов и официального сообщения об окончании взрывных работ (сигнал «ОТБОЙ»).
-Проинформируйте всех работников.
-#text.af
-🚨 ONTPLOFFINGSWERK. Datum: 04.12.26, tyd: 13:00, plek: Groef.
-Tot die uitskakeling:
-• ontruim alle personeel na 'n afstand van minstens 600 m van die ontploffingsone;
-• verwyder die voertuig na 'n afstand van minstens 500 m.
-Tot verdere kennisgewing is die volgende verbode: toegang tot die gevaarlike sone, toegang tot die blokposte, ongemagtigde werk in aangrensende gebiede.
-Begin eers met werk nadat die versperrings verwyder is en daar 'n amptelike aankondiging gemaak is dat die ontploffingswerk voltooi is (die sein "EINDE").
-Lig alle werknemers in.
+⚠️ Ветер усиливается: средний 12 м/с, порывы до 15 м/с (06:45).
+Предельные значения (по средней скорости ветра):
+• люльки — 10 м/с;
+• огневые работы на высоте — 14 м/с;
+• работы на высоте — 15 м/с;
+• работы с кранами — по паспорту крана и фактическим условиям.
+Руководителям работ и ответственным за БПРК: проверить крепление материалов, временных конструкций и ограждений, контролировать ветер на рабочих местах.
+При достижении предельных значений или опасных условиях работы немедленно прекратить.
 #text.en
-🚨 BLASTING OPERATIONS. Date: 12/04/26, Time: 1:00 PM, Location: Quarry.
-Until the curfew:
-• Evacuate all personnel to a distance of at least 600 m from the blast zone.
-• move the equipment to a distance of at least 500 m.
-Until further notice, the following are prohibited: access to the danger zone, access to checkpoints, and unauthorized work in adjacent areas.
-Work may only commence after the checkpoints have been removed and an official announcement has been made regarding the completion of blasting operations (the "ALL CLEAR" signal).
-Inform all employees.
+⚠️ The wind is getting stronger: average 12 m/s, gusts up to 15 m/s (06:45).
+Limit values (based on average wind speed):
+• cradles — 10 m/s;
+• hot work at height — 14 m/s;
+• Work at height — 15 m/s;
+• work with cranes — according to the crane's technical passport and actual conditions.
+Work supervisors and those responsible for project-related occupational health and safety (BPRK): Check the fastening of materials, temporary structures, and barriers, and monitor wind conditions at workplaces.
+If limit values are reached or hazardous operating conditions occur, stop work immediately.
 #text.kk
-🚨 ЖАРЫЛЫС ЖҰМЫСТАРЫ. Күні: 04.12.26, уақыты: 13:00, орны: карьер.
-Ұйқыға жатар алдында:
-• барлық қызметкерлерді жарылыс аймағынан кемінде 600 м қашықтыққа шығару;
-• техниканы кем дегенде 500 м қашықтыққа алып кету керек.
-Арнайы бұйрыққа дейін келесілерге тыйым салынады: қауіпті аймаққа кіру, блокбекеттерге өту, іргелес учаскелерде бөгде жұмыстарды жүргізу.
-Жұмысқа тек блок-бекеттер алынып тасталғаннан және жарылыс жұмыстарының аяқталғаны туралы ресми хабарламадан кейін ( «ТОҚТАТУ» сигналы) кірісуге болады.
-Барлық қызметкерлерді хабардар етіңіз.
-#text.tr
-🚨 PATLATMA ÇALIŞMALARI. Tarih: 04.12.26, Saat: 13:00, Yer: Taş Ocağı.
-Kapanış saatine kadar:
-• Tüm personeli patlama alanından en az 600 metre uzağa çıkarmak;
-• İş makinelerini en az 500 metre uzağa çekin.
-Özel bir talimat verilene kadar şunlar yasaktır: Tehlikeli alana giriş, kontrol noktalarına yaklaşma, bitişik alanlarda yabancı işler yapma.
-Çalışmaya ancak kontrol noktaları kaldırıldıktan ve patlatma işlemlerinin sona erdiğine dair resmi bildirim yapıldıktan sonra başlanmalıdır ("BİTTİ" sinyali).
-Tüm çalışanları bilgilendirin.
+⚠️ Жел күшейіп келеді: орташа жылдамдығы 12 м/с, екпіні 15 м/с-қа дейін жетеді (06:45).
+Шекті мәндер (орташа жел жылдамдығы бойынша):
+• төсемелер — 10 м/с;
+• биіктіктегі отты жұмыстар — 14 м/с;
+• биіктіктегі жұмыстар — 15 м/с;
+• крандармен жұмыс — кран паспорты мен нақты жағдайларға сәйкес.
+Жұмыс жетекшілері мен ЖӨҚК үшін жауапты тұлғалар: материалдардың, уақытша құрылымдардың және қоршаулардың бекітілуін тексеруі, жұмыс орындарындағы желді бақылауы керек.
+Шекті мәндерге жеткенде немесе қауіпті жұмыс жағдайларында жұмысты дереу тоқтатыңыз.
