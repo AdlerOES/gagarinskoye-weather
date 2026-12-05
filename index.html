@@ -192,11 +192,11 @@ function renderSum(){const x=tt(),n=D.now;let h='';
 function lines(arr,f,col,w,gap){gap=gap||2400000;let o='',cur=[],pv=null;const fl=()=>{if(cur.length>1)o+='<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" points="'+cur.join(' ')+'"/>';cur=[]};
  for(const p of arr){if(pv!==null&&p.ms-pv>gap)fl();cur.push(f(p));pv=p.ms}fl();return o}
 const HP={
-ru:{o:['24 часа','7 суток','30 суток','Свой период'],per:'Период',f:'с',t:'по',since:'Данные станции есть с',title:'Факт станции',hn:'Столбцы — максимум порыва за час, линия — максимум среднего ветра за час, м/с',no:'Нет данных за выбранный период',gp:'Разрывы на графике — нет данных станции.',mx:'Максимум порыва за период'},
-kk:{o:['24 сағат','7 тәулік','30 тәулік','Өз кезеңіңіз'],per:'Кезең',f:'бастап',t:'дейін',since:'Станция деректері мына күннен бар',title:'Станция деректері',hn:'Бағандар — сағаттағы ең жоғары леп, сызық — сағаттағы ең жоғары орташа жел, м/с',no:'Таңдалған кезеңде деректер жоқ',gp:'Графиктегі үзілістер — станция деректері жоқ.',mx:'Кезеңдегі ең жоғары леп'},
-en:{o:['24 hours','7 days','30 days','Custom period'],per:'Period',f:'from',t:'to',since:'Station data available since',title:'Station data',hn:'Bars — hourly maximum gust, line — hourly maximum average wind, m/s',no:'No data for the selected period',gp:'Gaps in the chart mean no station data.',mx:'Maximum gust in the period'},
-tr:{o:['24 saat','7 gün','30 gün','Özel dönem'],per:'Dönem',f:'başlangıç',t:'bitiş',since:'İstasyon verisi şu tarihten beri var',title:'İstasyon verisi',hn:'Sütunlar — saatlik en yüksek hamle, çizgi — saatlik en yüksek ortalama rüzgâr, m/s',no:'Seçilen dönem için veri yok',gp:'Grafikteki boşluklar istasyon verisi olmadığı anlamına gelir.',mx:'Dönemdeki en yüksek hamle'},
-af:{o:['24 uur','7 dae','30 dae','Eie tydperk'],per:'Tydperk',f:'van',t:'tot',since:'Stasiondata beskikbaar sedert',title:'Stasiondata',hn:'Balke — uurlikse maksimum windstoot, lyn — uurlikse maksimum gemiddelde wind, m/s',no:'Geen data vir die gekose tydperk',gp:'Gapings in die grafiek beteken geen stasiondata nie.',mx:'Hoogste windstoot in die tydperk'}};
+ru:{o:['24 часа','7 суток','30 суток','Свой период'],per:'Период',f:'с',t:'по',since:'Данные станции есть с',title:'Факт станции',hn:'Столбцы — максимум порыва за час, линия — максимум среднего ветра за час, м/с',no:'Нет данных за выбранный период',gp:'Разрывы на графике — нет данных станции.',mx:'Максимум порыва за период',early:'Данных раньше этой даты нет — выбрана ближайшая доступная дата:'},
+kk:{o:['24 сағат','7 тәулік','30 тәулік','Өз кезеңіңіз'],per:'Кезең',f:'бастап',t:'дейін',since:'Станция деректері мына күннен бар',title:'Станция деректері',hn:'Бағандар — сағаттағы ең жоғары леп, сызық — сағаттағы ең жоғары орташа жел, м/с',no:'Таңдалған кезеңде деректер жоқ',gp:'Графиктегі үзілістер — станция деректері жоқ.',mx:'Кезеңдегі ең жоғары леп',early:'Бұл күннен бұрын деректер жоқ — ең жақын қолжетімді күн таңдалды:'},
+en:{o:['24 hours','7 days','30 days','Custom period'],per:'Period',f:'from',t:'to',since:'Station data available since',title:'Station data',hn:'Bars — hourly maximum gust, line — hourly maximum average wind, m/s',no:'No data for the selected period',gp:'Gaps in the chart mean no station data.',mx:'Maximum gust in the period',early:'There is no data before this date — the nearest available date was selected:'},
+tr:{o:['24 saat','7 gün','30 gün','Özel dönem'],per:'Dönem',f:'başlangıç',t:'bitiş',since:'İstasyon verisi şu tarihten beri var',title:'İstasyon verisi',hn:'Sütunlar — saatlik en yüksek hamle, çizgi — saatlik en yüksek ortalama rüzgâr, m/s',no:'Seçilen dönem için veri yok',gp:'Grafikteki boşluklar istasyon verisi olmadığı anlamına gelir.',mx:'Dönemdeki en yüksek hamle',early:'Bu tarihten önce veri yok — en yakın uygun tarih seçildi:'},
+af:{o:['24 uur','7 dae','30 dae','Eie tydperk'],per:'Tydperk',f:'van',t:'tot',since:'Stasiondata beskikbaar sedert',title:'Stasiondata',hn:'Balke — uurlikse maksimum windstoot, lyn — uurlikse maksimum gemiddelde wind, m/s',no:'Geen data vir die gekose tydperk',gp:'Gapings in die grafiek beteken geen stasiondata nie.',mx:'Hoogste windstoot in die tydperk',early:'Daar is geen data voor hierdie datum nie — die naaste beskikbare datum is gekies:'}};
 let hp={m:'24',f:'',t:''};
 function kzDate(ms){return new Date(ms+5*3600000).toISOString().slice(0,10)}
 function dmy(d){return d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4)}
@@ -206,16 +206,16 @@ function parseHistLong(t){const a=[];
  a.sort((u,w)=>u.ms-w.ms);return a}
 function renderH24(){const x=tt(),h=HP[lang]||HP.ru,HL=D.histL||[],hasL=HL.length>1,first=hasL?HL[0].ms:0,today=kzDate(Date.now());
  if(!hasL)hp.m='24';
- let H,t0=0,t1=0,head=x.h24,note=x.hw;const hourly=hp.m!='24';
+ let H,t0=0,t1=0,head=x.h24,note=x.hw,warn=false;const hourly=hp.m!='24';
  if(hourly){const now=Date.now();let a,b=now;
   if(hp.m=='7')a=now-7*86400000;else if(hp.m=='30')a=now-30*86400000;
   else{let f=hp.f||kzDate(Math.max(first,now-14*86400000)),t=hp.t||today;if(f>t){const q=f;f=t;t=q}
-   if(f<kzDate(first))f=kzDate(first);if(t>today)t=today;hp.f=f;hp.t=t;
+   const mn=kzDate(first);if(f<mn){f=mn;warn=true}if(t<mn){t=mn;warn=true}if(t>today){t=today;warn=true}if(f>today){f=today;warn=true}hp.f=f;hp.t=t;
    a=Date.parse(f+'T00:00:00+05:00');b=Math.min(Date.parse(t+'T00:00:00+05:00')+86400000,now)}
   a=Math.max(a,Math.floor(first/3600000)*3600000);t0=a;t1=b;H=HL.filter(p=>p.ms>=a&&p.ms<b);
   head=h.title+': '+(hp.m=='c'?dmy(hp.f).slice(0,5)+' – '+dmy(hp.t).slice(0,5):h.o[hp.m=='7'?1:2]);note=h.hn}
  else{H=D.hist||[];if(H.length>=4){t0=H[0].ms;t1=H[H.length-1].ms}}
- const ctl=hasL?'<div class="hp"><label>'+h.per+' <select id="hps">'+['24','7','30','c'].map((v,i)=>'<option value="'+v+'"'+(hp.m==v?' selected':'')+'>'+h.o[i]+'</option>').join('')+'</select></label>'+(hp.m=='c'?'<span class="hpc">'+h.f+' <input type="date" id="hpf" min="'+kzDate(first)+'" max="'+today+'" value="'+hp.f+'"> '+h.t+' <input type="date" id="hpt" min="'+kzDate(first)+'" max="'+today+'" value="'+hp.t+'"></span>':'')+'</div>'+(hourly?'<div class="sub">'+h.since+' '+dmy(kzDate(first))+'</div>':''):'';
+ const ctl=hasL?'<div class="hp"><label>'+h.per+' <select id="hps">'+['24','7','30','c'].map((v,i)=>'<option value="'+v+'"'+(hp.m==v?' selected':'')+'>'+h.o[i]+'</option>').join('')+'</select></label>'+(hp.m=='c'?'<span class="hpc">'+h.f+' <input type="date" id="hpf" min="'+kzDate(first)+'" max="'+today+'" value="'+hp.f+'"> '+h.t+' <input type="date" id="hpt" min="'+kzDate(first)+'" max="'+today+'" value="'+hp.t+'"></span>':'')+'</div>'+(hourly?'<div class="sub">'+h.since+' '+dmy(kzDate(first))+'</div>':'')+(warn?'<div class="sub" style="color:var(--r)"><b>'+h.early+' '+dmy(kzDate(first))+'</b></div>':''):'';
  const bind=()=>{const sl=$('hps');if(sl)sl.onchange=()=>{hp.m=sl.value;renderH24()};const fi=$('hpf'),ti=$('hpt');
   if(fi)fi.onchange=()=>{if(fi.value){hp.f=fi.value;renderH24()}};if(ti)ti.onchange=()=>{if(ti.value){hp.t=ti.value;renderH24()}}};
  if(H.length<(hourly?2:4)){$('h24').innerHTML=(hasL?'<h2>'+head+'</h2>'+ctl+'<div class="sub">'+h.no+'</div>':'');bind();return}
