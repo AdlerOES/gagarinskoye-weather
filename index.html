@@ -30,6 +30,7 @@ h1{font-size:22px;margin:4px 0}.sub{color:var(--mut);font-size:14px}
 .r2 span:first-child{color:var(--mut)}.badge{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-weight:600}
 .ch{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin-top:14px}.ch h2{margin:0 0 8px;font-size:17px}
 svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
+.hp{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 8px}.hp select,.hp input{font:inherit;font-size:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:6px 10px;color-scheme:light dark}.hpc{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cp{font:inherit;font-size:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:6px 12px;cursor:pointer}
 .sum{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:14px 0}.sum h2{margin:0 0 6px;font-size:15px}.sum p{margin:4px 0;font-size:15px}.alr{border-radius:10px;padding:8px 10px;font-weight:600;margin-bottom:8px}
 .rd{border-top:1px solid var(--bd);padding:8px 0;font-size:14px}.rd .rb{display:inline-block;padding:1px 9px;border-radius:10px;font-weight:600;font-size:12px}.rd div{margin-top:3px}.rd.rok{color:var(--g);font-weight:600}.rh{margin:10px 0 2px;font-size:14px;color:var(--mut)}.rdt{margin-top:8px}.rdt summary{cursor:pointer;font-weight:600;padding:6px 0}.rn{margin-top:10px}#rmap{height:340px;border-radius:10px;margin-top:8px;z-index:0}.leaflet-container svg{width:auto;height:auto;display:inline}.leaflet-container svg text{fill:inherit;font-size:inherit}#roads h2{margin:0 0 4px;font-size:16px}
@@ -188,25 +189,56 @@ function renderSum(){const x=tt(),n=D.now;let h='';
  const gd=D.days.filter(d=>d.shifts.day.st=='g'&&d.shifts.night.st=='g').slice(0,5).map(d=>x.wd[wdOf(d)]+' '+d.date.slice(0,5));
  h+='<p><b>'+x.best+':</b> '+(gd.length?gd.join(', '):x.nobest)+'</p>';
  $('sum').innerHTML='<h2>'+x.sumh+'</h2>'+h}
-function lines(arr,f,col,w){let o='',cur=[],pv=null;const fl=()=>{if(cur.length>1)o+='<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" points="'+cur.join(' ')+'"/>';cur=[]};
- for(const p of arr){if(pv!==null&&p.ms-pv>2400000)fl();cur.push(f(p));pv=p.ms}fl();return o}
-function renderH24(){const x=tt(),H=D.hist||[];
- if(H.length<4){$('h24').innerHTML='';return}
- const W=640,Ht=170,Lf=30,B=24,t0=H[0].ms,t1=H[H.length-1].ms,span=Math.max(t1-t0,1),X=ms=>Lf+(W-Lf-4)*(ms-t0)/span;
- const bw=Math.max(2,(W-Lf)/Math.max(H.length,1)*.7);
+function lines(arr,f,col,w,gap){gap=gap||2400000;let o='',cur=[],pv=null;const fl=()=>{if(cur.length>1)o+='<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" points="'+cur.join(' ')+'"/>';cur=[]};
+ for(const p of arr){if(pv!==null&&p.ms-pv>gap)fl();cur.push(f(p));pv=p.ms}fl();return o}
+const HP={
+ru:{o:['24 часа','7 суток','30 суток','Свой период'],per:'Период',f:'с',t:'по',since:'Данные станции есть с',title:'Факт станции',hn:'Столбцы — максимум порыва за час, линия — максимум среднего ветра за час, м/с',no:'Нет данных за выбранный период',gp:'Разрывы на графике — нет данных станции.',mx:'Максимум порыва за период'},
+kk:{o:['24 сағат','7 тәулік','30 тәулік','Өз кезеңіңіз'],per:'Кезең',f:'бастап',t:'дейін',since:'Станция деректері мына күннен бар',title:'Станция деректері',hn:'Бағандар — сағаттағы ең жоғары леп, сызық — сағаттағы ең жоғары орташа жел, м/с',no:'Таңдалған кезеңде деректер жоқ',gp:'Графиктегі үзілістер — станция деректері жоқ.',mx:'Кезеңдегі ең жоғары леп'},
+en:{o:['24 hours','7 days','30 days','Custom period'],per:'Period',f:'from',t:'to',since:'Station data available since',title:'Station data',hn:'Bars — hourly maximum gust, line — hourly maximum average wind, m/s',no:'No data for the selected period',gp:'Gaps in the chart mean no station data.',mx:'Maximum gust in the period'},
+tr:{o:['24 saat','7 gün','30 gün','Özel dönem'],per:'Dönem',f:'başlangıç',t:'bitiş',since:'İstasyon verisi şu tarihten beri var',title:'İstasyon verisi',hn:'Sütunlar — saatlik en yüksek hamle, çizgi — saatlik en yüksek ortalama rüzgâr, m/s',no:'Seçilen dönem için veri yok',gp:'Grafikteki boşluklar istasyon verisi olmadığı anlamına gelir.',mx:'Dönemdeki en yüksek hamle'},
+af:{o:['24 uur','7 dae','30 dae','Eie tydperk'],per:'Tydperk',f:'van',t:'tot',since:'Stasiondata beskikbaar sedert',title:'Stasiondata',hn:'Balke — uurlikse maksimum windstoot, lyn — uurlikse maksimum gemiddelde wind, m/s',no:'Geen data vir die gekose tydperk',gp:'Gapings in die grafiek beteken geen stasiondata nie.',mx:'Hoogste windstoot in die tydperk'}};
+let hp={m:'24',f:'',t:''};
+function kzDate(ms){return new Date(ms+5*3600000).toISOString().slice(0,10)}
+function dmy(d){return d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4)}
+function parseHistLong(t){const a=[];
+ for(const l of (t||'').replace(/^﻿/,'').split(/\r?\n/)){const p=l.split(';');if(p.length<4||p[0].length<13)continue;const ms=Date.parse(p[0].slice(0,10)+'T'+p[0].slice(11,13)+':00:00+05:00');if(!isFinite(ms))continue;
+  a.push({ms,gust:p[1]===''?NaN:parseFloat(p[1]),avg:p[2]===''?NaN:parseFloat(p[2]),temp:p[3]===''?NaN:parseFloat(p[3])})}
+ a.sort((u,w)=>u.ms-w.ms);return a}
+function renderH24(){const x=tt(),h=HP[lang]||HP.ru,HL=D.histL||[],hasL=HL.length>1,first=hasL?HL[0].ms:0,today=kzDate(Date.now());
+ if(!hasL)hp.m='24';
+ let H,t0=0,t1=0,head=x.h24,note=x.hw;const hourly=hp.m!='24';
+ if(hourly){const now=Date.now();let a,b=now;
+  if(hp.m=='7')a=now-7*86400000;else if(hp.m=='30')a=now-30*86400000;
+  else{let f=hp.f||kzDate(Math.max(first,now-14*86400000)),t=hp.t||today;if(f>t){const q=f;f=t;t=q}
+   if(f<kzDate(first))f=kzDate(first);if(t>today)t=today;hp.f=f;hp.t=t;
+   a=Date.parse(f+'T00:00:00+05:00');b=Math.min(Date.parse(t+'T00:00:00+05:00')+86400000,now)}
+  a=Math.max(a,Math.floor(first/3600000)*3600000);t0=a;t1=b;H=HL.filter(p=>p.ms>=a&&p.ms<b);
+  head=h.title+': '+(hp.m=='c'?dmy(hp.f).slice(0,5)+' – '+dmy(hp.t).slice(0,5):h.o[hp.m=='7'?1:2]);note=h.hn}
+ else{H=D.hist||[];if(H.length>=4){t0=H[0].ms;t1=H[H.length-1].ms}}
+ const ctl=hasL?'<div class="hp"><label>'+h.per+' <select id="hps">'+['24','7','30','c'].map((v,i)=>'<option value="'+v+'"'+(hp.m==v?' selected':'')+'>'+h.o[i]+'</option>').join('')+'</select></label>'+(hp.m=='c'?'<span class="hpc">'+h.f+' <input type="date" id="hpf" min="'+kzDate(first)+'" max="'+today+'" value="'+hp.f+'"> '+h.t+' <input type="date" id="hpt" min="'+kzDate(first)+'" max="'+today+'" value="'+hp.t+'"></span>':'')+'</div>'+(hourly?'<div class="sub">'+h.since+' '+dmy(kzDate(first))+'</div>':''):'';
+ const bind=()=>{const sl=$('hps');if(sl)sl.onchange=()=>{hp.m=sl.value;renderH24()};const fi=$('hpf'),ti=$('hpt');
+  if(fi)fi.onchange=()=>{if(fi.value){hp.f=fi.value;renderH24()}};if(ti)ti.onchange=()=>{if(ti.value){hp.t=ti.value;renderH24()}}};
+ if(H.length<(hourly?2:4)){$('h24').innerHTML=(hasL?'<h2>'+head+'</h2>'+ctl+'<div class="sub">'+h.no+'</div>':'');bind();return}
+ const W=640,Ht=170,Lf=30,B=24,span=Math.max(t1-t0,1),X=ms=>Lf+(W-Lf-4)*(ms-t0)/span;
+ const bw=hourly?Math.max(0.8,(W-Lf-4)*3600000/span*.8):Math.max(2,(W-Lf)/Math.max(H.length,1)*.7);
  const axis=(yf,vals)=>{let s='';vals.forEach(v=>s+='<line x1="'+Lf+'" x2="'+W+'" y1="'+yf(v)+'" y2="'+yf(v)+'" stroke="currentColor" opacity=".12"/><text x="2" y="'+(yf(v)+4)+'">'+v+'</text>');return s};
  const hrs=()=>{let s='';const d=new Date(t0);d.setMinutes(0,0,0);for(let m=d.getTime()+3600000;m<=t1;m+=3600000){const hh=new Date(m+5*3600000).getUTCHours();if(hh%4==0)s+='<text x="'+X(m)+'" y="'+(Ht-6)+'" text-anchor="middle">'+String(hh).padStart(2,'0')+':00</text>'}return s};
+ const days=()=>{let s='';const step=Math.max(1,Math.ceil(span/86400000/8));const d0=new Date(t0+5*3600000);d0.setUTCHours(0,0,0,0);let c=0;
+  for(let m=d0.getTime()-5*3600000+86400000;m<=t1;m+=86400000,c++){if(c%step)continue;const dd=new Date(m+5*3600000);s+='<line x1="'+X(m)+'" x2="'+X(m)+'" y1="8" y2="'+(Ht-B)+'" stroke="currentColor" opacity=".08"/><text x="'+X(m)+'" y="'+(Ht-6)+'" text-anchor="middle">'+String(dd.getUTCDate()).padStart(2,'0')+'.'+String(dd.getUTCMonth()+1).padStart(2,'0')+'</text>'}return s};
+ const ax=hourly?days:hrs,gap=hourly?11000000:undefined,px=p=>hourly?X(p.ms+1800000):X(p.ms);
  const mxg=Math.max(20,Math.ceil(Math.max(...H.map(p=>p.gust||0))/5)*5),yg=v=>Ht-B-(Ht-B-8)*v/mxg;
  let s1='<svg viewBox="0 0 '+W+' '+Ht+'" role="img">'+axis(yg,[0,5,10,15,20].filter(v=>v<=mxg))+
   '<line x1="'+Lf+'" x2="'+W+'" y1="'+yg(10.5)+'" y2="'+yg(10.5)+'" stroke="var(--y)" stroke-dasharray="4 3"/><line x1="'+Lf+'" x2="'+W+'" y1="'+yg(15)+'" y2="'+yg(15)+'" stroke="var(--r)" stroke-dasharray="4 3"/>';
- H.forEach(p=>{if(isNaN(p.gust))return;const c=p.gust>=15?'var(--r)':p.gust>=10.5?'var(--y)':'var(--g)';s1+='<rect x="'+(X(p.ms)-bw/2)+'" y="'+yg(p.gust)+'" width="'+bw+'" height="'+Math.max(0,yg(0)-yg(p.gust))+'" fill="'+c+'"/>'});
- s1+=lines(H.filter(p=>!isNaN(p.avg)),p=>X(p.ms).toFixed(1)+','+yg(p.avg).toFixed(1),'var(--tx)',1.8)+hrs()+'</svg>';
+ H.forEach(p=>{if(isNaN(p.gust))return;const c=p.gust>=15?'var(--r)':p.gust>=10.5?'var(--y)':'var(--g)';s1+='<rect x="'+(px(p)-bw/2)+'" y="'+yg(p.gust)+'" width="'+bw+'" height="'+Math.max(0,yg(0)-yg(p.gust))+'" fill="'+c+'"/>'});
+ s1+=lines(H.filter(p=>!isNaN(p.avg)),p=>px(p).toFixed(1)+','+yg(p.avg).toFixed(1),'var(--tx)',hourly?1.2:1.8,gap)+ax()+'</svg>';
  const tv=H.map(p=>p.temp).filter(v=>!isNaN(v));let s2='';
  if(tv.length>3){const lo=Math.floor(Math.min(...tv)-1),hi=Math.ceil(Math.max(...tv)+1),yt=v=>Ht-B-(Ht-B-8)*(v-lo)/Math.max(hi-lo,1);
   const step=Math.max(1,Math.round((hi-lo)/4)),ticks=[];for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)ticks.push(v);
   s2='<svg viewBox="0 0 '+W+' '+Ht+'" role="img">'+axis(yt,ticks)+(lo<0&&hi>0?'<line x1="'+Lf+'" x2="'+W+'" y1="'+yt(0)+'" y2="'+yt(0)+'" stroke="var(--acc)" stroke-dasharray="4 3"/>':'')+
-  lines(H.filter(p=>!isNaN(p.temp)),p=>X(p.ms).toFixed(1)+','+yt(p.temp).toFixed(1),'var(--acc)',2.2)+hrs()+'</svg>'}
- $('h24').innerHTML='<h2>'+x.h24+'</h2><div class="sub">'+x.hw+'</div>'+s1+(s2?'<div class="sub">'+x.ht+'</div>'+s2:'')}
+  lines(H.filter(p=>!isNaN(p.temp)),p=>px(p).toFixed(1)+','+yt(p.temp).toFixed(1),'var(--acc)',hourly?1.6:2.2,gap)+ax()+'</svg>'}
+ let ex='';if(hourly){const gv=H.filter(p=>!isNaN(p.gust));if(gv.length){const m=gv.reduce((u,w)=>w.gust>u.gust?w:u),dd=new Date(m.ms+5*3600000);
+  ex='<div class="sub">'+h.mx+': <b>'+f1(m.gust)+' '+x.u_ms+'</b> ('+String(dd.getUTCDate()).padStart(2,'0')+'.'+String(dd.getUTCMonth()+1).padStart(2,'0')+' '+String(dd.getUTCHours()).padStart(2,'0')+':00)</div>'}}
+ $('h24').innerHTML='<h2>'+head+'</h2>'+ctl+ex+'<div class="sub">'+note+'</div>'+s1+(s2?'<div class="sub">'+x.ht+'</div>'+s2:'')+(hourly?'<div class="sub">'+h.gp+'</div>':'');bind()}
 function parseRoads(t){const o={upd:null,rows:[]};
  for(const l of (t||'').replace(/^﻿/,'').split(/\r?\n/)){if(!l)continue;
   if(l[0]=='#'){const p=l.split(';');if(p[0]=='#updated')o.upd=p[1];continue}
@@ -468,8 +500,8 @@ function chart(){
  $('chart').innerHTML=s;renderH24()}
 async function load(){
  try{const q='?t='+Date.now();
-  const [a,b,c,e,hh,rr,gg,zz,aa,sp]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads_geo.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('haz.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('ann.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('spread.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
-  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh);D.roads=parseRoads(rr);D.geo=parseGeo(gg);D.haz=parseHaz(zz);D.ann=parseAnn(aa);D.spread=parseSpread(sp)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
+  const [a,b,c,e,hh,rr,gg,zz,aa,sp,hl]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads_geo.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('haz.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('ann.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('spread.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist_long.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
+  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh);D.roads=parseRoads(rr);D.geo=parseGeo(gg);D.haz=parseHaz(zz);D.ann=parseAnn(aa);D.spread=parseSpread(sp);D.histL=parseHistLong(hl)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
  render();chart();
  setInterval(async()=>{try{const r=await fetch('ann.txt?t='+Date.now());D.ann=parseAnn(r.ok?await r.text():'');renderAnn()}catch(e){}},120000);
  const s=$('strip');s.addEventListener('scroll',arrows);window.addEventListener('resize',arrows);
