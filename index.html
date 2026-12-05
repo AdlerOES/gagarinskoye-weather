@@ -26,6 +26,7 @@ h1{font-size:22px;margin:4px 0}.sub{color:var(--mut);font-size:14px}
 .det h2{margin:0 0 2px;font-size:19px}.sun{color:var(--mut);font-size:14px;margin-bottom:10px}
 .sh{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.sh{grid-template-columns:1fr}}
 .s{border:1px solid var(--bd);border-radius:12px;padding:12px}.s h3{margin:0 0 8px;font-size:15px}
+.key{margin:10px 0 4px}.key h3{font-size:14px;margin:0 0 4px}.kr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--bd);font-size:14px}.ki{font-size:18px}.kr{flex-wrap:wrap}.kn{font-weight:600;flex:1}.kb{width:12px;height:12px;border-radius:50%;flex:none}.kt{color:var(--mut);flex-basis:100%;text-align:left;padding-left:26px;margin-top:-2px}
 .r2{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--bd);font-size:15px}.r2:first-of-type{border-top:0}
 .r2 span:first-child{color:var(--mut)}.badge{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-weight:600}
 .ch{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin-top:14px}.ch h2{margin:0 0 8px;font-size:17px}
@@ -55,6 +56,9 @@ h1,#made{text-align:center}h1{font-size:24px;margin:2px 0 4px}
 .fd.ab{margin-top:8px}.fd.ab>summary{justify-content:flex-start;font-weight:700;font-size:14px}.fd.ab>summary::after{margin-left:4px}
 .inst{display:none;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 12px;margin:10px 0;font-size:14px;text-align:center}.inst button{font:inherit;font-size:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:5px 12px;cursor:pointer}.inst button#insb{background:var(--g);color:#fff;border-color:var(--g);font-weight:600}
 @media(prefers-reduced-motion:no-preference){.sum,.now,.det,.ch{animation:fi .4s ease both}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+@media(min-width:1000px){.w{max-width:1240px}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.col>:first-child{margin-top:0}}
+.nv a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.fd.mini{margin-top:10px;border-top:1px solid var(--bd);padding-top:8px}.fd.mini>summary{font-size:14px;font-weight:600;color:var(--mut)}.fd.mini .tl{margin-top:8px}
 @media print{body::before,.lg,.nv,.tb,.ar,.hp,.inst,.cp,#htop{display:none!important}body{background:#fff;color:#000}.w{max-width:none;padding:0}.now,.sum,.det,.ch,.hz{box-shadow:none;break-inside:avoid}.strip{flex-wrap:wrap;overflow:visible}}
 </style></head><body><div class="w">
 <div class="lg" id="lg"></div>
@@ -64,16 +68,22 @@ h1,#made{text-align:center}h1{font-size:24px;margin:2px 0 4px}
 <div class="inst" id="inst"></div>
 <div class="ann" id="ann"></div>
 <a class="htop" id="htop" href="#haz" style="display:none" onclick="openFold('haz')"></a>
+<div class="cols">
+<section class="col" id="c-now">
 <div class="sum" id="sum"></div>
 <div class="now" id="now"></div>
+<div class="ch" id="h24"></div>
+</section>
+<section class="col" id="c-fc">
 <div class="sw"><button class="ar l" id="arl" aria-label="←">‹</button><div class="strip" id="strip"></div><button class="ar r" id="arr" aria-label="→">›</button></div>
 <div class="det" id="det"></div>
-<div class="ch"><h2 id="cht"></h2><div id="chart"></div></div>
-<div class="ch" id="h24"></div>
 <div class="leg" id="leg"></div>
+<div class="ch"><h2 id="cht"></h2><div id="chart"></div></div>
+</section>
+</div>
 <div class="tb" id="tb" hidden></div>
-<div class="now" id="roads"></div>
 <div class="now" id="haz"></div>
+<div class="now" id="roads"></div>
 <div class="eow" id="eow"></div>
 <div class="by" id="vis" style="display:none"></div>
 <div class="leg" id="about"></div>
@@ -204,6 +214,36 @@ function parseSpread(t){const o={};try{for(const l of (t||'').replace(/^\uFEFF/,
 const SPR=['Модели (без поправок)','Модельдер (түзетусіз)','Models (raw, uncorrected)','Modeller (ham, düzeltmesiz)','Modelle (rou, ongekorrigeer)'];
 function sprRow(d,k,x){try{const g=D.spread&&D.spread[d.date+'|'+k];if(!g)return '';const e=Object.entries(g).sort((a,b)=>b[1]-a[1]);if(e.length<2)return '';return '<div class="r2"><span>'+SPR[L.indexOf(lang)]+'</span><span>'+e.map(([n,v])=>n+' '+Math.round(v)).join(' · ')+' '+x.u_ms+'</span></div>'}catch(e){return ''}}
 function sumDir(n){try{const d=n&&n.v?n.v.wind_dir_scalar_avg_last_10_min:null;if(d==null||!isFinite(d))return '';const x=tt();return ' · <span title="'+x.tl[8]+'"><span style="display:inline-block;transform:rotate('+Math.round(d+180)+'deg)">↑</span> '+x.dirs[Math.round(d/45)%8]+'</span>'}catch(e){return ''}}
+const KEY={"ru": {"h": "Ключевое для работ", "gpm": "ГПМ (ветер)", "hi": "Работы на высоте", "fu": "Техника и топливо", "rd": "Дороги", "td": "сегодня", "tm": "завтра", "gu": "до", "u": "м/с", "f24": "факт 24 ч", "f3": "прогноз 3 сут.", "min": "мин.", "nt": "порог не задан — уточнить по паспорту топлива", "bl": "ниже порога", "ab": "выше порога", "hrs": "ч", "fe": "ощущается", "pr": "порог программы", "nr": "ограничений нет", "st": "данные устарели", "nd": "нет данных", "rs": "осадки"}, "kk": {"h": "Жұмыстарға маңызды", "gpm": "ЖКМ (жел)", "hi": "Биіктіктегі жұмыстар", "fu": "Техника және отын", "rd": "Жолдар", "td": "бүгін", "tm": "ертең", "gu": "дейін", "u": "м/с", "f24": "24 с факт", "f3": "3 тәулік болжамы", "min": "мин.", "nt": "шек белгіленбеген — отын паспорты бойынша нақтылау", "bl": "шектен төмен", "ab": "шектен жоғары", "hrs": "с", "fe": "сезіледі", "pr": "бағдарлама шегі", "nr": "шектеу жоқ", "st": "деректер ескірген", "nd": "дерек жоқ", "rs": "жауын-шашын"}, "en": {"h": "Key points for work", "gpm": "Lifting (wind)", "hi": "Work at height", "fu": "Equipment and fuel", "rd": "Roads", "td": "today", "tm": "tomorrow", "gu": "up to", "u": "m/s", "f24": "actual 24 h", "f3": "3-day forecast", "min": "min.", "nt": "threshold not set — check the fuel data sheet", "bl": "below threshold", "ab": "above threshold", "hrs": "h", "fe": "feels like", "pr": "program threshold", "nr": "no restrictions", "st": "data outdated", "nd": "no data", "rs": "precipitation"}, "tr": {"h": "İş için önemli noktalar", "gpm": "Kaldırma (rüzgâr)", "hi": "Yüksekte çalışma", "fu": "Ekipman ve yakıt", "rd": "Yollar", "td": "bugün", "tm": "yarın", "gu": "en fazla", "u": "m/s", "f24": "son 24 sa. ölçüm", "f3": "3 günlük tahmin", "min": "min.", "nt": "eşik belirlenmedi — yakıt veri sayfasından teyit edin", "bl": "eşiğin altında", "ab": "eşiğin üstünde", "hrs": "sa", "fe": "hissedilen", "pr": "program eşiği", "nr": "kısıtlama yok", "st": "veri eski", "nd": "veri yok", "rs": "yağış"}, "af": {"h": "Sleutelpunte vir werk", "gpm": "Hysbakke (wind)", "hi": "Werk op hoogte", "fu": "Toerusting en brandstof", "rd": "Paaie", "td": "vandag", "tm": "môre", "gu": "tot", "u": "m/s", "f24": "werklik 24 u", "f3": "3-dae-voorspelling", "min": "min.", "nt": "drempel nie gestel nie — verifieer by brandstofdatablad", "bl": "onder drempel", "ab": "bo drempel", "hrs": "u", "fe": "voel soos", "pr": "programdrempel", "nr": "geen beperkings", "st": "data verouderd", "nd": "geen data", "rs": "neerslag"}};
+function parseThr(t){const o={hy:10.5,hr:15,hc:null,fu:null};const m={};for(const l of (t||'').replace(/^\uFEFF/,'').split(/\r?\n/)){if(!l||l[0]=='#')continue;const i=l.indexOf('=');if(i<0)continue;const v=l.slice(i+1).trim().replace(',','.');m[l.slice(0,i).trim()]=v===''||!isFinite(+v)?null:+v}
+ if(m.high_gust_yellow!=null)o.hy=m.high_gust_yellow;if(m.high_gust_red!=null)o.hr=m.high_gust_red;o.hc=m.high_cold_feels??null;o.fu=m.fuel_min_temp??null;return o}
+function renderKey(){try{const k=KEY[lang]||KEY.ru,T=D.thr||parseThr(''),n=D.now,x=tt(),rows=[];
+ const cs={g:'var(--g)',y:'var(--y)',r:'var(--r)',u:'var(--mut)'},rk={g:0,y:1,r:2,u:-1};
+ const row=(ic,nm,s,txt,oc)=>'<div class="kr"'+(oc?' onclick="'+oc+'" style="cursor:pointer"':'')+'><span class="ki">'+ic+'</span><span class="kn">'+nm+'</span><span class="kb" style="background:'+cs[s]+'"></span><span class="kt">'+txt+'</span></div>';
+ let g=null;if(n&&n.v.wind_speed_hi_last_10_min!=null){const mins=(Date.now()-new Date(n.t.replace(' ','T')+'+05:00').getTime())/60000;if(mins<=90)g=n.v.wind_speed_hi_last_10_min}
+ const d0=D.days[0],d1=D.days[1],m0=gmax(d0),m1=d1?gmax(d1):null;
+ const wtxt=k.td+' '+k.gu+' '+f1(m0)+' '+k.u+(m1!=null?' · '+k.tm+' '+k.gu+' '+f1(m1)+' '+k.u:'');
+ let sg=st(d0);if(d1&&rank[st(d1)]>rank[sg])sg=st(d1);if(g!=null){const c=g>=15?'r':g>=10.5?'y':'g';if(rank[c]>rank[sg])sg=c}
+ rows.push(row('🏗',k.gpm,sg,(g!=null?f1(g)+' '+k.u+' · ':'')+wtxt));
+ // высота
+ const cl=v=>v>=T.hr?'r':v>=T.hy?'y':'g';let sh=cl(Math.max(m0,m1??0,g??0));
+ const fe=[d0,d1].filter(Boolean).flatMap(d=>[d.shifts.day.feels,d.shifts.night.feels]).filter(v=>v!=null&&isFinite(v));
+ const fmin=fe.length?Math.min(...fe):null;let ft='';
+ if(fmin!=null){ft=' · '+k.fe+' '+k.min+' '+fmt(Math.round(fmin));if(T.hc!=null&&fmin<T.hc){sh='r';ft+=' ('+k.bl+' '+fmt(T.hc)+')'}}
+ rows.push(row('🧗',k.hi,sh,k.gu+' '+f1(Math.max(m0,m1??0))+' '+k.u+' ('+k.pr+' '+f1(T.hy)+'/'+f1(T.hr)+')'+ft));
+ // топливо
+ const tn=[];D.days.slice(0,3).forEach((d,i)=>['day','night'].forEach(w=>{const v=d.shifts[w].tmin;if(v!=null&&isFinite(v))tn.push(v)}));
+ const f24=(D.hist||[]).filter(p=>p.ms>=Date.now()-864e5&&isFinite(p.temp)).map(p=>p.temp);
+ const a24=f24.length?Math.min(...f24):null,a3=tn.length?Math.min(...tn):null;
+ let su='u',tx=[];if(a24!=null)tx.push(k.f24+' '+k.min+' '+fmt(Math.round(a24)));if(a3!=null)tx.push(k.f3+' '+k.min+' '+fmt(Math.round(a3)));
+ if(T.fu!=null){const lo=Math.min(a24??99,a3??99);if(lo<99){su=lo<T.fu?'r':lo<=T.fu+3?'y':'g';const h=(D.hist||[]).filter(p=>p.ms>=Date.now()-864e5&&p.temp<T.fu).length;tx.push(lo<T.fu?k.bl+' '+fmt(T.fu):'≥ '+fmt(T.fu))}}
+ else tx.push(k.nt);
+ rows.push(row('🛢',k.fu,su,tx.join(' · ')||k.nd));
+ // дороги
+ const R=RD[lang]||RD.ru,rr=(D.roads.rows||[]).filter(r=>r.pri);let ss='g',rt;let stale=false;try{if(D.roads.upd){const m=(Date.now()-new Date(D.roads.upd.replace(' ','T')+'+05:00').getTime())/6e4;stale=m>90}}catch(e){}
+ if(stale){ss='u';rt=R.stale}else if(!rr.length){rt=k.nr}else{ss='r';rt=[...new Set(rr.map(r=>(R.lv[r.lv]||'')+(r.reg&&r.reg.length?' ('+r.reg.map(c=>R.reg[c]||c).join(', ')+')':'')))].join('; ')}
+ rows.push(row('🛣',k.rd,ss,rt,"try{openFold('roads')}catch(e){};var e=document.getElementById('roads');e&&e.scrollIntoView({behavior:'smooth'})"));
+ return '<div class="key"><h3>'+k.h+'</h3>'+rows.join('')+'</div>'}catch(e){return ''}}
 function renderSum(){const x=tt(),n=D.now;let h='';
  let g=null;if(n&&n.v.wind_speed_hi_last_10_min!=null){try{const mins=(Date.now()-new Date(n.t.replace(' ','T')+'+05:00').getTime())/60000;if(mins<=90)g=n.v.wind_speed_hi_last_10_min}catch(e){}}
  if(g!=null&&g>=15)h+='<div class="alr" style="background:var(--r);color:#fff">'+x.al15+'</div>';
@@ -214,7 +254,7 @@ function renderSum(){const x=tt(),n=D.now;let h='';
  h+='<p><b>'+x.sumtoday+':</b> '+part('sd',s0.day)+' · '+part('sn',s0.night)+'</p>';
  const gd=D.days.filter(d=>d.shifts.day.st=='g'&&d.shifts.night.st=='g').slice(0,5).map(d=>x.wd[wdOf(d)]+' '+d.date.slice(0,5));
  h+='<p><b>'+x.best+':</b> '+(gd.length?gd.join(', '):x.nobest)+'</p>';
- $('sum').innerHTML='<h2>'+x.sumh+'</h2>'+h}
+ $('sum').innerHTML='<h2>'+x.sumh+'</h2>'+h+renderKey()}
 function lines(arr,f,col,w,gap){gap=gap||2400000;let o='',cur=[],pv=null;const fl=()=>{if(cur.length>1)o+='<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" points="'+cur.join(' ')+'"/>';cur=[]};
  for(const p of arr){if(pv!==null&&p.ms-pv>gap)fl();cur.push(f(p));pv=p.ms}fl();return o}
 const HP={
@@ -473,9 +513,12 @@ function renderNow(){
   tile(0,f1(v.temp),'°C',colTemp(v.temp))+tile(1,f1(v.thw_index),'°C',colTemp(v.thw_index))+
   tile(5,f1(v.wind_speed_avg_last_10_min),x.u_ms,colWind(v.wind_speed_avg_last_10_min))+tile(6,f1(v.wind_speed_hi_last_10_min),x.u_ms,colWind(v.wind_speed_hi_last_10_min))+tile(7,f1(v.wind_speed_last),x.u_ms,colWind(v.wind_speed_last))+
   '<div><div class="l">'+x.tl[8]+'</div><b class="sm">'+d16+'</b></div>'+
+  '</div><details class="fd mini"'+(FO.nowmore?' open':'')+'><summary>'+(ALLR[lang]||ALLR.ru)+'</summary><div class="tl">'+
   tile(9,f1(v.rain_rate_last_mm),x.u_mmh)+tile(10,f1(v.rainfall_day_mm),x.u_mm)+tile(11,f1(v.rainfall_last_24_hr_mm),x.u_mm)+tile(12,f1(v.rainfall_month_mm),x.u_mm)+
   tile(2,f1(v.hum,0),'%')+tile(3,f1(v.dew_point),'°C')+tile(4,f1(mm(v.bar_sea_level),0),x.u_hg)+
-  airTiles(v,x)+'</div>'}
+  airTiles(v,x)+'</div></details>';
+ {const md=$('now').querySelector('details.mini');if(md)md.ontoggle=()=>{FO.nowmore=md.open}}}
+const ALLR={ru:'Все показатели',kk:'Барлық көрсеткіштер',en:'All readings',tr:'Tüm ölçümler',af:'Alle lesings'};
 const AQC=['#50f0e6','#50ccaa','#f0e641','#ff5050','#960032','#7d2181'];
 const AIRNA={ru:['Датчик пыли','нет данных с'],kk:['Шаң датчигі','деректер жоқ, соңғысы'],en:['Dust sensor','no data since'],tr:['Toz sensörü','veri yok, son'],af:['Stofsensor','geen data sedert']};
 function airTiles(v,x){
@@ -511,9 +554,14 @@ function fold(id,def){const el=$(id);if(!el||!el.innerHTML.trim()||el.querySelec
  const d=document.createElement('details');d.className='fd';const sm=document.createElement('summary');sm.appendChild(h);d.appendChild(sm);
  while(el.firstChild)d.appendChild(el.firstChild);el.appendChild(d);d.open=(FO[id]===undefined?def:FO[id]);d.ontoggle=()=>{FO[id]=d.open}}
 function openFold(id){const d=$(id)&&$(id).querySelector(':scope>details.fd');if(d){d.open=true;FO[id]=true}}
-function buildNav(){const n=NAV[lang]||NAV.ru,items=[['sum',0],['now',1],['strip',2],['h24',3],['roads',4],['haz',5]].filter(([id])=>{const e=$(id);return e&&(id=='strip'||e.innerHTML.trim())});
+function buildNav(){const n=NAV[lang]||NAV.ru,items=[['sum',0],['now',1],['h24',3],['strip',2],['haz',5],['roads',4]].filter(([id])=>{const e=$(id);return e&&(id=='strip'||e.innerHTML.trim())});
  $('nv').innerHTML=items.map(([id,i])=>'<a href="#'+id+'" data-t="'+id+'">'+n[i]+'</a>').join('');
- document.querySelectorAll('#nv a').forEach(a=>a.onclick=e=>{e.preventDefault();const id=a.dataset.t;if(id=='roads'||id=='haz')openFold(id);const t=$(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})}
+ document.querySelectorAll('#nv a').forEach(a=>a.onclick=e=>{e.preventDefault();const id=a.dataset.t;if(id=='roads'||id=='haz')openFold(id);const t=$(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});navSpy(items.map(q=>q[0]))}
+let nio=null;
+function navSpy(ids){if(nio)nio.disconnect();if(!('IntersectionObserver' in window))return;const on={};
+ nio=new IntersectionObserver(es=>{es.forEach(e=>{on[e.target.id]=e.isIntersecting});const cur=ids.find(id=>on[id]);
+  document.querySelectorAll('#nv a').forEach(a=>{const f=a.dataset.t==cur;a.classList.toggle('on',f);if(f){const nv=$('nv');nv.scrollTo({left:a.offsetLeft-nv.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}})},{rootMargin:'-70px 0px -55% 0px'});
+ ids.forEach(id=>{const e=$(id);if(e)nio.observe(e)})}
 window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
 function render(){
  const x=tt();document.documentElement.lang=lang;document.title=x.title;
@@ -565,8 +613,8 @@ function chart(){
  $('chart').innerHTML=s;renderH24()}
 async function load(){
  try{const q='?t='+Date.now();
-  const [a,b,c,e,hh,rr,gg,zz,aa,sp,hl]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads_geo.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('haz.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('ann.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('spread.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist_long.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
-  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh);D.roads=parseRoads(rr);D.geo=parseGeo(gg);D.haz=parseHaz(zz);D.ann=parseAnn(aa);D.spread=parseSpread(sp);D.histL=parseHistLong(hl)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
+  const [a,b,c,e,hh,rr,gg,zz,aa,sp,hl,th]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads_geo.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('haz.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('ann.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('spread.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist_long.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('thr.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
+  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh);D.roads=parseRoads(rr);D.geo=parseGeo(gg);D.haz=parseHaz(zz);D.ann=parseAnn(aa);D.spread=parseSpread(sp);D.histL=parseHistLong(hl);D.thr=parseThr(th)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
  render();chart();
  setInterval(async()=>{try{const r=await fetch('ann.txt?t='+Date.now());D.ann=parseAnn(r.ok?await r.text():'');renderAnn()}catch(e){}},120000);
  const s=$('strip');s.addEventListener('scroll',arrows);window.addEventListener('resize',arrows);
