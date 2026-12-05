@@ -455,11 +455,12 @@ function copyDay(d){const txt=dayText(d),b=$('cpb');const ok=()=>{b.textContent=
 function arrows(){const s=$('strip');if(!s.clientWidth)return;
  $('arl').classList.toggle('on',s.scrollLeft>8);$('arr').classList.toggle('on',s.scrollLeft+s.clientWidth<s.scrollWidth-8)}
 function chart(){
- const x=tt(),W=640,H=220,Lf=30,B=26,n=D.days.length,bw=(W-Lf)/n,mx=20,y=v=>H-B-(H-B-10)*v/mx;
+ let ds=D.days,lastI=-1;ds.forEach((d,i)=>{if(d.shifts.day.gust!=null||d.shifts.night.gust!=null)lastI=i});ds=ds.slice(0,Math.max(lastI+1,1));
+ const x=tt(),W=640,H=220,Lf=30,B=26,n=ds.length,bw=(W-Lf)/n,mx=20,y=v=>H-B-(H-B-10)*v/mx;
  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+x.cht+'">';
  [0,5,10,15,20].forEach(v=>s+='<line x1="'+Lf+'" x2="'+W+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="currentColor" opacity=".12"/><text x="2" y="'+(y(v)+4)+'">'+v+'</text>');
  s+='<line x1="'+Lf+'" x2="'+W+'" y1="'+y(10.5)+'" y2="'+y(10.5)+'" stroke="var(--y)" stroke-dasharray="4 3"/><line x1="'+Lf+'" x2="'+W+'" y1="'+y(15)+'" y2="'+y(15)+'" stroke="var(--r)" stroke-dasharray="4 3"/>';
- D.days.forEach((d,i)=>{const xx0=Lf+i*bw+bw*.2,w=bw*.6;
+ ds.forEach((d,i)=>{const xx0=Lf+i*bw+bw*.2,w=bw*.6;
   [['day',0],['night',1]].forEach(([k,j])=>{const g=d.shifts[k].gust;if(g==null)return;const ww=w/2-1,xx=xx0+j*(w/2+1);
    s+='<rect x="'+xx+'" y="'+y(g)+'" width="'+ww+'" height="'+(y(0)-y(g))+'" rx="2" fill="var(--'+(k=='day'?'day':'night')+')"><title>'+d.date+' '+(k=='day'?x.dn:x.nn)+': '+g+' '+x.u_ms+'</title></rect>'});
   s+='<text x="'+(xx0+w/2)+'" y="'+(H-8)+'" text-anchor="middle">'+d.date.slice(0,2)+'.'+d.date.slice(3,5)+'</text>'});
