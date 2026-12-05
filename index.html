@@ -165,14 +165,10 @@ const f1=(x,n=1)=>x==null||isNaN(x)?'—':x.toFixed(n).replace('.',lang=='en'?'.
 const rank={r:3,y:2,g:1,u:0};
 const lab={g:'🟢',y:'🟡',r:'🔴',u:'—'};
 const fmt=n=>n==null?'—':(n>0?'+':'')+n+'°';
-const shEnd=(d,k)=>{const a=d.date.split('.');return Date.parse(a[2]+'-'+a[1]+'-'+a[0]+'T00:00:00+05:00')+(k=='day'?19:31)*3600e3};
-const gone=(d,k)=>shEnd(d,k)<=Date.now();
-const vis=d=>{const a=['day','night'].filter(k=>!gone(d,k));return a.length?a:['day','night']};
-const SM={ru:{tom:'Завтра',cur:'Сейчас'},kk:{tom:'Ертең',cur:'Қазір'},en:{tom:'Tomorrow',cur:'Now'},tr:{tom:'Yarın',cur:'Şimdi'},af:{tom:'Môre',cur:'Nou'}};
-function ico(d){const p=vis(d).map(k=>d.shifts[k].pr||'').join(' ');
+function ico(d){const p=(d.shifts.day.pr||'')+' '+(d.shifts.night.pr||'');
  if(/Дожд/.test(p)&&!/снег/i.test(p))return'🌧';if(/Снег|снег|❄/.test(p))return'🌨';if(/осадк/.test(p)&&!/Без/.test(p))return'🌦';return'☀️'}
-function st(d){const a=vis(d).map(k=>d.shifts[k].st).sort((x,y)=>rank[y]-rank[x]);return a[0]}
-function gmax(d){return Math.max(...vis(d).map(k=>d.shifts[k].gust??0))}
+function st(d){const a=[d.shifts.day.st,d.shifts.night.st].sort((x,y)=>rank[y]-rank[x]);return a[0]}
+function gmax(d){return Math.max(d.shifts.day.gust??0,d.shifts.night.gust??0)}
 function airRow(d,k,x){const a=D.air&&D.air[d.date+'|'+k];if(!a)return '';const c=airCat(a.a,a.b);
  return '<div class="r2"><span>'+x.air+'</span><span style="text-align:right"><span class="badge" style="background:'+AQC[c]+';color:'+(c<3?'#14202e':'#fff')+'">'+x.aq[c]+'</span><br><small>PM2.5 '+x.mx+' '+f1(a.a,0)+' · PM10 '+x.mx+' '+f1(a.b,0)+' '+x.u_pm+'</small></span></div>'}
 function colWind(v){if(v==null||isNaN(v))return null;return v>=15?['var(--r)','#fff']:v>=10.5?['var(--y)','#222']:['var(--g)','#fff']}
@@ -191,20 +187,18 @@ function renderSum(){const x=tt(),n=D.now;let h='';
  const d0=D.days[0],s0=d0.shifts;
  const part=(k,s)=>x[k]+' '+badgeSt(s.st)+(s.gust==null?'':' '+x.gusts+' '+s.gust+' '+x.u_ms);
  if(g!=null){const c=colWind(g);h+='<p>'+x.sumnow+': <span class="badge" style="background:'+c[0]+';color:'+c[1]+'">'+f1(g)+' '+x.u_ms+'</span>'+sumDir(n)+'</p>'}
- const tod=new Date(Date.now()+5*3600e3).toISOString().slice(0,10).split('-').reverse().join('.'),sm=SM[lang]||SM.ru;
- if(vis(d0).length==2)h+='<p><b>'+x.sumtoday+':</b> '+part('sd',s0.day)+' · '+part('sn',s0.night)+'</p>';
- else{const d1=D.days[1];h+='<p><b>'+(d0.date==tod?x.sumtoday:sm.cur)+':</b> '+part('sn',s0.night)+(d1?' · <b>'+(d1.date==tod?x.sumtoday:sm.tom)+':</b> '+part('sd',d1.shifts.day):'')+'</p>'}
- const gd=D.days.filter(d=>vis(d).length==2&&d.shifts.day.st=='g'&&d.shifts.night.st=='g').slice(0,5).map(d=>x.wd[wdOf(d)]+' '+d.date.slice(0,5));
+ h+='<p><b>'+x.sumtoday+':</b> '+part('sd',s0.day)+' · '+part('sn',s0.night)+'</p>';
+ const gd=D.days.filter(d=>d.shifts.day.st=='g'&&d.shifts.night.st=='g').slice(0,5).map(d=>x.wd[wdOf(d)]+' '+d.date.slice(0,5));
  h+='<p><b>'+x.best+':</b> '+(gd.length?gd.join(', '):x.nobest)+'</p>';
  $('sum').innerHTML='<h2>'+x.sumh+'</h2>'+h}
 function lines(arr,f,col,w,gap){gap=gap||2400000;let o='',cur=[],pv=null;const fl=()=>{if(cur.length>1)o+='<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" points="'+cur.join(' ')+'"/>';cur=[]};
  for(const p of arr){if(pv!==null&&p.ms-pv>gap)fl();cur.push(f(p));pv=p.ms}fl();return o}
 const HP={
-ru:{o:['24 часа','7 суток','30 суток','Свой период'],per:'Период',f:'с',t:'по',since:'Данные станции есть с',title:'Факт станции',hn:'Столбцы — максимум порыва за час, линия — максимум среднего ветра за час, м/с',no:'Нет данных за выбранный период',gp:'Разрывы на графике — нет данных станции.',mx:'Максимум порыва за период',early:'Данных раньше этой даты нет — выбрана ближайшая доступная дата:'},
-kk:{o:['24 сағат','7 тәулік','30 тәулік','Өз кезеңіңіз'],per:'Кезең',f:'бастап',t:'дейін',since:'Станция деректері мына күннен бар',title:'Станция деректері',hn:'Бағандар — сағаттағы ең жоғары леп, сызық — сағаттағы ең жоғары орташа жел, м/с',no:'Таңдалған кезеңде деректер жоқ',gp:'Графиктегі үзілістер — станция деректері жоқ.',mx:'Кезеңдегі ең жоғары леп',early:'Бұл күннен бұрын деректер жоқ — ең жақын қолжетімді күн таңдалды:'},
-en:{o:['24 hours','7 days','30 days','Custom period'],per:'Period',f:'from',t:'to',since:'Station data available since',title:'Station data',hn:'Bars — hourly maximum gust, line — hourly maximum average wind, m/s',no:'No data for the selected period',gp:'Gaps in the chart mean no station data.',mx:'Maximum gust in the period',early:'There is no data before this date — the nearest available date was selected:'},
-tr:{o:['24 saat','7 gün','30 gün','Özel dönem'],per:'Dönem',f:'başlangıç',t:'bitiş',since:'İstasyon verisi şu tarihten beri var',title:'İstasyon verisi',hn:'Sütunlar — saatlik en yüksek hamle, çizgi — saatlik en yüksek ortalama rüzgâr, m/s',no:'Seçilen dönem için veri yok',gp:'Grafikteki boşluklar istasyon verisi olmadığı anlamına gelir.',mx:'Dönemdeki en yüksek hamle',early:'Bu tarihten önce veri yok — en yakın uygun tarih seçildi:'},
-af:{o:['24 uur','7 dae','30 dae','Eie tydperk'],per:'Tydperk',f:'van',t:'tot',since:'Stasiondata beskikbaar sedert',title:'Stasiondata',hn:'Balke — uurlikse maksimum windstoot, lyn — uurlikse maksimum gemiddelde wind, m/s',no:'Geen data vir die gekose tydperk',gp:'Gapings in die grafiek beteken geen stasiondata nie.',mx:'Hoogste windstoot in die tydperk',early:'Daar is geen data voor hierdie datum nie — die naaste beskikbare datum is gekies:'}};
+ru:{o:['24 часа','7 суток','30 суток','Свой период'],per:'Период',f:'с',t:'по',since:'Данные станции есть с',title:'Факт станции',hn:'Столбцы — максимум порыва за час, линия — максимум среднего ветра за час, м/с',no:'Нет данных за выбранный период',gp:'Разрывы на графике — нет данных станции.',mx:'Максимум порыва за период',tmx:'Максимальная температура',tmn:'Минимальная температура',early:'Данных раньше этой даты нет — выбрана ближайшая доступная дата:'},
+kk:{o:['24 сағат','7 тәулік','30 тәулік','Өз кезеңіңіз'],per:'Кезең',f:'бастап',t:'дейін',since:'Станция деректері мына күннен бар',title:'Станция деректері',hn:'Бағандар — сағаттағы ең жоғары леп, сызық — сағаттағы ең жоғары орташа жел, м/с',no:'Таңдалған кезеңде деректер жоқ',gp:'Графиктегі үзілістер — станция деректері жоқ.',mx:'Кезеңдегі ең жоғары леп',tmx:'Ең жоғары температура',tmn:'Ең төмен температура',early:'Бұл күннен бұрын деректер жоқ — ең жақын қолжетімді күн таңдалды:'},
+en:{o:['24 hours','7 days','30 days','Custom period'],per:'Period',f:'from',t:'to',since:'Station data available since',title:'Station data',hn:'Bars — hourly maximum gust, line — hourly maximum average wind, m/s',no:'No data for the selected period',gp:'Gaps in the chart mean no station data.',mx:'Maximum gust in the period',tmx:'Maximum temperature',tmn:'Minimum temperature',early:'There is no data before this date — the nearest available date was selected:'},
+tr:{o:['24 saat','7 gün','30 gün','Özel dönem'],per:'Dönem',f:'başlangıç',t:'bitiş',since:'İstasyon verisi şu tarihten beri var',title:'İstasyon verisi',hn:'Sütunlar — saatlik en yüksek hamle, çizgi — saatlik en yüksek ortalama rüzgâr, m/s',no:'Seçilen dönem için veri yok',gp:'Grafikteki boşluklar istasyon verisi olmadığı anlamına gelir.',mx:'Dönemdeki en yüksek hamle',tmx:'En yüksek sıcaklık',tmn:'En düşük sıcaklık',early:'Bu tarihten önce veri yok — en yakın uygun tarih seçildi:'},
+af:{o:['24 uur','7 dae','30 dae','Eie tydperk'],per:'Tydperk',f:'van',t:'tot',since:'Stasiondata beskikbaar sedert',title:'Stasiondata',hn:'Balke — uurlikse maksimum windstoot, lyn — uurlikse maksimum gemiddelde wind, m/s',no:'Geen data vir die gekose tydperk',gp:'Gapings in die grafiek beteken geen stasiondata nie.',mx:'Hoogste windstoot in die tydperk',tmx:'Hoogste temperatuur',tmn:'Laagste temperatuur',early:'Daar is geen data voor hierdie datum nie — die naaste beskikbare datum is gekies:'}};
 let hp={m:'24',f:'',t:''};
 function kzDate(ms){return new Date(ms+5*3600000).toISOString().slice(0,10)}
 function dmy(d){return d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4)}
@@ -244,8 +238,11 @@ function renderH24(){const x=tt(),h=HP[lang]||HP.ru,HL=D.histL||[],hasL=HL.lengt
   const step=Math.max(1,Math.round((hi-lo)/4)),ticks=[];for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)ticks.push(v);
   s2='<svg viewBox="0 0 '+W+' '+Ht+'" role="img">'+axis(yt,ticks)+(lo<0&&hi>0?'<line x1="'+Lf+'" x2="'+W+'" y1="'+yt(0)+'" y2="'+yt(0)+'" stroke="var(--acc)" stroke-dasharray="4 3"/>':'')+
   lines(H.filter(p=>!isNaN(p.temp)),p=>px(p).toFixed(1)+','+yt(p.temp).toFixed(1),'var(--acc)',hourly?1.6:2.2,gap)+ax()+'</svg>'}
- let ex='';if(hourly){const gv=H.filter(p=>!isNaN(p.gust));if(gv.length){const m=gv.reduce((u,w)=>w.gust>u.gust?w:u),dd=new Date(m.ms+5*3600000);
-  ex='<div class="sub">'+h.mx+': <b>'+f1(m.gust)+' '+x.u_ms+'</b> ('+String(dd.getUTCDate()).padStart(2,'0')+'.'+String(dd.getUTCMonth()+1).padStart(2,'0')+' '+String(dd.getUTCHours()).padStart(2,'0')+':00)</div>'}}
+ let ex='';{const tf=ms=>{const dd=new Date(ms+5*3600000);return String(dd.getUTCDate()).padStart(2,'0')+'.'+String(dd.getUTCMonth()+1).padStart(2,'0')+' '+String(dd.getUTCHours()).padStart(2,'0')+':00'};
+  const gv=H.filter(p=>!isNaN(p.gust));if(gv.length){const m=gv.reduce((u,w)=>w.gust>u.gust?w:u);
+   ex+='<div class="sub">'+h.mx+': <b>'+f1(m.gust)+' '+x.u_ms+'</b> ('+tf(m.ms)+')</div>'}
+  const tw=H.filter(p=>!isNaN(p.temp));if(tw.length){const hi=tw.reduce((u,w)=>w.temp>u.temp?w:u),lo=tw.reduce((u,w)=>w.temp<u.temp?w:u);
+   ex+='<div class="sub">'+h.tmx+': <b>'+f1(hi.temp)+' °C</b> ('+tf(hi.ms)+') · '+h.tmn+': <b>'+f1(lo.temp)+' °C</b> ('+tf(lo.ms)+')</div>'}}
  $('h24').innerHTML='<h2>'+head+'</h2>'+ctl+ex+'<div class="sub">'+note+'</div>'+s1+(s2?'<div class="sub">'+x.ht+'</div>'+s2:'')+(hourly?'<div class="sub">'+h.gp+'</div>':'');bind()}
 function parseRoads(t){const o={upd:null,rows:[]};
  for(const l of (t||'').replace(/^﻿/,'').split(/\r?\n/)){if(!l)continue;
@@ -368,7 +365,7 @@ function parseHaz(t){const o={upd:null,src:{},q:[],kp:null,f:[],a:[],b:null,m:nu
   else if(p[0]=='S'&&p.length>=5)o.s={pub:p[1],title:p[2],link:p[3],ph:p.slice(4).join(';').split(' | ').filter(x=>x.trim())}}
  return o.upd?o:null}
 function wxWarn(){const out=[];
- D.days.forEach(d=>['day','night'].forEach(k=>{if(gone(d,k))return;const s=d.shifts[k],tag=d.date.slice(0,5)+(k=='day'?' ☀':' 🌙'),ord=d.date.slice(3,5)+d.date.slice(0,2)+(k=='day'?'a':'b');
+ D.days.forEach(d=>['day','night'].forEach(k=>{const s=d.shifts[k],tag=d.date.slice(0,5)+(k=='day'?' ☀':' 🌙'),ord=d.date.slice(3,5)+d.date.slice(0,2)+(k=='day'?'a':'b');
   const add=(ty,lv,v)=>out.push({ty,lv,tag,v,ord});const pr=s.pr||'';let m;
   if(s.tmin!=null){if(s.tmin<=-35||s.feels<=-40)add('frost','r',fmt(s.tmin));else if(s.tmin<=-25||s.feels<=-30)add('frost','y',fmt(s.tmin))}
   if(s.tmax!=null){if(s.tmax>=40)add('heat','r',fmt(s.tmax));else if(s.tmax>=35)add('heat','y',fmt(s.tmax))}
@@ -475,7 +472,7 @@ function render(){
  $('made').textContent=x.made(D.made);
  renderAnn();showVis();renderSum();renderNow();renderHaz();renderRoads();
  const sx=$('strip').scrollLeft||0;
- $('strip').innerHTML=D.days.map((d,i)=>{const s=d.shifts,tmax=Math.max(...vis(d).map(k=>s[k].tmax)),tmin=Math.min(...vis(d).map(k=>s[k].tmin)),g=gmax(d),k=st(d);
+ $('strip').innerHTML=D.days.map((d,i)=>{const s=d.shifts,tmax=Math.max(s.day.tmax,s.night.tmax),tmin=Math.min(s.day.tmin,s.night.tmin),g=gmax(d),k=st(d);
   return '<button class="dc'+(i==sel?' sel':'')+'" data-i="'+i+'"><div class="wd">'+(i==0?x.today:x.wd[wdOf(d)])+'</div><div class="dt">'+d.date.slice(0,5)+(d.approx?' ~':'')+'</div><div class="ic">'+ico(d)+'</div><div class="t">'+fmt(tmax)+' <span>'+fmt(tmin)+'</span></div><div class="gs '+k+'">'+(k=='u'&&!g?'? '+x.u_ms:'💨 '+g+' '+x.u_ms)+'</div></button>'}).join('');
  $('strip').scrollLeft=sx;arrows();
  document.querySelectorAll('.dc').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;render()});
@@ -487,11 +484,11 @@ function render(){
   '<div class="r2"><span>'+x.wind+'</span><span>'+(s.gust==null?x.nowind:'~'+s.wind+' '+x.u_ms+', '+x.gusts+' '+s.gust+' '+x.u_ms+' '+(s.night?'*':''))+' <span class="badge '+s.st+'">'+lab[s.st]+'</span></span></div>'+
   sprRow(d,k,x)+'<div class="r2"><span>'+x.hum+'</span><span>'+s.rh+' %</span></div>'+
   '<div class="r2"><span>'+x.press+'</span><span>'+s.p+' '+x.u_hg+'</span></div>'+airRow(d,k,x)+'</div>';
- $('det').innerHTML='<div class="dh"><h2>'+x.wdl[wdOf(d)]+', '+d.date+(d.approx?' '+x.approx:'')+'</h2><button class="cp" id="cpb">📋 '+x.cp+'</button></div><div class="sun">🌅 '+x.sr+' '+d.sr+' · 🌇 '+x.ss+' '+d.ss+' · '+x.day+' '+dlTr(d.dl)+'</div><div class="sh"'+(vis(d).length==1?' style="grid-template-columns:1fr"':'')+'>'+(vis(d).includes('day')?blk('☀ '+x.dshift+' 07:00–19:00',d.shifts.day,'day'):'')+(vis(d).includes('night')?blk('🌙 '+x.nshift+' 19:00–07:00',d.shifts.night,'night'):'')+'</div>';
+ $('det').innerHTML='<div class="dh"><h2>'+x.wdl[wdOf(d)]+', '+d.date+(d.approx?' '+x.approx:'')+'</h2><button class="cp" id="cpb">📋 '+x.cp+'</button></div><div class="sun">🌅 '+x.sr+' '+d.sr+' · 🌇 '+x.ss+' '+d.ss+' · '+x.day+' '+dlTr(d.dl)+'</div><div class="sh">'+blk('☀ '+x.dshift+' 07:00–19:00',d.shifts.day,'day')+blk('🌙 '+x.nshift+' 19:00–07:00',d.shifts.night,'night')+'</div>';
  $('cpb').onclick=()=>copyDay(d);
 }
 function dayText(d){const x=tt(),L=[x.title+' — '+x.wdl[wdOf(d)]+', '+d.date+(d.approx?' '+x.approx:''),'🌅 '+x.sr+' '+d.sr+' · 🌇 '+x.ss+' '+d.ss];
- for(const k of vis(d)){const s=d.shifts[k];L.push('',(k=='day'?'☀ '+x.dshift+' 07:00–19:00':'🌙 '+x.nshift+' 19:00–07:00'),x.temp+': '+fmt(s.tmin)+' … '+fmt(s.tmax)+' ('+x.feels+' '+x.about+' '+fmt(s.feels)+')',x.pr+': '+prTr(s.pr),x.wind+': '+(s.gust==null?x.nowind:'~'+s.wind+' '+x.u_ms+', '+x.gusts+' '+s.gust+' '+x.u_ms+' '+lab[s.st]+(s.night?'*':'')))}
+ for(const k of ['day','night']){const s=d.shifts[k];L.push('',(k=='day'?'☀ '+x.dshift+' 07:00–19:00':'🌙 '+x.nshift+' 19:00–07:00'),x.temp+': '+fmt(s.tmin)+' … '+fmt(s.tmax)+' ('+x.feels+' '+x.about+' '+fmt(s.feels)+')',x.pr+': '+prTr(s.pr),x.wind+': '+(s.gust==null?x.nowind:'~'+s.wind+' '+x.u_ms+', '+x.gusts+' '+s.gust+' '+x.u_ms+' '+lab[s.st]+(s.night?'*':'')))}
  return L.join('\n')}
 function copyDay(d){const txt=dayText(d),b=$('cpb');const ok=()=>{b.textContent='✔ '+tt().cpd;setTimeout(()=>{b.textContent='📋 '+tt().cp},1800)};
  function fb(){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
