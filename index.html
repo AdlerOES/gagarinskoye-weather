@@ -38,12 +38,32 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px
 .tb{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px;background:var(--card);border-top:1px solid var(--bd);box-shadow:0 -2px 10px rgba(0,0,0,.15);font-size:13px;color:var(--tx)}.tb[hidden]{display:none}.tb button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:7px 16px;background:var(--g);color:#fff;cursor:pointer}.leg{font-size:13px;color:var(--mut);margin-top:14px}.leg p{margin:6px 0}
 .lg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.lg button{font:inherit;font-size:13px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:3px 9px;cursor:pointer}.lg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .hz{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;margin:6px 0;border:1px solid var(--bd);background:var(--card);border-left-width:6px}.hz.hy{border-left-color:var(--y)}.hz.hr{border-left-color:var(--r)}.hz.hg{border-left-color:var(--g)}.hz b{color:var(--tx);display:block}.hz .hx{font-size:14px;margin-top:3px}.hz .hi{font-size:22px;line-height:1.2}.htop{display:block;background:var(--r);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:9px 12px;margin:8px 0}.ann{display:none;margin:10px 0}.annb{border:2px solid var(--y);background:var(--card);border-radius:12px;padding:10px 12px;margin:0 0 8px}.annb .at{font-weight:700;margin-bottom:6px}.annb .atx{white-space:pre-line}.eow{text-align:center;font-weight:600;margin:18px 6px 6px;color:var(--acc)}
+:root[data-theme=light]{color-scheme:light;--bg:#E6F3ED;--card:#fff;--tx:#232323;--mut:#4D4D4D;--bd:#cfe3d8;--r:#d33a3a;--u:#8a96a3;--acc:#00824A;--day:#b8860b;--night:#14307a}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141a17;--card:#1d2521;--tx:#e8eee9;--mut:#a9b6ae;--bd:#2e3a34;--r:#ff6b6b;--u:#7d8a97;--acc:#66B492;--day:#d9a406;--night:#4a6fd8}
+html{scroll-padding-top:60px;scroll-behavior:smooth}
+.now,.sum,.det,.ch,.hz{border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+h1,#made{text-align:center}h1{font-size:24px;margin:2px 0 4px}
+.sum h2,.sum p,.now>h2,.ch>h2,#h24>h2{text-align:center}
+.tl b{font-size:22px}
+.leg p,#about p,.hz .hx,.rn,.annb .atx{text-align:justify;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+.lg{align-items:center;gap:8px}.lgs{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:2px 8px}.lgs select{font:inherit;font-size:14px;border:0;background:transparent;color:var(--tx);padding:4px 2px;cursor:pointer;color-scheme:light dark}
+.lg .th{font-size:16px;line-height:1;padding:7px 10px}
+.hero{border-radius:14px;padding:12px 10px;text-align:center;margin:0 0 10px}.hero .hl{font-size:13px;font-weight:600}.hero .hv{font:600 46px/1.1 'Oswald','Segoe UI',system-ui,Arial,sans-serif}.hero .hv small{font-size:18px;font-weight:500}.hero .hd{font-size:15px;font-weight:600;margin-top:2px}
+.nv{position:sticky;top:0;z-index:40;display:flex;gap:6px;overflow-x:auto;margin:8px -16px 6px;padding:6px 16px;background:var(--bg);scrollbar-width:none}.nv::-webkit-scrollbar{display:none}
+.nv a{flex:0 0 auto;text-decoration:none;color:var(--tx);border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:600;white-space:nowrap}.nv a:active{background:var(--acc);color:#fff}
+.fd>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;gap:8px}.fd>summary::-webkit-details-marker{display:none}.fd>summary::after{content:'▾';color:var(--mut);transition:transform .2s}.fd[open]>summary::after{transform:rotate(180deg)}.fd>summary h2{margin:0;display:inline}
+.fd.ab{margin-top:8px}.fd.ab>summary{justify-content:flex-start;font-weight:700;font-size:14px}.fd.ab>summary::after{margin-left:4px}
+.inst{display:none;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 12px;margin:10px 0;font-size:14px;text-align:center}.inst button{font:inherit;font-size:14px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:5px 12px;cursor:pointer}.inst button#insb{background:var(--g);color:#fff;border-color:var(--g);font-weight:600}
+@media(prefers-reduced-motion:no-preference){.sum,.now,.det,.ch{animation:fi .4s ease both}@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+@media print{body::before,.lg,.nv,.tb,.ar,.hp,.inst,.cp,#htop{display:none!important}body{background:#fff;color:#000}.w{max-width:none;padding:0}.now,.sum,.det,.ch,.hz{box-shadow:none;break-inside:avoid}.strip{flex-wrap:wrap;overflow:visible}}
 </style></head><body><div class="w">
 <div class="lg" id="lg"></div>
 <h1 id="h1"></h1>
 <div class="sub" id="made"></div>
+<nav class="nv" id="nv"></nav>
+<div class="inst" id="inst"></div>
 <div class="ann" id="ann"></div>
-<a class="htop" id="htop" href="#haz" style="display:none"></a>
+<a class="htop" id="htop" href="#haz" style="display:none" onclick="openFold('haz')"></a>
 <div class="sum" id="sum"></div>
 <div class="now" id="now"></div>
 <div class="sw"><button class="ar l" id="arl" aria-label="←">‹</button><div class="strip" id="strip"></div><button class="ar r" id="arr" aria-label="→">›</button></div>
@@ -154,7 +174,11 @@ const PR=[
  [/^Небольшие осадки \(снег или дождь со снегом\), меньше 1 мм$/,{ru:'Небольшие осадки (снег или дождь со снегом), меньше 1 мм',kk:'Аздаған жауын-шашын (қар немесе жаңбырлы қар), 1 мм-ден аз',en:'Light precipitation (snow or sleet), under 1 mm',tr:'Hafif yağış (kar veya karla karışık yağmur), 1 mm altı',af:'Ligte neerslag (sneeu of ysreën), minder as 1 mm'}],
  [/^Дождь, (\d+) мм$/,{ru:'Дождь, $1 мм',kk:'Жаңбыр, $1 мм',en:'Rain, $1 mm',tr:'Yağmur, $1 mm',af:'Reën, $1 mm'}],
  [/^Небольшой дождь, меньше 1 мм$/,{ru:'Небольшой дождь, меньше 1 мм',kk:'Аздаған жаңбыр, 1 мм-ден аз',en:'Light rain, under 1 mm',tr:'Hafif yağmur, 1 mm altı',af:'Ligte reën, minder as 1 mm'}]];
-let lang='ru';try{const s=localStorage.getItem('lang');if(L.includes(s))lang=s}catch(e){}
+function pickLang(){try{const s=localStorage.getItem('lang');if(L.includes(s))return s}catch(e){}
+ const a=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'ru'];
+ for(const q of a){const c=String(q).toLowerCase().slice(0,2);if(L.includes(c))return c}
+ return 'ru'}
+let lang=pickLang();
 const tt=()=>T[lang];
 function prTr(s){s=(s||'').replace(/^\S+\s/,'');for(const [re,m] of PR){if(re.test(s))return s.replace(re,m[lang])}return s}
 const wdOf=d=>{const [a,b,c]=d.date.split('.').map(Number);return new Date(c,b-1,a).getDay()};
@@ -186,7 +210,7 @@ function renderSum(){const x=tt(),n=D.now;let h='';
  else if(g!=null&&g>=10.5)h+='<div class="alr" style="background:var(--y);color:#222">'+x.al10+'</div>';
  const d0=D.days[0],s0=d0.shifts;
  const part=(k,s)=>x[k]+' '+badgeSt(s.st)+(s.gust==null?'':' '+x.gusts+' '+s.gust+' '+x.u_ms);
- if(g!=null){const c=colWind(g);h+='<p>'+x.sumnow+': <span class="badge" style="background:'+c[0]+';color:'+c[1]+'">'+f1(g)+' '+x.u_ms+'</span>'+sumDir(n)+'</p>'}
+ if(g!=null){const c=colWind(g);h+='<div class="hero" style="background:'+c[0]+';color:'+c[1]+'"><div class="hl">'+x.sumnow+'</div><div class="hv">'+f1(g)+' <small>'+x.u_ms+'</small></div>'+(sumDir(n)?'<div class="hd">'+sumDir(n).replace(/^\s*·\s*/,'')+'</div>':'')+'</div>'}
  h+='<p><b>'+x.sumtoday+':</b> '+part('sd',s0.day)+' · '+part('sn',s0.night)+'</p>';
  const gd=D.days.filter(d=>d.shifts.day.st=='g'&&d.shifts.night.st=='g').slice(0,5).map(d=>x.wd[wdOf(d)]+' '+d.date.slice(0,5));
  h+='<p><b>'+x.best+':</b> '+(gd.length?gd.join(', '):x.nobest)+'</p>';
@@ -194,17 +218,17 @@ function renderSum(){const x=tt(),n=D.now;let h='';
 function lines(arr,f,col,w,gap){gap=gap||2400000;let o='',cur=[],pv=null;const fl=()=>{if(cur.length>1)o+='<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" points="'+cur.join(' ')+'"/>';cur=[]};
  for(const p of arr){if(pv!==null&&p.ms-pv>gap)fl();cur.push(f(p));pv=p.ms}fl();return o}
 const HP={
-ru:{o:['24 часа','7 суток','30 суток','Свой период'],per:'Период',f:'с',t:'по',since:'Данные станции есть с',title:'Факт станции',hn:'Столбцы — максимум порыва за час, линия — максимум среднего ветра за час, м/с',no:'Нет данных за выбранный период',gp:'Разрывы на графике — нет данных станции.',mx:'Максимум порыва за период',tmx:'Максимальная температура',tmn:'Минимальная температура',early:'Данных раньше этой даты нет — выбрана ближайшая доступная дата:'},
-kk:{o:['24 сағат','7 тәулік','30 тәулік','Өз кезеңіңіз'],per:'Кезең',f:'бастап',t:'дейін',since:'Станция деректері мына күннен бар',title:'Станция деректері',hn:'Бағандар — сағаттағы ең жоғары леп, сызық — сағаттағы ең жоғары орташа жел, м/с',no:'Таңдалған кезеңде деректер жоқ',gp:'Графиктегі үзілістер — станция деректері жоқ.',mx:'Кезеңдегі ең жоғары леп',tmx:'Ең жоғары температура',tmn:'Ең төмен температура',early:'Бұл күннен бұрын деректер жоқ — ең жақын қолжетімді күн таңдалды:'},
-en:{o:['24 hours','7 days','30 days','Custom period'],per:'Period',f:'from',t:'to',since:'Station data available since',title:'Station data',hn:'Bars — hourly maximum gust, line — hourly maximum average wind, m/s',no:'No data for the selected period',gp:'Gaps in the chart mean no station data.',mx:'Maximum gust in the period',tmx:'Maximum temperature',tmn:'Minimum temperature',early:'There is no data before this date — the nearest available date was selected:'},
-tr:{o:['24 saat','7 gün','30 gün','Özel dönem'],per:'Dönem',f:'başlangıç',t:'bitiş',since:'İstasyon verisi şu tarihten beri var',title:'İstasyon verisi',hn:'Sütunlar — saatlik en yüksek hamle, çizgi — saatlik en yüksek ortalama rüzgâr, m/s',no:'Seçilen dönem için veri yok',gp:'Grafikteki boşluklar istasyon verisi olmadığı anlamına gelir.',mx:'Dönemdeki en yüksek hamle',tmx:'En yüksek sıcaklık',tmn:'En düşük sıcaklık',early:'Bu tarihten önce veri yok — en yakın uygun tarih seçildi:'},
-af:{o:['24 uur','7 dae','30 dae','Eie tydperk'],per:'Tydperk',f:'van',t:'tot',since:'Stasiondata beskikbaar sedert',title:'Stasiondata',hn:'Balke — uurlikse maksimum windstoot, lyn — uurlikse maksimum gemiddelde wind, m/s',no:'Geen data vir die gekose tydperk',gp:'Gapings in die grafiek beteken geen stasiondata nie.',mx:'Hoogste windstoot in die tydperk',tmx:'Hoogste temperatuur',tmn:'Laagste temperatuur',early:'Daar is geen data voor hierdie datum nie — die naaste beskikbare datum is gekies:'}};
+ru:{o:['24 часа','7 суток','30 суток','Свой период'],per:'Период',f:'с',t:'по',since:'Данные станции есть с',title:'Факт станции',hn:'Столбцы — максимум порыва за час, линия — максимум среднего ветра за час, м/с',no:'Нет данных за выбранный период',gp:'Разрывы на графике — нет данных станции.',mx:'Максимум порыва за период',mxs:'максимум',mns:'минимум',tmx:'Максимальная температура',tmn:'Минимальная температура',early:'Данных раньше этой даты нет — выбрана ближайшая доступная дата:'},
+kk:{o:['24 сағат','7 тәулік','30 тәулік','Өз кезеңіңіз'],per:'Кезең',f:'бастап',t:'дейін',since:'Станция деректері мына күннен бар',title:'Станция деректері',hn:'Бағандар — сағаттағы ең жоғары леп, сызық — сағаттағы ең жоғары орташа жел, м/с',no:'Таңдалған кезеңде деректер жоқ',gp:'Графиктегі үзілістер — станция деректері жоқ.',mx:'Кезеңдегі ең жоғары леп',mxs:'ең жоғары',mns:'ең төмен',tmx:'Ең жоғары температура',tmn:'Ең төмен температура',early:'Бұл күннен бұрын деректер жоқ — ең жақын қолжетімді күн таңдалды:'},
+en:{o:['24 hours','7 days','30 days','Custom period'],per:'Period',f:'from',t:'to',since:'Station data available since',title:'Station data',hn:'Bars — hourly maximum gust, line — hourly maximum average wind, m/s',no:'No data for the selected period',gp:'Gaps in the chart mean no station data.',mx:'Maximum gust in the period',mxs:'maximum',mns:'minimum',tmx:'Maximum temperature',tmn:'Minimum temperature',early:'There is no data before this date — the nearest available date was selected:'},
+tr:{o:['24 saat','7 gün','30 gün','Özel dönem'],per:'Dönem',f:'başlangıç',t:'bitiş',since:'İstasyon verisi şu tarihten beri var',title:'İstasyon verisi',hn:'Sütunlar — saatlik en yüksek hamle, çizgi — saatlik en yüksek ortalama rüzgâr, m/s',no:'Seçilen dönem için veri yok',gp:'Grafikteki boşluklar istasyon verisi olmadığı anlamına gelir.',mx:'Dönemdeki en yüksek hamle',mxs:'en yüksek',mns:'en düşük',tmx:'En yüksek sıcaklık',tmn:'En düşük sıcaklık',early:'Bu tarihten önce veri yok — en yakın uygun tarih seçildi:'},
+af:{o:['24 uur','7 dae','30 dae','Eie tydperk'],per:'Tydperk',f:'van',t:'tot',since:'Stasiondata beskikbaar sedert',title:'Stasiondata',hn:'Balke — uurlikse maksimum windstoot, lyn — uurlikse maksimum gemiddelde wind, m/s',no:'Geen data vir die gekose tydperk',gp:'Gapings in die grafiek beteken geen stasiondata nie.',mx:'Hoogste windstoot in die tydperk',mxs:'hoogste',mns:'laagste',tmx:'Hoogste temperatuur',tmn:'Laagste temperatuur',early:'Daar is geen data voor hierdie datum nie — die naaste beskikbare datum is gekies:'}};
 let hp={m:'24',f:'',t:''};
 function kzDate(ms){return new Date(ms+5*3600000).toISOString().slice(0,10)}
 function dmy(d){return d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4)}
 function parseHistLong(t){const a=[];
  for(const l of (t||'').replace(/^﻿/,'').split(/\r?\n/)){const p=l.split(';');if(p.length<4||p[0].length<13)continue;const ms=Date.parse(p[0].slice(0,10)+'T'+p[0].slice(11,13)+':00:00+05:00');if(!isFinite(ms))continue;
-  a.push({ms,gust:p[1]===''?NaN:parseFloat(p[1]),avg:p[2]===''?NaN:parseFloat(p[2]),temp:p[3]===''?NaN:parseFloat(p[3])})}
+  a.push({ms,gust:p[1]===''?NaN:parseFloat(p[1]),avg:p[2]===''?NaN:parseFloat(p[2]),temp:p[3]===''?NaN:parseFloat(p[3]),feel:(p[4]===undefined||p[4].trim()==='')?NaN:parseFloat(p[4])})}
  a.sort((u,w)=>u.ms-w.ms);return a}
 function renderH24(){const x=tt(),h=HP[lang]||HP.ru,HL=D.histL||[],hasL=HL.length>1,first=hasL?HL[0].ms:0,today=kzDate(Date.now());
  if(!hasL)hp.m='24';
@@ -220,7 +244,7 @@ function renderH24(){const x=tt(),h=HP[lang]||HP.ru,HL=D.histL||[],hasL=HL.lengt
  const ctl=hasL?'<div class="hp"><label>'+h.per+' <select id="hps">'+['24','7','30','c'].map((v,i)=>'<option value="'+v+'"'+(hp.m==v?' selected':'')+'>'+h.o[i]+'</option>').join('')+'</select></label>'+(hp.m=='c'?'<span class="hpc">'+h.f+' <input type="date" id="hpf" min="'+kzDate(first)+'" max="'+today+'" value="'+hp.f+'"> '+h.t+' <input type="date" id="hpt" min="'+kzDate(first)+'" max="'+today+'" value="'+hp.t+'"></span>':'')+'</div>'+(hourly?'<div class="sub">'+h.since+' '+dmy(kzDate(first))+'</div>':'')+(warn?'<div class="sub" style="color:var(--r)"><b>'+h.early+' '+dmy(kzDate(first))+'</b></div>':''):'';
  const bind=()=>{const sl=$('hps');if(sl)sl.onchange=()=>{hp.m=sl.value;renderH24()};const fi=$('hpf'),ti=$('hpt');
   if(fi)fi.onchange=()=>{if(fi.value){hp.f=fi.value;renderH24()}};if(ti)ti.onchange=()=>{if(ti.value){hp.t=ti.value;renderH24()}}};
- if(H.length<(hourly?2:4)){$('h24').innerHTML=(hasL?'<h2>'+head+'</h2>'+ctl+'<div class="sub">'+h.no+'</div>':'');bind();return}
+ if(H.length<(hourly?2:4)){$('h24').innerHTML=(hasL?'<h2>'+head+'</h2>'+ctl+'<div class="sub">'+h.no+'</div>':'');bind();buildNav();return}
  const W=640,Ht=170,Lf=30,B=24,span=Math.max(t1-t0,1),X=ms=>Lf+(W-Lf-4)*(ms-t0)/span;
  const bw=hourly?Math.max(0.8,(W-Lf-4)*3600000/span*.8):Math.max(2,(W-Lf)/Math.max(H.length,1)*.7);
  const axis=(yf,vals)=>{let s='';vals.forEach(v=>s+='<line x1="'+Lf+'" x2="'+W+'" y1="'+yf(v)+'" y2="'+yf(v)+'" stroke="currentColor" opacity=".12"/><text x="2" y="'+(yf(v)+4)+'">'+v+'</text>');return s};
@@ -242,8 +266,11 @@ function renderH24(){const x=tt(),h=HP[lang]||HP.ru,HL=D.histL||[],hasL=HL.lengt
   const gv=H.filter(p=>!isNaN(p.gust));if(gv.length){const m=gv.reduce((u,w)=>w.gust>u.gust?w:u);
    ex+='<div class="sub">'+h.mx+': <b>'+f1(m.gust)+' '+x.u_ms+'</b> ('+tf(m.ms)+')</div>'}
   const tw=H.filter(p=>!isNaN(p.temp));if(tw.length){const hi=tw.reduce((u,w)=>w.temp>u.temp?w:u),lo=tw.reduce((u,w)=>w.temp<u.temp?w:u);
-   ex+='<div class="sub">'+h.tmx+': <b>'+f1(hi.temp)+' °C</b> ('+tf(hi.ms)+') · '+h.tmn+': <b>'+f1(lo.temp)+' °C</b> ('+tf(lo.ms)+')</div>'}}
- $('h24').innerHTML='<h2>'+head+'</h2>'+ctl+ex+'<div class="sub">'+note+'</div>'+s1+(s2?'<div class="sub">'+x.ht+'</div>'+s2:'')+(hourly?'<div class="sub">'+h.gp+'</div>':'');bind()}
+   ex+='<div class="sub">'+h.tmx+': <b>'+f1(hi.temp)+' °C</b> ('+tf(hi.ms)+') · '+h.tmn+': <b>'+f1(lo.temp)+' °C</b> ('+tf(lo.ms)+')</div>'}
+  const FL=hourly?H:HL.filter(p=>p.ms>=Date.now()-86400000),fw=FL.filter(p=>!isNaN(p.feel));
+  if(fw.length){const fh=fw.reduce((u,w)=>w.feel>u.feel?w:u),fl=fw.reduce((u,w)=>w.feel<u.feel?w:u);
+   ex+='<div class="sub">'+x.feels+': '+h.mxs+' <b>'+f1(fh.feel)+' °C</b> ('+tf(fh.ms)+') · '+h.mns+' <b>'+f1(fl.feel)+' °C</b> ('+tf(fl.ms)+')</div>'}}
+ $('h24').innerHTML='<h2>'+head+'</h2>'+ctl+ex+'<div class="sub">'+note+'</div>'+s1+(s2?'<div class="sub">'+x.ht+'</div>'+s2:'')+(hourly?'<div class="sub">'+h.gp+'</div>':'');bind();buildNav()}
 function parseRoads(t){const o={upd:null,rows:[]};
  for(const l of (t||'').replace(/^﻿/,'').split(/\r?\n/)){if(!l)continue;
   if(l[0]=='#'){const p=l.split(';');if(p[0]=='#updated')o.upd=p[1];continue}
@@ -463,14 +490,43 @@ const LG={"ru": "<b>О сервисе.</b> Некоммерческий инфо
 const FB={"ru": "<b>Обратная связь.</b> Нашли ошибку или есть предложение? <a href=\"https://t.me/gagarinskoye_weather_bot?start=feedback\" target=\"_blank\" rel=\"noopener\">Написать автору в Telegram</a>", "kk": "<b>Кері байланыс.</b> Қате таптыңыз ба немесе ұсынысыңыз бар ма? <a href=\"https://t.me/gagarinskoye_weather_bot?start=feedback\" target=\"_blank\" rel=\"noopener\">Автормен Telegram арқылы байланысу</a>", "en": "<b>Feedback.</b> Found a mistake or have a suggestion? <a href=\"https://t.me/gagarinskoye_weather_bot?start=feedback\" target=\"_blank\" rel=\"noopener\">Write to the author on Telegram</a>", "tr": "<b>Geri bildirim.</b> Hata mı buldunuz ya da öneriniz mi var? <a href=\"https://t.me/gagarinskoye_weather_bot?start=feedback\" target=\"_blank\" rel=\"noopener\">Yazara Telegram’dan yazın</a>", "af": "<b>Terugvoer.</b> Het u 'n fout gevind of het u 'n voorstel? <a href=\"https://t.me/gagarinskoye_weather_bot?start=feedback\" target=\"_blank\" rel=\"noopener\">Skryf aan die outeur op Telegram</a>"};
 const TB={"ru": ["Продолжая пользоваться сайтом, вы соглашаетесь с условиями — см. «О сервисе» внизу страницы.", "Понятно"], "kk": ["Сайтты пайдалануды жалғастыра отырып, сіз шарттармен келісесіз — беттің төменгі жағындағы «Қызмет туралы» бөлімін қараңыз.", "Түсінікті"], "en": ["By continuing to use this site you agree to the terms — see \"About this service\" at the bottom of the page.", "Got it"], "tr": ["Siteyi kullanmaya devam ederek koşulları kabul etmiş olursunuz — sayfanın altındaki «Hizmet hakkında» bölümüne bakın.", "Anladım"], "af": ["Deur die webwerf te bly gebruik, stem u in tot die voorwaardes — sien «Oor hierdie diens» onder aan die bladsy.", "Verstaan"]};
 function tbRender(){let ok=false;try{ok=(localStorage.getItem('terms')||'').split('|')[0]=='2026-12-05'}catch(e){}const b=$('tb');if(!b)return;if(ok){b.hidden=true;return}const t=TB[lang]||TB.ru;b.innerHTML='<span>'+t[0]+'</span><button id="tbo">'+t[1]+'</button>';b.hidden=false;$('tbo').onclick=()=>{try{localStorage.setItem('terms','2026-12-05|'+new Date().toISOString())}catch(e){}b.hidden=true}}
+const LNN={ru:'Русский',kk:'Қазақша',en:'English',tr:'Türkçe',af:'Afrikaans'};
+const NAV={ru:['Сводка','Факт','Прогноз','График','Дороги','Опасности'],kk:['Қысқаша','Факт','Болжам','График','Жолдар','Қауіптер'],en:['Summary','Now','Forecast','Chart','Roads','Hazards'],tr:['Özet','Güncel','Tahmin','Grafik','Yollar','Tehlikeler'],af:['Opsomming','Nou','Voorspelling','Grafiek','Paaie','Gevare']};
+const AB={ru:'О сервисе',kk:'Қызмет туралы',en:'About this service',tr:'Hizmet hakkında',af:'Oor hierdie diens'};
+const TH={ru:['Тема: как в системе','Тема: светлая','Тема: тёмная'],kk:['Тақырып: жүйе бойынша','Тақырып: ашық','Тақырып: қараңғы'],en:['Theme: system','Theme: light','Theme: dark'],tr:['Tema: sistem','Tema: açık','Tema: koyu'],af:['Tema: stelsel','Tema: lig','Tema: donker']};
+const INS={ru:{t:'Добавьте сайт на главный экран телефона',b:'Установить',ios:'Нажмите «Поделиться» и выберите «На экран Домой»',x:'Скрыть'},kk:{t:'Сайтты телефонның басты экранына қосыңыз',b:'Орнату',ios:'«Бөлісу» түймесін басып, «Басты экранға» таңдаңыз',x:'Жасыру'},en:{t:'Add this site to your phone home screen',b:'Install',ios:'Tap Share, then Add to Home Screen',x:'Hide'},tr:{t:'Siteyi telefonun ana ekranına ekleyin',b:'Yükle',ios:'Paylaş\'a dokunup Ana Ekrana Ekle\'yi seçin',x:'Gizle'},af:{t:'Voeg hierdie webwerf by u foon se tuisskerm',b:'Installeer',ios:'Tik Deel en kies Voeg by tuisskerm',x:'Versteek'}};
+const FO={};let theme='auto';try{theme=localStorage.getItem('theme')||'auto'}catch(e){}
+const THI=['auto','light','dark'],THC=['🖥','☀️','🌙'];
+function applyTheme(){const r=document.documentElement;if(theme=='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',theme)}
+applyTheme();
+let dip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;try{instRender()}catch(x){}});
+function instRender(){const el=$('inst');if(!el)return;let hide=false;try{hide=localStorage.getItem('inst')=='1'}catch(e){}
+ const sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(sa||hide||!(dip||ios)){el.style.display='none';return}
+ const t=INS[lang]||INS.ru;el.style.display='flex';
+ el.innerHTML='<span>📲 '+t.t+(dip?'':'. '+t.ios)+'</span>'+(dip?'<button id="insb">'+t.b+'</button>':'')+'<button id="insx" aria-label="'+t.x+'">✕</button>';
+ if(dip)$('insb').onclick=()=>{const q=dip;dip=null;el.style.display='none';q.prompt()};
+ $('insx').onclick=()=>{try{localStorage.setItem('inst','1')}catch(e){}el.style.display='none'}}
+function fold(id,def){const el=$(id);if(!el||!el.innerHTML.trim()||el.querySelector(':scope>details.fd'))return;const h=el.querySelector('h2');if(!h)return;
+ const d=document.createElement('details');d.className='fd';const sm=document.createElement('summary');sm.appendChild(h);d.appendChild(sm);
+ while(el.firstChild)d.appendChild(el.firstChild);el.appendChild(d);d.open=(FO[id]===undefined?def:FO[id]);d.ontoggle=()=>{FO[id]=d.open}}
+function openFold(id){const d=$(id)&&$(id).querySelector(':scope>details.fd');if(d){d.open=true;FO[id]=true}}
+function buildNav(){const n=NAV[lang]||NAV.ru,items=[['sum',0],['now',1],['strip',2],['h24',3],['roads',4],['haz',5]].filter(([id])=>{const e=$(id);return e&&(id=='strip'||e.innerHTML.trim())});
+ $('nv').innerHTML=items.map(([id,i])=>'<a href="#'+id+'" data-t="'+id+'">'+n[i]+'</a>').join('');
+ document.querySelectorAll('#nv a').forEach(a=>a.onclick=e=>{e.preventDefault();const id=a.dataset.t;if(id=='roads'||id=='haz')openFold(id);const t=$(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})}
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
 function render(){
  const x=tt();document.documentElement.lang=lang;document.title=x.title;
  $('h1').textContent=x.title;$('cht').textContent=x.cht;
- $('leg').innerHTML='<p>'+x.leg[0]+'</p><p>'+x.leg[1]+'</p><p>'+x.leg[2]+'</p>'+(D.air&&Object.keys(D.air).length?'<p>'+x.airn+'</p>':'')+'';$('about').innerHTML='<p>'+(FB[lang]||FB.ru)+'</p><p>'+(LG[lang]||LG.ru)+'</p>';tbRender();
- $('lg').innerHTML=L.map(l=>'<button data-l="'+l+'" class="'+(l==lang?'on':'')+'">'+LN[l]+'</button>').join('');
- document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}render();chart()});
+ $('leg').innerHTML='<p>'+x.leg[0]+'</p><p>'+x.leg[1]+'</p><p>'+x.leg[2]+'</p>'+(D.air&&Object.keys(D.air).length?'<p>'+x.airn+'</p>':'')+'';$('about').innerHTML='<p>'+(FB[lang]||FB.ru)+'</p><details class="fd ab"'+(FO.about?' open':'')+'><summary>'+(AB[lang]||AB.ru)+'</summary><p>'+(LG[lang]||LG.ru).replace(/^<b>.*?<\/b>\s*/,'')+'</p></details>';
+ {const ad=$('about').querySelector('details');if(ad)ad.ontoggle=()=>{FO.about=ad.open}}tbRender();instRender();
+ {const ti=THI.indexOf(theme)<0?0:THI.indexOf(theme);
+  $('lg').innerHTML='<button class="cp th" id="thb" title="'+(TH[lang]||TH.ru)[ti]+'" aria-label="'+(TH[lang]||TH.ru)[ti]+'">'+THC[ti]+'</button><label class="lgs"><span aria-hidden="true">🌐</span><select id="lgs" aria-label="Language">'+L.map(l=>'<option value="'+l+'"'+(l==lang?' selected':'')+'>'+LNN[l]+'</option>').join('')+'</select></label>';
+  $('lgs').onchange=e=>{lang=e.target.value;try{localStorage.setItem('lang',lang)}catch(_){}render();chart()};
+  $('thb').onclick=()=>{theme=THI[(ti+1)%3];try{localStorage.setItem('theme',theme)}catch(_){}applyTheme();render()}}
  $('made').textContent=x.made(D.made);
  renderAnn();showVis();renderSum();renderNow();renderHaz();renderRoads();
+ fold('haz',!!($('haz').querySelector('.hz.hr,.hz.hy')));fold('roads',!!($('roads').querySelector('.rd:not(.rok)')));buildNav();
  const sx=$('strip').scrollLeft||0;
  $('strip').innerHTML=D.days.map((d,i)=>{const s=d.shifts,tmax=Math.max(s.day.tmax,s.night.tmax),tmin=Math.min(s.day.tmin,s.night.tmin),g=gmax(d),k=st(d);
   return '<button class="dc'+(i==sel?' sel':'')+'" data-i="'+i+'"><div class="wd">'+(i==0?x.today:x.wd[wdOf(d)])+'</div><div class="dt">'+d.date.slice(0,5)+(d.approx?' ~':'')+'</div><div class="ic">'+ico(d)+'</div><div class="t">'+fmt(tmax)+' <span>'+fmt(tmin)+'</span></div><div class="gs '+k+'">'+(k=='u'&&!g?'? '+x.u_ms:'💨 '+g+' '+x.u_ms)+'</div></button>'}).join('');
