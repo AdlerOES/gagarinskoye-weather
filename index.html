@@ -26,6 +26,7 @@ h1{font-size:22px;margin:4px 0}.sub{color:var(--mut);font-size:14px}
 .det h2{margin:0 0 2px;font-size:19px}.sun{color:var(--mut);font-size:14px;margin-bottom:10px}
 .sh{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:620px){.sh{grid-template-columns:1fr}}
 .s{border:1px solid var(--bd);border-radius:12px;padding:12px}.s h3{margin:0 0 8px;font-size:15px}
+.plt p{margin:0 0 6px;text-align:left;font-size:14px}.plb{margin-top:6px;padding:7px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
 .key{margin:10px 0 4px}.key h3{font-size:14px;margin:0 0 4px}.kr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--bd);font-size:14px}.ki{font-size:18px;width:26px;text-align:center;flex:none}.kr{flex-wrap:wrap}.kn{font-weight:600;flex:1}.kb{width:12px;height:12px;border-radius:50%;flex:none}.kt{color:var(--mut);flex-basis:100%;text-align:left;padding-left:34px;margin-top:-2px}
 .r2{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--bd);font-size:15px}.r2:first-of-type{border-top:0}
 .r2 span:first-child{color:var(--mut)}.badge{display:inline-block;padding:1px 9px;border-radius:10px;color:#fff;font-weight:600}
@@ -82,6 +83,7 @@ h1,#made{text-align:center}h1{font-size:24px;margin:2px 0 4px}
 </section>
 </div>
 <div class="tb" id="tb" hidden></div>
+<div class="now" id="plan"></div>
 <div class="now" id="haz"></div>
 <div class="now" id="roads"></div>
 <div class="eow" id="eow"></div>
@@ -569,6 +571,10 @@ function navSpy(ids){if(nio)nio.disconnect();if(!('IntersectionObserver' in wind
   document.querySelectorAll('#nv a').forEach(a=>{const f=a.dataset.t==cur;a.classList.toggle('on',f);if(f){const nv=$('nv');nv.scrollTo({left:a.offsetLeft-nv.clientWidth/2+a.clientWidth/2,behavior:'smooth'})}})},{rootMargin:'-70px 0px -55% 0px'});
  ids.forEach(id=>{const e=$(id);if(e)nio.observe(e)})}
 window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+const PLT={ru:['Прогноз для снабжения и планирования ГПМ','Скопировать текст','✔ Скопировано'],kk:['Жабдықтау және ЖКМ жоспарлауға арналған болжам (орыс тілінде)','Мәтінді көшіру','✔ Көшірілді'],en:['Forecast text for supply and crane planning (in Russian)','Copy text','✔ Copied'],tr:['Tedarik ve vinç planlaması için tahmin metni (Rusça)','Metni kopyala','✔ Kopyalandı'],af:['Voorspellingsteks vir voorsiening en kraanbeplanning (Russies)','Kopieer teks','✔ Gekopieer']};
+function renderPlan(){const el=$('plan');if(!el)return;const L=D.plan||[];if(!L.length){el.innerHTML='';return}const T=PLT[lang]||PLT.ru,esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ el.innerHTML='<h2>'+T[0]+'</h2><div class="plt">'+L.map(l=>'<p>'+esc(l)+'</p>').join('')+'</div><button class="plb" id="plb" type="button">📋 '+T[1]+'</button>';
+ $('plb').onclick=()=>{const b=$('plb'),txt=L.join('\n'),ok=()=>{b.textContent=T[2];setTimeout(()=>{b.textContent='📋 '+T[1]},1800)},fb=()=>{try{const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}catch(e){}};try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}}}
 function render(){
  const x=tt();document.documentElement.lang=lang;document.title=x.title;
  $('h1').textContent=x.title;$('cht').textContent=x.cht;
@@ -579,8 +585,8 @@ function render(){
   $('lgs').onchange=e=>{lang=e.target.value;try{localStorage.setItem('lang',lang)}catch(_){}render();chart()};
   $('thb').onclick=()=>{theme=THI[(ti+1)%3];try{localStorage.setItem('theme',theme)}catch(_){}applyTheme();render()}}
  $('made').textContent=x.made(D.made);
- renderAnn();showVis();renderSum();renderNow();renderHaz();renderRoads();
- fold('haz',!!($('haz').querySelector('.hz.hr,.hz.hy')));fold('roads',!!($('roads').querySelector('.rh ~ .rd:not(.rok)')));buildNav();
+ renderAnn();showVis();renderSum();renderNow();renderHaz();renderRoads();renderPlan();
+ fold('plan',false);fold('haz',!!($('haz').querySelector('.hz.hr,.hz.hy')));fold('roads',!!($('roads').querySelector('.rh ~ .rd:not(.rok)')));buildNav();
  const sx=$('strip').scrollLeft||0;
  $('strip').innerHTML=D.days.map((d,i)=>{const s=d.shifts,tmax=Math.max(s.day.tmax,s.night.tmax),tmin=Math.min(s.day.tmin,s.night.tmin),g=gmax(d),k=st(d);
   return '<button class="dc'+(i==sel?' sel':'')+'" data-i="'+i+'"><div class="wd">'+(i==0?x.today:x.wd[wdOf(d)])+'</div><div class="dt">'+d.date.slice(0,5)+(d.approx?' ~':'')+'</div><div class="ic">'+ico(d)+'</div><div class="t">'+fmt(tmax)+' <span>'+fmt(tmin)+'</span></div><div class="gs '+k+'">'+(k=='u'&&!g?'? '+x.u_ms:'💨 '+g+' '+x.u_ms)+'</div></button>'}).join('');
@@ -619,8 +625,8 @@ function chart(){
  $('chart').innerHTML=s;renderH24()}
 async function load(){
  try{const q='?t='+Date.now();
-  const [a,b,c,e,hh,rr,gg,zz,aa,sp,hl,th]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads_geo.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('haz.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('ann.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('spread.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist_long.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('thr.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
-  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh);D.roads=parseRoads(rr);D.geo=parseGeo(gg);D.haz=parseHaz(zz);D.ann=parseAnn(aa);D.spread=parseSpread(sp);D.histL=parseHistLong(hl);D.thr=parseThr(th)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
+  const [a,b,c,e,hh,rr,gg,zz,aa,sp,hl,th,pl]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads_geo.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('haz.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('ann.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('spread.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist_long.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('thr.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('plan.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
+  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh);D.roads=parseRoads(rr);D.geo=parseGeo(gg);D.haz=parseHaz(zz);D.ann=parseAnn(aa);D.spread=parseSpread(sp);D.histL=parseHistLong(hl);D.thr=parseThr(th);D.plan=(pl||'').replace(/^\uFEFF/,'').split(/\r?\n/).map(z=>z.trim()).filter(Boolean)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
  render();chart();
  setInterval(async()=>{try{const r=await fetch('ann.txt?t='+Date.now());D.ann=parseAnn(r.ok?await r.text():'');renderAnn()}catch(e){}},120000);
  const s=$('strip');s.addEventListener('scroll',arrows);window.addEventListener('resize',arrows);
