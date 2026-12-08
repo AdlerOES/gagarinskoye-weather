@@ -1,4 +1,4 @@
-﻿#updated;2026-12-08 22:08:32
+﻿#updated;2026-12-08 22:28:31
 Q;us6000uee1;2026-11-30 07:48;5.1;884;78 km NNW of Thang, India
 Q;us6000ucvh;2026-11-23 07:14;4.9;664;41 km NW of Kuqa, China
 Q;us7000tyw6;2026-11-18 05:46;5.2;533;3 km SE of Karakenja, Tajikistan
