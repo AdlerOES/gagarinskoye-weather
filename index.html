@@ -88,6 +88,7 @@ h1,#made{text-align:center}h1{font-size:24px;margin:2px 0 4px}
 <div class="now" id="plan"></div>
 <div class="now" id="haz"></div>
 <div class="now" id="roads"></div>
+<div class="now" id="susp" style="display:none"></div>
 <div class="eow" id="eow"></div>
 <div class="by" id="vis" style="display:none"></div>
 <div class="leg" id="about"></div>
@@ -630,7 +631,7 @@ function pastDetail(d){const x=tt(),F=FACT[lang]||FACT.ru;
    return '<div class="r2"><span>'+(SKYL[lang]||SKYL.ru)+'</span><span>'+CICO[c]+' '+CN[c]+'</span></div><div class="r2"><span>'+x.pr+'</span><span>'+(pr?f1(s.prs)+' '+x.u_mm:prTr('· Без осадков'))+'</span></div>'})()+
   '<div class="r2"><span>'+x.wind+'</span><span>'+F[3]+' '+f1(Math.max(s.avg,0))+' '+x.u_ms+', '+F[4]+' '+f1(Math.max(s.gust,0))+' '+x.u_ms+' <span class="badge '+k+'">'+lab[k]+'</span></span></div></div>'};
  return '<div class="dh"><h2>'+x.wdl[wdOf(d)]+', '+d.date+' · '+F[0]+'</h2></div><div class="sh">'+blk('☀ '+x.dshift+' 07:00–19:00',d.shifts.day)+blk('🌙 '+x.nshift+' 19:00–07:00',d.shifts.night)+'</div><div class="sub">'+F[5]+'</div>'}
-function render(){
+function render(){try{renderSusp()}catch(e){}
  const x=tt();document.documentElement.lang=lang;document.title=x.title;
  $('h1').textContent=x.title;$('cht').textContent=x.cht;
  $('leg').innerHTML='<p>'+x.leg[0]+'</p><details class="fd mini"'+(FO.legn?' open':'')+' ontoggle="FO.legn=this.open"><summary>'+(NTS[lang]||NTS.ru)+'</summary><p>'+x.leg[1]+'</p><p>'+x.leg[2]+'</p>'+(D.air&&Object.keys(D.air).length?'<p>'+x.airn+'</p>':'')+'</details>';$('about').innerHTML='<p>'+(FB[lang]||FB.ru)+'</p><details class="fd ab"'+(FO.about?' open':'')+'><summary>'+(AB[lang]||AB.ru)+'</summary><p>'+(LG[lang]||LG.ru).replace(/^<b>.*?<\/b>\s*/,'')+'</p></details>';
@@ -684,10 +685,52 @@ function chart(){
   s+='<text x="'+(xx0+w/2)+'" y="'+(H-8)+'" text-anchor="middle">'+d.date.slice(0,2)+'.'+d.date.slice(3,5)+'</text>'});
  s+='</svg><div class="sub">'+x.chn+'</div>';
  $('chart').innerHTML=s;renderH24()}
+
+function parseSusp(t){const M={},A=[];for(const l of (t||'').replace(/^﻿/,'').split(/\r?\n/)){const p=l.split('|');
+ if(p[0]=='M'&&p.length>=4){(M[p[1]]=M[p[1]]||{})[p[2]]=+p[3]}
+ else if((p[0]=='A'||p[0]=='O')&&p.length>=8)A.push({o:p[0]=='O',n:p[2],v:p[3],s:p[4],e:p[5],c:p[6],w:p[7]})}
+ return{M,A,ms:Object.keys(M).sort()}}
+const SUSPL={
+ru:{t:'Приостановки работ',ty:'Вид работ',tot:'Суммарное время',h:'ч.',m:'мин',lst:'Акты за месяц',vh:'вахта',none:'Приостановок за месяц нет',open:'не закрыта',note:'Время по видам работ за месяц по актам о приостановке. Одновременные приостановки одного вида не суммируются дважды.',
+ T:{fire:'Огневые работы, включая сварочные',height:'Работы на высоте',gpm:'Работы с ГПМ',lift:'Работы с подъёмниками',transport:'Движение транспорта',tool:'Работы с электроинструментом',other:'Иные работы'},
+ C:{wind:'Сильный ветер',rain:'Дождь',snow:'Снег / метель / гололёд',fog:'Туман / пылевая буря',frost:'Мороз',heat:'Жара',other:'Иное'},u:{wind:' м/с',frost:' °C',heat:' °C'}},
+kk:{t:'Жұмыстарды тоқтату',ty:'Жұмыс түрі',tot:'Жалпы уақыт',h:'сағ.',m:'мин',lst:'Айдағы актілер',vh:'ауысым',none:'Айда тоқтатулар болған жоқ',open:'жабылмаған',note:'Тоқтату актілері бойынша айлық жұмыс түрлері бойынша уақыт. Бір түрдің қатар тоқтатулары екі рет қосылмайды.',
+ T:{fire:'Отты жұмыстар, оның ішінде дәнекерлеу',height:'Биіктікте жұмыс',gpm:'ЖКМ жұмыстары',lift:'Көтергіштермен жұмыс',transport:'Көлік қозғалысы',tool:'Электр құралымен жұмыс',other:'Басқа жұмыстар'},
+ C:{wind:'Қатты жел',rain:'Жаңбыр',snow:'Қар / боран / қайғақ',fog:'Тұман / шаңды дауыл',frost:'Аяз',heat:'Ыстық',other:'Басқа'},u:{wind:' м/с',frost:' °C',heat:' °C'}},
+en:{t:'Work suspensions',ty:'Type of work',tot:'Total time',h:'h',m:'min',lst:'Acts for the month',vh:'shift',none:'No suspensions this month',open:'not closed',note:'Time per type of work for the month, from suspension acts. Overlapping suspensions of one type are not counted twice.',
+ T:{fire:'Hot work, including welding',height:'Work at height',gpm:'Lifting equipment work',lift:'Aerial platform work',transport:'Vehicle movement',tool:'Power tool work',other:'Other work'},
+ C:{wind:'Strong wind',rain:'Rain',snow:'Snow / blizzard / ice',fog:'Fog / dust storm',frost:'Frost',heat:'Heat',other:'Other'},u:{wind:' m/s',frost:' °C',heat:' °C'}},
+tr:{t:'İş durdurmaları',ty:'İş türü',tot:'Toplam süre',h:'sa',m:'dk',lst:'Ayın tutanakları',vh:'vardiya',none:'Bu ay durdurma yok',open:'kapatılmadı',note:'Durdurma tutanaklarına göre aylık iş türü süreleri. Aynı türün eş zamanlı durdurmaları iki kez sayılmaz.',
+ T:{fire:'Sıcak işler (kaynak dahil)',height:'Yüksekte çalışma',gpm:'Kaldırma ekipmanı işleri',lift:'Platform işleri',transport:'Araç hareketi',tool:'Elektrikli alet işleri',other:'Diğer işler'},
+ C:{wind:'Şiddetli rüzgâr',rain:'Yağmur',snow:'Kar / tipi / buzlanma',fog:'Sis / toz fırtınası',frost:'Don',heat:'Sıcak',other:'Diğer'},u:{wind:' m/s',frost:' °C',heat:' °C'}},
+af:{t:'Werkstakings',ty:'Soort werk',tot:'Totale tyd',h:'u',m:'min',lst:'Aktes vir die maand',vh:'skof',none:'Geen werkstakings hierdie maand nie',open:'nie gesluit nie',note:'Tyd per soort werk vir die maand, volgens die werkstakingsaktes. Gelyktydige stakings van een soort word nie dubbel getel nie.',
+ T:{fire:'Warm werk, insluitend sweiswerk',height:'Werk op hoogte',gpm:'Hyswerk',lift:'Hyserplatformwerk',transport:'Voertuigbeweging',tool:'Kraggereedskapwerk',other:'Ander werk'},
+ C:{wind:'Sterk wind',rain:'Reën',snow:'Sneeu / sneeustorm / ys',fog:'Mis / stofstorm',frost:'Ryp',heat:'Hitte',other:'Ander'},u:{wind:' m/s',frost:' °C',heat:' °C'}}};
+let SM='';
+function suspDur(m,L){if(!m)return '—';const h=Math.floor(m/60),mm=m%60;return h+' '+L.h+' '+String(mm).padStart(2,'0')+' '+L.m}
+function renderSusp(){const el=$('susp');if(!el)return;const S=D&&D.susp;if(!S||!S.ms.length){el.style.display='none';return}
+ const L=SUSPL[lang]||SUSPL.ru;el.style.display='';if(!SM||S.ms.indexOf(SM)<0)SM=S.ms[S.ms.length-1];
+ const i=S.ms.indexOf(SM),loc={ru:'ru-RU',kk:'kk-KZ',en:'en-GB',tr:'tr-TR',af:'af-ZA'}[lang]||'ru-RU',y=+SM.slice(0,4),mo=+SM.slice(5,7);
+ const mt=new Date(y,mo-1,1).toLocaleDateString(loc,{month:'long',year:'numeric'});
+ const M=S.M[SM]||{};let h='<h2>'+L.t+'</h2><div style="display:flex;align-items:center;gap:10px;margin:6px 0 10px"><button style="font-size:20px;line-height:1;padding:4px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:inherit;cursor:pointer" id="smp" '+(i<=0?'disabled':'')+'>‹</button><b style="min-width:150px;text-align:center">'+mt+'</b><button style="font-size:20px;line-height:1;padding:4px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:inherit;cursor:pointer" id="smn" '+(i>=S.ms.length-1?'disabled':'')+'>›</button></div>';
+ h+='<div class="r2"><b>'+L.ty+'</b><b>'+L.tot+'</b></div>';
+ for(const k of ['fire','height','gpm','lift','transport','tool'])h+='<div class="r2"><span>'+L.T[k]+'</span><span>'+suspDur(M[k],L)+'</span></div>';
+ if(M.other)h+='<div class="r2"><span>'+L.T.other+'</span><span>'+suspDur(M.other,L)+'</span></div>';
+ const pre=SM+'-',list=S.A.filter(a=>a.s.startsWith(pre)||(a.e&&a.e.startsWith(pre))).sort((a,b)=>a.s<b.s?-1:1);
+ h+='<h3 style="margin:14px 0 4px;font-size:16px">'+L.lst+'</h3>';
+ if(!list.length)h+='<div class="sun">'+L.none+'</div>';
+ for(const a of list){const s=a.s.slice(8,10)+'.'+a.s.slice(5,7)+' '+a.s.slice(11),e=a.e?a.e.slice(11):L.open;
+  let dur='';if(a.e){const t0=new Date(a.s.replace(' ','T')),t1=new Date(a.e.replace(' ','T'));dur=' · '+suspDur(Math.round((t1-t0)/60000),L)}
+  const cs=a.c.split(',').filter(Boolean).map(c=>{const p=c.split('=');return (L.C[p[0]]||p[0])+(p[1]?' '+p[1].replace('.',lang=='en'?'.':',')+(L.u[p[0]]||''):'')}).join(', ');
+  const ws=a.w.split(',').filter(Boolean);const wt=(ws.indexOf('all')>=0?['fire','height','gpm','lift','transport','tool']:ws).map(k=>L.T[k]||k).join(', ');
+  h+='<div class="r2" style="flex-direction:column;gap:2px"><span><b>№'+a.n+'</b> · '+s+' – '+e+dur+' · '+L.vh+' '+a.v+'</span><span class="sun" style="margin:0">'+cs+(wt?' — '+wt:'')+'</span></div>'}
+ h+='<div class="sun" style="margin-top:8px;font-size:12px">'+L.note+'</div>';
+ el.innerHTML=h;
+ const p=$('smp'),n=$('smn');if(p)p.onclick=()=>{SM=S.ms[i-1];renderSusp()};if(n)n.onclick=()=>{SM=S.ms[i+1];renderSusp()}}
 async function load(){
  try{const q='?t='+Date.now();
-  const [a,b,c,e,hh,rr,gg,zz,aa,sp,hl,th,pl,wx]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads_geo.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('haz.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('ann.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('spread.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist_long.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('thr.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('plan.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('wx_hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
-  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh);D.roads=parseRoads(rr);D.geo=parseGeo(gg);D.haz=parseHaz(zz);D.ann=parseAnn(aa);D.spread=parseSpread(sp);D.histL=parseHistLong(hl);D.thr=parseThr(th);D.wx=parseWx(wx);D.plan=(pl||'').replace(/^\uFEFF/,'').split(/\r?\n/).map(z=>z.trim()).filter(Boolean)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
+  const [a,b,c,e,hh,rr,gg,zz,aa,sp,hl,th,pl,wx,su]=await Promise.all([fetch('report.txt'+q).then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('davis.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('now.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('air.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('roads_geo.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('haz.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('ann.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('spread.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('hist_long.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('thr.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('plan.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('wx_hist.txt'+q).then(r=>r.ok?r.text():'').catch(()=>''),fetch('susp.txt'+q).then(r=>r.ok?r.text():'').catch(()=>'')]);
+  D=parse(a,b);D.now=parseNow(c);D.air=parseAir(e);D.hist=parseHist(hh);D.roads=parseRoads(rr);D.geo=parseGeo(gg);D.haz=parseHaz(zz);D.ann=parseAnn(aa);D.spread=parseSpread(sp);D.histL=parseHistLong(hl);D.thr=parseThr(th);D.wx=parseWx(wx);D.susp=parseSusp(su);D.plan=(pl||'').replace(/^\uFEFF/,'').split(/\r?\n/).map(z=>z.trim()).filter(Boolean)}catch(e){document.body.innerHTML='<div class="w"><h1>'+tt().err[0]+'</h1><p class="sub">'+tt().err[1]+'</p></div>';return}
  render();chart();
  setInterval(async()=>{try{const r=await fetch('ann.txt?t='+Date.now());D.ann=parseAnn(r.ok?await r.text():'');renderAnn()}catch(e){}},120000);
  const s=$('strip');s.addEventListener('scroll',arrows);window.addEventListener('resize',arrows);
