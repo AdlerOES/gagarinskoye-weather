@@ -1,1 +1,48 @@
-﻿#cleared;2026-12-11 11:23
+﻿#at;2026-12-13 07:13
+#exp;2026-12-13 19:13
+#mt;1
+#text
+⚠️ Ветер усиливается: средний 8 м/с, порывы до 10 м/с (06:56).
+Предельные значения (по средней скорости ветра):
+• люльки — 10 м/с;
+• огневые работы на высоте — 14 м/с;
+• работы на высоте — 15 м/с;
+• работы с кранами — по паспорту крана и фактическим условиям.
+Руководителям работ и ответственным за БПРК: проверить крепление материалов, временных конструкций и ограждений, контролировать ветер на рабочих местах.
+При достижении предельных значений или опасных условиях работы немедленно прекратить.
+#text.af
+⚠️ Die wind word sterker: gemiddeld 8 m/s, windstote van tot 10 m/s (06:56).
+Grenswaardes (volgens gemiddelde windspoed):
+• bakke — 10 m/s;
+• vuurwerk op hoogte — 14 m/s;
+• werk op hoogte — 15 m/s;
+• werk met krane — volgens die kraan se tegniese paspoort en die werklike toestande.
+Werksleiers en persone wat verantwoordelik is vir die BPRK: kontroleer die bevestiging van materiale, tydelike strukture en omheinings, monitor die wind by werkplekke.
+Stop dadelik met werk wanneer grenswaardes bereik word of gevaarlike toestande ontstaan.
+#text.en
+⚠️ The wind is picking up: average 8 m/s, gusts up to 10 m/s (06:56).
+Limit values (based on average wind speed):
+• cradles — 10 m/s;
+• hot work at height — 14 m/s;
+• Work at height — 15 m/s;
+• work with cranes — according to the crane's technical passport and actual conditions.
+Work supervisors and those responsible for the safe performance of work: check the fastening of materials, temporary structures, and barriers; monitor wind conditions at workplaces.
+If limit values are reached or hazardous operating conditions occur, stop work immediately.
+#text.kk
+⚠️ Жел күшейіп келеді: орташа жылдамдығы 8 м/с, екпіні 10 м/с-қа дейін жетеді (06:56).
+Шекті мәндер (орташа жел жылдамдығы бойынша):
+• төсемелер — 10 м/с;
+• биіктікте отпен жұмыс — 14 м/с;
+• биіктіктегі жұмыстар — 15 м/с;
+• крандармен жұмыс — кран паспорты мен нақты жағдайларға сәйкес.
+Жұмыс жетекшілері мен ЖҚЕЖ үшін жауапты тұлғалар: материалдардың, уақытша құрылымдардың және қоршаулардың бекітілуін тексеруі, жұмыс орындарындағы желді бақылауы керек.
+Шекті мәндерге жеткенде немесе қауіпті жұмыс жағдайларында жұмысты дереу тоқтатыңыз.
+#text.tr
+⚠️ Rüzgâr şiddetleniyor: Ortalama 8 m/sn, bazen 10 m/sn'ye kadar çıkıyor (06:56).
+Sınır değerler (ortalama rüzgar hızına göre):
+• sepetler — 10 m/sn;
+• yüksekte yapılan ateşli işler — 14 m/sn;
+• Yüksekte çalışma — 15 m/sn;
+• vinçlerle çalışma — vinç pasaportuna ve fiili koşullara göre.
+İşin yöneticileri ve İGKK'dan sorumlu kişiler: Malzemelerin, geçici yapıların ve korkulukların sabitlenmesini kontrol etmeli, iş yerlerindeki rüzgarı izlemelidir.
+Sınır değerlere ulaşıldığında veya tehlikeli çalışma koşulları oluştuğunda çalışmayı derhal durdurun.
