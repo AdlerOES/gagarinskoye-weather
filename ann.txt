@@ -1,22 +1,4 @@
-﻿#at;2026-12-14 11:05
-#exp;2026-12-14 23:05
-#mt;1
-#text
-Сервисы компании Meta — WhatsApp, Instagram и Facebook — столкнулись с масштабным техническим сбоем. На проблемы с доступом одновременно жалуются как жители Казахстана, так и пользователи по всему миру
-https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-instagram-615223/
-#text.af
-Die dienste van die Meta-maatskappy — WhatsApp, Instagram en Facebook — het 'n grootskaalse tegniese fout ondervind. Beide inwoners van Kazakstan en gebruikers regoor die wêreld kla terselfdertyd oor toegangsprobleme.
-https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-instagram-615223/
-#text.en
-Meta's services — WhatsApp, Instagram, and Facebook — have experienced a widespread technical outage. Both residents of Kazakhstan and users around the world are simultaneously complaining about access issues.
-https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-instagram-615223/
-#text.kk
-Meta компаниясының қызметтері — WhatsApp, Instagram және Facebook — ауқымды техникалық ақауға тап болды. Қазақстан тұрғындары да, бүкіл әлемдегі пайдаланушылар да бір уақытта қолжетімділік мәселелеріне шағымдануда.
-https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-instagram-615223/
-#text.tr
-Meta şirketinin hizmetleri olan WhatsApp, Instagram ve Facebook büyük çaplı bir teknik arıza ile karşı karşıya kaldı. Hem Kazakistan sakinleri hem de dünyanın dört bir yanındaki kullanıcılar aynı anda erişim sorunlarından şikayetçi.
-https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-instagram-615223/
-#at;2026-12-14 15:54
+﻿#at;2026-12-14 15:54
 #exp;2026-12-15 03:54
 #mt;1
 #text
