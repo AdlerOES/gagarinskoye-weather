@@ -16,3 +16,16 @@ https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-ins
 #text.tr
 Meta şirketinin hizmetleri olan WhatsApp, Instagram ve Facebook büyük çaplı bir teknik arıza ile karşı karşıya kaldı. Hem Kazakistan sakinleri hem de dünyanın dört bir yanındaki kullanıcılar aynı anda erişim sorunlarından şikayetçi.
 https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-instagram-615223/
+#at;2026-12-14 15:54
+#exp;2026-12-15 03:54
+#mt;1
+#text
+В связи с густым туманом, работы по перевозке горной массы приостановлены
+#text.af
+As gevolg van die digte mis is die vervoer van rotsmateriaal opgeskort
+#text.en
+Due to dense fog, rock transportation operations have been suspended.
+#text.kk
+Қатты тұманға байланысты тау жынысы массасын тасымалдау жұмыстары тоқтатылды
+#text.tr
+Yoğun sis nedeniyle cevher taşıma çalışmaları durdurulmuştur.
