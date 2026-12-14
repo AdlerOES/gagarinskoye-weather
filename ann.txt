@@ -1,91 +1,18 @@
-﻿#at;2026-12-13 07:13
-#exp;2026-12-13 19:13
+﻿#at;2026-12-14 11:05
+#exp;2026-12-14 23:05
 #mt;1
 #text
-⚠️ Ветер усиливается: средний 8 м/с, порывы до 10 м/с (06:56).
-Предельные значения (по средней скорости ветра):
-• люльки — 10 м/с;
-• огневые работы на высоте — 14 м/с;
-• работы на высоте — 15 м/с;
-• работы с кранами — по паспорту крана и фактическим условиям.
-Руководителям работ и ответственным за БПРК: проверить крепление материалов, временных конструкций и ограждений, контролировать ветер на рабочих местах.
-При достижении предельных значений или опасных условиях работы немедленно прекратить.
+Сервисы компании Meta — WhatsApp, Instagram и Facebook — столкнулись с масштабным техническим сбоем. На проблемы с доступом одновременно жалуются как жители Казахстана, так и пользователи по всему миру
+https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-instagram-615223/
 #text.af
-⚠️ Die wind word sterker: gemiddeld 8 m/s, windstote van tot 10 m/s (06:56).
-Grenswaardes (volgens gemiddelde windspoed):
-• bakke — 10 m/s;
-• vuurwerk op hoogte — 14 m/s;
-• werk op hoogte — 15 m/s;
-• werk met krane — volgens die kraan se tegniese paspoort en die werklike toestande.
-Werksleiers en persone wat verantwoordelik is vir die BPRK: kontroleer die bevestiging van materiale, tydelike strukture en omheinings, monitor die wind by werkplekke.
-Stop dadelik met werk wanneer grenswaardes bereik word of gevaarlike toestande ontstaan.
+Die dienste van die Meta-maatskappy — WhatsApp, Instagram en Facebook — het 'n grootskaalse tegniese fout ondervind. Beide inwoners van Kazakstan en gebruikers regoor die wêreld kla terselfdertyd oor toegangsprobleme.
+https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-instagram-615223/
 #text.en
-⚠️ The wind is picking up: average 8 m/s, gusts up to 10 m/s (06:56).
-Limit values (based on average wind speed):
-• cradles — 10 m/s;
-• hot work at height — 14 m/s;
-• Work at height — 15 m/s;
-• work with cranes — according to the crane's technical passport and actual conditions.
-Work supervisors and those responsible for the safe performance of work: check the fastening of materials, temporary structures, and barriers; monitor wind conditions at workplaces.
-If limit values are reached or hazardous operating conditions occur, stop work immediately.
+Meta's services — WhatsApp, Instagram, and Facebook — have experienced a widespread technical outage. Both residents of Kazakhstan and users around the world are simultaneously complaining about access issues.
+https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-instagram-615223/
 #text.kk
-⚠️ Жел күшейіп келеді: орташа жылдамдығы 8 м/с, екпіні 10 м/с-қа дейін жетеді (06:56).
-Шекті мәндер (орташа жел жылдамдығы бойынша):
-• төсемелер — 10 м/с;
-• биіктікте отпен жұмыс — 14 м/с;
-• биіктіктегі жұмыстар — 15 м/с;
-• крандармен жұмыс — кран паспорты мен нақты жағдайларға сәйкес.
-Жұмыс жетекшілері мен ЖҚЕЖ үшін жауапты тұлғалар: материалдардың, уақытша құрылымдардың және қоршаулардың бекітілуін тексеруі, жұмыс орындарындағы желді бақылауы керек.
-Шекті мәндерге жеткенде немесе қауіпті жұмыс жағдайларында жұмысты дереу тоқтатыңыз.
+Meta компаниясының қызметтері — WhatsApp, Instagram және Facebook — ауқымды техникалық ақауға тап болды. Қазақстан тұрғындары да, бүкіл әлемдегі пайдаланушылар да бір уақытта қолжетімділік мәселелеріне шағымдануда.
+https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-instagram-615223/
 #text.tr
-⚠️ Rüzgâr şiddetleniyor: Ortalama 8 m/sn, bazen 10 m/sn'ye kadar çıkıyor (06:56).
-Sınır değerler (ortalama rüzgar hızına göre):
-• sepetler — 10 m/sn;
-• yüksekte yapılan ateşli işler — 14 m/sn;
-• Yüksekte çalışma — 15 m/sn;
-• vinçlerle çalışma — vinç pasaportuna ve fiili koşullara göre.
-İşin yöneticileri ve İGKK'dan sorumlu kişiler: Malzemelerin, geçici yapıların ve korkulukların sabitlenmesini kontrol etmeli, iş yerlerindeki rüzgarı izlemelidir.
-Sınır değerlere ulaşıldığında veya tehlikeli çalışma koşulları oluştuğunda çalışmayı derhal durdurun.
-#at;2026-12-13 11:39
-#exp;2026-12-13 23:39
-#mt;1
-#text
-🧊 Гололёд / скользкие поверхности (11:38, воздух -5 °C).
-Руководителям участков и производителям работ:
-• обработать противоскользящими материалами пешеходные дорожки, лестницы, трапы, площадки и подъездные пути;
-• водителям: снизить скорость, увеличить дистанцию;
-• работы на высоте, на настилах и по лестницам выполнять с повышенной осторожностью, при невозможности обеспечить безопасность — ПРИОСТАНОВИТЬ;
-• обувь — с противоскользящей подошвой.
-Решение о приостановке работ принимают ответственные лица на объекте.
-#text.af
-🧊 Ysvorming / gladde oppervlakke (11:38, lugtemperatuur -5 °C).
-Aan werfbestuurders en werksleiers:
-• voetgangerspaadjies, trappe, opritte, platforms en toegangspaaie met glyvaste materiale te behandel;
-• vir bestuurders: verminder spoed, verhoog afstand;
-• werk op hoogtes, op vloere en op lere moet met verhoogde omsigtigheid uitgevoer word; indien dit nie moontlik is om veiligheid te verseker nie, MOET DIE WERK OPGESKORT WORD;
-• skoene — met 'n antislip-sool.
-Die besluit om die werk op te skort, word geneem deur die verantwoordelike persone op die perseel.
-#text.en
-🧊 Black ice / slippery surfaces (11:38, air temperature -5°C).
-Site managers and work supervisors:
-• Treat walkways, stairs, ramps, platforms, and access routes with anti-slip materials.
-• For drivers: reduce speed, increase following distance;
-• Work at heights, on decking, and on ladders must be carried out with increased caution. If it is impossible to ensure safety, WORK MUST BE SUSPENDED.
-• Footwear with non-slip soles.
-The decision to suspend work is made by the responsible persons at the facility.
-#text.kk
-🧊 Қатқан мұз / тайғақ беттер (11:38, ауа -5 °C).
-Учаске басшылары мен жұмыс өндірушілерге:
-• жаяу жүргіншілер жолдарын, баспалдақтарды, траптарды, алаңдарды және кіру жолдарын сырғымайтын материалдармен өңдеу;
-• жүргізушілерге: жылдамдықты азайту, арақашықты ұлғайту;
-• биіктікте, төсемдерде және баспалдақтарда жұмыс істеу кезінде аса сақтық таныту керек, қауіпсіздікті қамтамасыз ету мүмкін болмаса — ЖҰМЫСТЫ ТОҚТАТУ КЕРЕК;
-• аяқ киім — сырғымайтын табаны бар.
-Жұмыстарды тоқтату туралы шешімді нысандағы жауапты тұлғалар қабылдайды.
-#text.tr
-🧊 Buzlanma / kaygan yüzeyler (11:38, hava sıcaklığı -5 °C).
-Saha yöneticileri ve işin yürütücülerine:
-• Yaya yollarını, merdivenleri, rampaları, platformları ve erişim yollarını kaymaz malzemelerle kaplayın;
-• Sürücüler için: Hızı düşürün, mesafeyi artırın;
-• Yüksekte, döşemelerde ve merdivenlerde çalışırken çok dikkatli olunmalı, güvenliği sağlamak mümkün değilse iş DURDURULMALIDIR;
-• Ayakkabılar kaymaz tabanlı olmalıdır.
-İşlerin askıya alınmasına ilişkin karar, tesisteki sorumlu kişiler tarafından verilir.
+Meta şirketinin hizmetleri olan WhatsApp, Instagram ve Facebook büyük çaplı bir teknik arıza ile karşı karşıya kaldı. Hem Kazakistan sakinleri hem de dünyanın dört bir yanındaki kullanıcılar aynı anda erişim sorunlarından şikayetçi.
+https://tengrinews.kz/curious/kazahstantsyi-massovo-jaluyutsya-sboi-whatsapp-instagram-615223/
