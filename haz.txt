@@ -1,4 +1,4 @@
-﻿#updated;2026-12-17 05:08:31
+﻿#updated;2026-12-17 05:28:31
 Q;us7000u6dw;2026-12-15 23:54;4.7;416;92 km SE of Gul’cha, Kyrgyzstan
 Q;us6000uh78;2026-12-09 16:10;4.5;555;121 km ENE of Murghob, Tajikistan
 Q;us6000uee1;2026-11-30 07:48;5.1;890;72 km NNW of Thang, India
@@ -7,7 +7,7 @@ Q;us6000ucvh;2026-11-23 07:14;4.9;664;41 km NW of Kuqa, China
 Q;us6000ucsl;2026-11-22 18:43;4.5;676;28 km NW of Kuqa, China
 Q;us7000tyw6;2026-11-18 05:46;4.8;539;16 km SE of Karakenja, Tajikistan
 #src;Q;ok
-K;1.7;2.7;2026-12-18 05:00;2026-12-17 02:00
+K;2.3;3.7;2026-12-17 14:00;2026-12-17 05:00
 #src;K;ok
 F;2026-12-17;0.02;0.02
 F;2026-12-18;0.01;0.01
