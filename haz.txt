@@ -1,4 +1,4 @@
-﻿#updated;2026-12-26 10:08:30
+﻿#updated;2026-12-26 10:28:30
 Q;us7000u8hq;2026-12-25 19:46;4.5;447;74 km E of Kyzyl-Eshme, Kyrgyzstan
 Q;us7000u7ac;2026-12-19 19:13;4.5;837;45 km S of Jurm, Afghanistan
 Q;us7000u6dw;2026-12-15 23:54;4.6;413;86 km SE of Gul’cha, Kyrgyzstan
