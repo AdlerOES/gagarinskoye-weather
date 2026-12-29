@@ -1,4 +1,4 @@
-﻿#updated;2026-12-30 02:08:32
+﻿#updated;2026-12-30 02:28:35
 Q;us7000u91j;2026-12-28 22:47;4.5;796;18 km ESE of Jurm, Afghanistan
 Q;us7000u8wt;2026-12-28 03:11;5.0;820;31 km SW of Ashkāsham, Afghanistan
 Q;us7000u8hq;2026-12-25 19:46;4.5;447;74 km E of Kyzyl-Eshme, Kyrgyzstan
